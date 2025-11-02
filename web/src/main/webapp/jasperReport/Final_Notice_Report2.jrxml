@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Final_Notice_Report" pageWidth="595" pageHeight="1000" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b56acac4-0f14-4b8e-ac63-b2990627f8f9">
+	<property name="ireport.zoom" value="1.3310000000000006"/>
+	<property name="ireport.x" value="130"/>
+	<property name="ireport.y" value="303"/>
+	<parameter name="cs_ccn" class="java.lang.String"/>
+	<parameter name="bmno" class="java.lang.String"/>
+	<parameter name="conditionNo1" class="java.lang.String"/>
+	<parameter name="conditionNo2" class="java.lang.String"/>
+	<parameter name="conditionNo3" class="java.lang.String"/>
+	<parameter name="conditionNo4" class="java.lang.String"/>
+	<parameter name="conditionNo5" class="java.lang.String"/>
+	<parameter name="conditionNo6" class="java.lang.String"/>
+	<parameter name="conditionNo7" class="java.lang.String"/>
+	<parameter name="conditionNo8" class="java.lang.String"/>
+	<parameter name="conditionValue7" class="java.lang.String"/>
+	<parameter name="conditionValue8" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select z.LOC_NAME_ENG Ward,z.LOC_ADDRESS ward_address,z1.LOC_PHONE1,z1.LOC_EMAIL,CS_CCN,CS_NAME,concat(if(x1.CS_ADDRESS_LINE1 is null,'',x1.CS_ADDRESS_LINE1),',',
+if(x1.CS_ADDRESS_LINE2 is null,'',x1.CS_ADDRESS_LINE2),',',if(x1.CS_ADDRESS_LINE3 is null,'',x1.CS_ADDRESS_LINE3),','
+,if(x1.CS_ADDRESS_LINE4 is null,'',x1.CS_ADDRESS_LINE4)) address,CS_COD_DWZID2 binder,CS_COD_DWZID3 folio,
+b.cpd_desc meter_size,MM_MTRNO meter_number,c.cpd_desc meter_make,acm.cycle_displayas bill_cycle,
+date(tb.BM_FROMDT) BM_FROMDT,date(tb.BM_TODT) BM_TODT
+from tb_wt_csmr_info x
+join tb_location_mas z on x.loc_id=z.loc_id
+join tb_wt_location z1 on z.loc_id=z1.loc_id
+join tb_wt_csmr_add x1 on x.cs_id=x1.cs_id
+join tb_wt_meter_mas a on a.METER_ID = x.CS_METER_ID
+join tb_comparam_det b on a.mm_meter_size_id=b.cpd_id
+join tb_comparam_det c on a.MM_MTRMAKE=c.cpd_id
+join tb_wt_bill_mas tb on x.cs_id = tb.cs_id
+join abm_cycle_master acm on acm.cycle_id = tb.bm_cycle_id
+where x.isdeleted = 'N'
+and CS_CCN = $P{cs_ccn}
+and bm_no =  $P{bmno}
+and tb.bm_bill_approved = 'Y']]>
+	</queryString>
+	<field name="Ward" class="java.lang.String"/>
+	<field name="ward_address" class="java.lang.String"/>
+	<field name="LOC_PHONE1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="LOC_EMAIL" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_CCN" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_NAME" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="address" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="binder" class="java.lang.Long"/>
+	<field name="folio" class="java.lang.Long"/>
+	<field name="meter_size" class="java.lang.String"/>
+	<field name="meter_number" class="java.lang.String"/>
+	<field name="meter_make" class="java.lang.String"/>
+	<field name="bill_cycle" class="java.lang.String"/>
+	<field name="BM_FROMDT" class="java.sql.Date">
+		<fieldDescription><![CDATA[bill generated from date]]></fieldDescription>
+	</field>
+	<field name="BM_TODT" class="java.sql.Date">
+		<fieldDescription><![CDATA[bill generated to date]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="58" splitType="Stretch">
+			<staticText>
+				<reportElement x="142" y="13" width="283" height="41" uuid="ae3d05ce-3a1d-4168-9756-78d2646b5ebd"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Hydraulic Engineer’s Department
+Notice u/s 278 (2) of MMC Act]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="810" splitType="Stretch">
+			<staticText>
+				<reportElement x="77" y="192" width="437" height="26" uuid="e8a96a15-e37e-4190-b42c-85838767a929"/>
+				<text><![CDATA[Subject :To make available Meter No.                  fixed on water connection having CCN No.                                  for reading purpose.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="77" y="221" width="479" height="20" uuid="cecf7bc8-1b04-4035-9041-91c44b84e194"/>
+				<text><![CDATA[Reference.:1.Revised water charges Rule No.3.1(D)(ii) and Rule No.3.1(F) as per  Rule No.3.1(D)(ii)]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="379" y="27" width="155" height="33" uuid="c87e5ba7-43db-4b5b-b4e4-d27c183a2efa"/>
+				<textFieldExpression><![CDATA[$F{ward_address}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="414" y="55" width="120" height="16" uuid="2268df5c-4f7d-4251-a3f3-8af8b7bd481f"/>
+				<textFieldExpression><![CDATA[$F{LOC_EMAIL}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="35" y="109" width="21" height="15" uuid="bba401f3-0caa-4870-ab26-337edbd4d433"/>
+				<text><![CDATA[To ,]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="35" y="124" width="193" height="15" uuid="4f59aacd-7251-45e9-a439-50ad73b0374d"/>
+				<textFieldExpression><![CDATA[$F{CS_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="35" y="139" width="193" height="39" uuid="63a84228-8524-4ca6-b8d5-53179f76fec3"/>
+				<textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="414" y="71" width="120" height="20" uuid="f3da87e2-a209-48c3-861c-a4a51ea40a6f"/>
+				<textFieldExpression><![CDATA[$F{LOC_PHONE1}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="379" y="71" width="34" height="20" uuid="f2f3f501-af09-4fd7-a5b6-6656c4b8d311"/>
+				<text><![CDATA[Tel No:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="379" y="55" width="36" height="20" uuid="726ca2d4-a082-49cf-a13b-37ef31866e9f"/>
+				<text><![CDATA[E-mail:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="35" y="281" width="64" height="15" uuid="c803bb86-002f-484d-b865-cfe3d261ed63"/>
+				<text><![CDATA[Sir/Madam,]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="35" y="296" width="479" height="84" uuid="f4894062-b77f-4d2b-b4a9-bc148e82190f"/>
+				<text><![CDATA[                            This is to inform you that the premises as mentioned above is fed by          mm metered water connection bearing CCN.                      , MRB/Folio No. :-          , Meter No.                    , make                  as per MMC Act 1888 Section 169/GPR/92/288, for domestic / commercial/ industrial use. During meter reading programme dated                       ( MR2 date), for billing cycle                     it is found that your meter was not available temporarily (NAT) / not available permanently (NAP) for reading due to following reasons :-]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="418" y="296" width="38" height="13" uuid="fcaeabb4-125f-4e50-a9a7-74de311d648d"/>
+				<textFieldExpression><![CDATA[$F{meter_size}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="175" y="309" width="69" height="13" uuid="5dc951ed-41be-454c-b6fd-47169f65d257"/>
+				<textFieldExpression><![CDATA[$F{CS_CCN}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="401" y="308" width="42" height="14" uuid="ae68a042-5039-4f56-9540-d85de3ee6da1"/>
+				<textFieldExpression><![CDATA[$F{meter_number}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="489" y="308" width="66" height="15" uuid="95e4350e-1ce0-4453-9f5b-091c0c5e9294"/>
+				<textFieldExpression><![CDATA[$F{meter_make}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="346" y="333" width="66" height="14" uuid="6654890d-e431-446a-b49d-df1cf6900932"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bill_cycle}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="153" y="331" width="72" height="14" uuid="56587dbd-440e-4208-9950-cac9cc86a2a4"/>
+				<textFieldExpression><![CDATA[$F{BM_TODT}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="108" y="380" width="310" height="17" isRemoveLineWhenBlank="true" uuid="95e15016-8356-4b85-a4e6-71a4ef41f562">
+					<printWhenExpression><![CDATA[$P{conditionNo1}.equals("Y/1")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(a)Meter chamber is in locked condition & key was not available  	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="108" y="397" width="310" height="14" isRemoveLineWhenBlank="true" uuid="217a5a4e-f421-468f-873f-4c8c388dbb6d">
+					<printWhenExpression><![CDATA[$P{conditionNo2}.equals("Y/2")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(b)Heavy material is kept on Meter / Meter Chamber ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="108" y="411" width="189" height="16" isRemoveLineWhenBlank="true" uuid="9dab99d1-a49f-4e8e-8c62-7d0fee74b389">
+					<printWhenExpression><![CDATA[$P{conditionNo3}.equals("Y/3")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(c) Way to meter is closed / blocked ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="108" y="427" width="189" height="14" isRemoveLineWhenBlank="true" uuid="f52a859d-c242-4ee4-85b9-0d5ba2e1a696">
+					<printWhenExpression><![CDATA[$P{conditionNo4}.equals("Y/4")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(d) Meter is not at its original location 	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="35" y="504" width="479" height="42" uuid="e016039d-8afe-4e4c-8c93-b14e4c1e6d2c"/>
+				<text><![CDATA[  You are therefore, hereby requested to expose the meter for reading  within 48 hours after receipt of this letter and intimate this office, failing which action as under will be initiated as per MMC Act & Water Charges Rules in force. In case you fail to comply this - ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="35" y="547" width="479" height="110" uuid="15e5e15c-37cc-4e4f-b2d5-cf9b70a8530c"/>
+				<text><![CDATA[ • You will be charged 25 % over and above estimated consumption, if your water meter remains un-available for more than 6 months (except slum residential connections)  or for more than 12 months (slum residential connections). Under such circumstances the estimated consumption will be calculated on the basis of daily water requirement or previous actual water consumption and whichever is higher plus 25 % extra will be considered for billing i.e. in accordance with the amended Water Charges Rule No. 3.1 (D) (ii) vide SCR No. 1696 Dt. 04.02.2020, and Rule No.3.1(F) as per Rule No.3.1(D)(ii).
+ • An action will be initiated to cut-off the water connection as per Water Charges Rule No. 4.8 and Section 279 of MMC Act.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="365" y="682" width="164" height="51" uuid="c2b324bd-6c0c-4b50-8154-4b8d0d233936"/>
+				<text><![CDATA[Yours Faithfully,
+Assistant Engineer (Water Works) ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="365" y="707" width="69" height="17" uuid="30bbb0dc-c9ad-405a-a410-8f7ea8e73750"/>
+				<textFieldExpression><![CDATA[$F{Ward}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="480" y="192" width="71" height="14" uuid="dfeafb3d-5245-4220-91f7-e0b656d205ac"/>
+				<textFieldExpression><![CDATA[$F{CS_CCN}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="244" y="192" width="50" height="13" uuid="38492f23-eda6-4a8e-9d52-a91eef3a4267"/>
+				<textFieldExpression><![CDATA[$F{meter_number}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="308" width="57" height="13" uuid="056ea353-db5a-41a2-ba6a-d4162d7eb028"/>
+				<textFieldExpression><![CDATA[$F{folio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="108" y="441" width="189" height="14" isRemoveLineWhenBlank="true" uuid="8879fe09-b841-476b-bcd8-d4d6fdb29387">
+					<printWhenExpression><![CDATA[$P{conditionNo5}.equals("Y/5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(e) Meter Chamber is full of mud / water ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="108" y="455" width="189" height="15" isRemoveLineWhenBlank="true" uuid="19d8f2f9-0730-4ca8-949b-81c9c073f8c5">
+					<printWhenExpression><![CDATA[$P{conditionNo6}.equals("Y/6")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(f) Dog / Animals found on meter chamber]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="108" y="470" width="189" height="14" isRemoveLineWhenBlank="true" uuid="764705c7-0796-4098-8d19-b19e2782af4e">
+					<printWhenExpression><![CDATA[$P{conditionNo7}.equals("Y/7")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA["(g)"+" "+ $P{conditionValue7}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="108" y="484" width="189" height="20" isRemoveLineWhenBlank="true" uuid="cdcb5fcd-41cd-463b-af8a-7fa70a091253">
+					<printWhenExpression><![CDATA[$P{conditionNo8}.equals("Y/8")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA["(h)"+" "+ $P{conditionValue8}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Plumbing_Challan_subreport2" pageWidth="300" pageHeight="802" columnWidth="300" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="c64fb98e-74ae-4883-9ced-14b36ffa203c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="APPLICATION_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select number_to_string(sum(pcd.LOI_AMOUNT)) from tb_loi_mas pc,
+tb_loi_det pcd,
+tb_cfc_application_mst pla,
+tb_wt_plum_mas pl
+where pc.LOI_ID = pcd.LOI_ID
+and pc.LOI_REF_ID = pla.APM_APPLICATION_ID
+and pl.APM_APPLICATION_ID = pla.APM_APPLICATION_ID
+and pla.APM_APPLICATION_ID = $P{APPLICATION_ID}
+AND PL.ISDELETED = 'N']]>
+	</queryString>
+	<field name="number_to_string(sum(pcd.LOI_AMOUNT))" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<textField>
+				<reportElement x="1" y="1" width="265" height="20" uuid="f9234ec3-adb4-4b7b-9e06-a08c952124d6"/>
+				<textFieldExpression><![CDATA[$F{number_to_string(sum(pcd.LOI_AMOUNT))}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

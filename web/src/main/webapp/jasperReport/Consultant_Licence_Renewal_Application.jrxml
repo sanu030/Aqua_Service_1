@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Plumbing_Licence_Application" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="ab76da12-ccc9-47fa-8f6e-4747ad221f50">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="272"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="plumber_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="apm_application_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[
+select z.*,concat(from_year,'-',to_year) dt_disp from (
+select cm.APM_APPLICATION_ID APPLICATION_NO,cm.REF_NO REF_NO,
+ concat(coalesce(cm.APM_FNAME,' '),' ',coalesce(cm.APM_MNAME,' '),' ',coalesce(cm.APM_LNAME,' ')) PLUMBER_NAME,
+ addr.APA_AREANM PLUMBER_ADDRESS, addr.APA_MOBILNO MOBILE_NO, date_format(now(),'%d-%m-%Y') SYS_DATE,
+ addr.APA_EMAIL EMAIL_ID ,
+case when (select count(1) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null) > 1 then
+ (select rn_todate from tb_wt_plumrenewal_reg where plum_rn_id in (
+ select max(plum_rn_id) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null))
+when (select count(1) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null) <= 1 then
+(select plum_lic_to_date from tb_wt_plum_mas where plum_id =$P{plumber_id}) end to_date,
+case when (select count(1) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null) > 1 then
+ (select date_format(rn_todate,'%Y') from tb_wt_plumrenewal_reg where plum_rn_id in (
+ select max(plum_rn_id) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null))
+when (select count(1) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null) <= 1 then
+(select date_format(plum_lic_to_date,'%Y') from tb_wt_plum_mas where plum_id =$P{plumber_id}) end from_year,
+case when date_format(curdate(),'%m')<>3 then
+(select date_format(fa_todate,'%Y') fa_todate from tb_financialyear
+where DATE_SUB(curdate(),INTERVAL 0 day) between fa_fromdate and fa_todate)
+when date_format(curdate(),'%m')=3 then (date_format(DATE_SUB(curdate(), INTERVAL -1 YEAR),'%Y')) end to_year,
+(select PLUM_LIC_NO from tb_wt_plum_mas where plum_id =$P{plumber_id}) LICNO
+FROM tb_cfc_application_mst cm,tb_cfc_application_address addr
+where cm.apm_application_id=addr.apm_application_id and cm.APM_APPLICATION_ID=$P{apm_application_id}) z
+]]>
+	</queryString>
+	<field name="APPLICATION_NO" class="java.lang.Long"/>
+	<field name="REF_NO" class="java.lang.String"/>
+	<field name="PLUMBER_NAME" class="java.lang.String"/>
+	<field name="PLUMBER_ADDRESS" class="java.lang.String"/>
+	<field name="MOBILE_NO" class="java.lang.String"/>
+	<field name="SYS_DATE" class="java.lang.String"/>
+	<field name="EMAIL_ID" class="java.lang.String"/>
+	<field name="to_date" class="java.sql.Timestamp"/>
+	<field name="from_year" class="java.lang.String"/>
+	<field name="to_year" class="java.lang.String"/>
+	<field name="LICNO" class="java.lang.String"/>
+	<field name="dt_disp" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="24" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-1" x="0" y="0" width="535" height="24" uuid="975365e8-7406-4f10-9942-38e7d7fb5c60"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="10" isBold="true" isUnderline="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[APPLICATION FORM FOR THE PLUMBING LICENCE IN MCGM.
+
+]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="665" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-2" x="262" y="113" width="66" height="15" uuid="22121424-3e89-4170-8dfa-ad0405800604"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[ADDRESS:-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-3" x="278" y="96" width="50" height="15" uuid="134aad52-5dba-4593-aa25-174c5e6648d4"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[NAME:-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-4" x="245" y="170" width="77" height="15" uuid="e07d8234-b9a8-4e42-81bf-f612997d1cf8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font fontName="Verdana" size="10" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[MOBILE NO:- ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-5" x="281" y="204" width="44" height="15" uuid="f3bc6669-3a15-4283-b66b-d940707c2bfe"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[DATE:-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-7" x="100" y="319" width="354" height="15" uuid="48f8d6ce-5b10-45bb-a662-538aa0b6aefa"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[Subject  -Application  for the Renewal Of Plumbing License.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-10" x="333" y="461" width="193" height="72" uuid="edacdf68-9156-4f65-9ef8-075aad1963be"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Justified">
+					<font fontName="Verdana" size="10" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[              Your’s Faithfully,
+
+    Sign____________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-11" x="10" y="599" width="515" height="66" uuid="195b5322-6636-4271-9fd1-80dc2c6c4d16"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isUnderline="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[1. Self Attested Xerox copy of 1st  , 2nd, and updated page of Plumbing License
+2. Self Attested Xerox copy of Degree/Diploma Certificate.
+3. Undertaking on Rs.100/- Stamp Paper.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-13" x="11" y="572" width="250" height="18" uuid="81bd5976-b0f5-4473-a316-9544d8ef2a1f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Verdana" size="10" isBold="false" isUnderline="true" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[Attachments ( Attested Xerox copies.)]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="329" y="93" width="174" height="18" uuid="b4930362-ca4a-458c-b976-0c2e1d23a311"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PLUMBER_NAME}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="329" y="113" width="175" height="56" uuid="8c44da25-b2b8-46eb-8cf5-52ef85175cde"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PLUMBER_ADDRESS}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
+				<reportElement key="textField" x="319" y="170" width="128" height="15" uuid="023083a6-0953-4146-ad1e-b558b3a9da0b"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{MOBILE_NO}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="326" y="204" width="162" height="15" uuid="bd2918e0-9fa6-4881-8699-5781451e3fb7"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SYS_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-2" x="335" y="511" width="182" height="15" uuid="ccb9e9d1-3c88-4d6e-acca-199ddedb7c1f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PLUMBER_NAME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-15" x="256" y="188" width="63" height="15" uuid="6bdd96f6-6d67-4d6b-b2a0-196ebda1b805"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[EMAIL ID:-]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="317" y="188" width="209" height="15" uuid="d3da8235-3de4-458c-8477-413e19e44b2b"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{EMAIL_ID}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement key="rectangle-1" x="455" y="2" width="63" height="75" uuid="61664cc6-25b9-45c6-8314-5185177bdf39"/>
+			</rectangle>
+			<staticText>
+				<reportElement key="staticText-18" x="458" y="3" width="59" height="70" uuid="b086658d-6122-4d92-97f0-2dd9a4494e06"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="10" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[RECENT PASSPORT SIZE
+PHOTOGRAPH
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-6" x="12" y="233" width="229" height="80" uuid="b84a601d-0189-4caa-ae8f-e37469f35888"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[To,
+Hydraulic Engineer,
+Brihanmumbai Mahanagarpalika,
+Engineering Hub Building, 1st floor,
+Dr. E. Moses  Road,  Worli,
+Mumbai – 400 018.
+
+
+
+]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-3" x="225" y="361" width="287" height="19" uuid="0fdbc867-fd30-4df8-bdef-03b105c9df06"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Justified">
+					<font fontName="Verdana" size="10" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<textFieldExpression><![CDATA["the undersigned possess MCGM Plumbing Licence."]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-4" x="176" y="383" width="274" height="17" uuid="9faa0404-cffc-402b-962f-114666818232"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Justified">
+					<font fontName="Verdana" size="10" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<textFieldExpression><![CDATA["  .      I had renewed the Plumbing License upto"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-5" x="83" y="403" width="318" height="19" uuid="7306a869-01d2-4159-b2c1-647ce3bb4f7a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Justified">
+					<font fontName="Verdana" size="10" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<textFieldExpression><![CDATA["I therefore request you to renew the Plumbing Licence from"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-19" x="12" y="337" width="34" height="15" uuid="732c59b4-a045-44d0-8828-b180358e8f6f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[Sir,]]></text>
+			</staticText>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField" x="329" y="76" width="129" height="18" uuid="46ab1ee6-e5b7-4826-82d3-6db885fc5ad0"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{REF_NO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-20" x="237" y="76" width="91" height="20" uuid="f6ba289a-846c-4bbb-a5bf-25ce49b8d7cb"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[Application No:-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="361" width="34" height="19" uuid="ad5fbb6e-460a-4709-bfc5-ccbe370b50e4"/>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[I ]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="46" y="361" width="191" height="19" uuid="03a605f2-8399-4d94-84aa-6cab2c9f4a63"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PLUMBER_NAME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="383" width="153" height="17" uuid="b9ffbac3-07fe-4965-9ec4-1b31b0661da2"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[My Plumbing License No. is  ]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="162" y="383" width="41" height="17" uuid="e2def4a5-1fa1-47c2-bbfd-1a750794cd4f"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{LICNO}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+				<reportElement x="427" y="383" width="71" height="19" uuid="48c3a34a-2d09-45e2-9db3-46bfb0adbd1b"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{to_date}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="389" y="403" width="100" height="20" uuid="7d478ba3-60c0-44ea-8dfe-54976df5252a"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dt_disp}+" ."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="424" width="409" height="22" uuid="7bb2a711-bff9-4846-b4cd-94ed8758bd66"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[I agree to pay necessary charges for the same.]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="29" splitType="Stretch"/>
+	</summary>
+</jasperReport>

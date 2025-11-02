@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report5" pageWidth="595" pageHeight="1300" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="51a7f1e6-dba5-4db5-ab21-ff219af55326">
+	<property name="ireport.zoom" value="1.4615378250000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<subDataset name="dataset1" uuid="bdcab672-836a-451c-973e-737f015de219"/>
+	<parameter name="billNumber" class="java.util.List">
+		<parameterDescription><![CDATA[]]></parameterDescription>
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CS_CCN" class="java.lang.String"/>
+	<parameter name="sRDate" class="java.lang.String"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["D:\\JasperReport\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="date2" class="java.lang.String"/>
+	<parameter name="date3" class="java.lang.String"/>
+	<parameter name="datecondno4" class="java.lang.String"/>
+	<parameter name="datecondno5" class="java.lang.String"/>
+	<parameter name="meterRedingDetails" class="java.lang.String"/>
+	<parameter name="meterSize" class="java.lang.String"/>
+	<parameter name="mmMaker" class="java.lang.String"/>
+	<parameter name="condNo1" class="java.lang.String"/>
+	<parameter name="condNo2" class="java.lang.String"/>
+	<parameter name="condNo3" class="java.lang.String"/>
+	<parameter name="condNo4" class="java.lang.String"/>
+	<parameter name="condNo5" class="java.lang.String"/>
+	<parameter name="number" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select CYCLE_DISPLAYAS,a.CS_COD_DWZID2,a.CS_COD_DWZID3,a.CS_CCNSIZE,c.bm_no,c.BM_CYCLE_ID,bm_fromdt,bm_todt,b.CS_ADDRESS_LINE1,b.CS_ADDRESS_LINE2,b.CS_ADDRESS_LINE3,b.CS_ADDRESS_LINE4
+
+from tb_wt_csmr_info a,tb_wt_csmr_add b,tb_wt_bill_mas c,abm_cycle_master d
+
+where a.cs_id=b.cs_id and d.CYCLE_ID =c.BM_CYCLE_ID  and a.cs_id=c.cs_id and $X{IN,bm_no,billNumber}
+
+and cs_ccn in ($P{CS_CCN})]]>
+	</queryString>
+	<field name="CYCLE_DISPLAYAS" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_COD_DWZID2" class="java.lang.Long">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_COD_DWZID3" class="java.lang.Long">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_CCNSIZE" class="java.lang.Long">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bm_no" class="java.lang.String">
+		<fieldDescription><![CDATA[bill number]]></fieldDescription>
+	</field>
+	<field name="BM_CYCLE_ID" class="java.lang.Long">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bm_fromdt" class="java.sql.Timestamp">
+		<fieldDescription><![CDATA[bill generated from date]]></fieldDescription>
+	</field>
+	<field name="bm_todt" class="java.sql.Timestamp">
+		<fieldDescription><![CDATA[bill generated to date]]></fieldDescription>
+	</field>
+	<field name="CS_ADDRESS_LINE1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_ADDRESS_LINE2" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_ADDRESS_LINE3" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_ADDRESS_LINE4" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<title>
+		<band height="52">
+			<staticText>
+				<reportElement x="173" y="0" width="222" height="50" uuid="5855b654-961a-4b94-9ba4-95e2c9b5e56e"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[                    ye=nvcegbyeF& ceneveiejHeeef}JeÀe
+                   pe} DeefYe³eblee ³eeb®es JeÀe³ee&}³e
+           ¬eÀ. me De pe JeÀe        ]]></text>
+			</staticText>
+			<textField pattern="">
+				<reportElement x="303" y="29" width="97" height="22" uuid="3672dab3-a104-4e8d-adcf-5464229a7ad4"/>
+				<textFieldExpression><![CDATA[$P{sRDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="267" y="29" width="57" height="20" uuid="609b00a2-1f71-454d-98f9-9f9e0a3cb580"/>
+				<textFieldExpression><![CDATA[$P{number}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="281" y="30" width="19" height="17" uuid="940e103e-9a7b-4610-ae7c-e80a6b115e32"/>
+				<text><![CDATA[    /]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="8" splitType="Stretch"/>
+	</detail>
+	<summary>
+		<band height="1067">
+			<rectangle>
+				<reportElement x="18" y="99" width="524" height="118" uuid="dba0326f-d8ac-4da2-9a49-6b54c4986e92"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="20" y="3" width="26" height="15" uuid="36547634-cf81-433e-bf90-96b8edb81960"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Òeefle,   ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="289" y="1049" width="296" height="18" uuid="192e4420-bcde-4d1a-8d77-7242853fa171"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[pe}ceeHeJeÀ He³e&Jes#eJeÀ  / Òe De. (pe}ceeHeJesÀ) / mene³³eJeÀ  DeefYe³eblee (pe}JeÀeces)  efJeYeeie]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="979" width="508" height="45" isRemoveLineWhenBlank="true" uuid="53b0ebe3-cec6-49db-bec8-577849b5eb39">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[                                        (ye) DeeHeCe ceneveiejHeeef}JesÀ®³ee ceev³eleeÒeeHle                veJeerve pe}ceeHeJeÀ pe}pees[CeerJej yemeJetve pe}ceeHeJeÀe®es leHeemeCeer ÒeceeCeHe$eemeesyele                              efoJemeele ³ee JeÀe³e&}³eele JeÀUJeeJes. leodveblej DeeHe}er pe}os³eJesÀ pe}ceeHeJeÀe®³ee Òel³e#e Jee®eveeÒeceeCes DeeJeÀejC³eele ³esleer}.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="27" y="979" width="115" height="13" isRemoveLineWhenBlank="true" uuid="75745efa-97a8-4b1b-92ce-1a183d5d7297">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[15,20,25 Private meters]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="77" y="993" width="76" height="17" isRemoveLineWhenBlank="true" uuid="dc0ef1d5-1955-494d-ac03-bef33581f533">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(Test Certificate) ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="286" y="978" width="60" height="16" uuid="35131135-c4a1-4d27-8942-5ad309b02502">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[( B Class )]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="903" width="509" height="79" isRemoveLineWhenBlank="true" uuid="f91288a6-e801-4517-b36f-3860bc9c5c07">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[                                        (De) DeeHeCe ceneveiejHeeef}JesÀ®ee  ceev³eleeÒeeHle                 veJeerve pe}ceeHeJeÀ  yeepeejeletve  Kejsoer JeÀjeJee Je veJeerve pe}ceeHeJeÀe®es  leHeemeCeer  µeguJeÀ ª.          /- FleJeÀe YejCee  ceneHeeef}JesÀ®³ee veeiejer  megefJeOee JeWÀêeJej             jesKe / [er[er / Hes Dee@[&jves DeLeJee                          He×leerves JeÀjCes DeeJeµ³eJeÀ Deens. leodveblej meoj pe}ceeHeJeÀ  ceneveiejHeeef}JesÀ®³ee  JeÀe³e&µeeUsle leHeemeCeer JeÀjC³eele ³esleer} l³ee®ee DenJee}                    Deeu³eeme  pe}ceeHeJeÀ pe}pees[CeerJej  yemeefJeC³eele ³esF&} Je l³eeveblej pe}os³eJesÀ pe}ceeHeJeÀe®³ee   Jee®eveevegmeej  efveie&efcele  JeÀjC³eele  ³esleer} ³ee®eer  Je=ÀHe³ee veesbo  I³eeJeer.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="31" y="902" width="115" height="16" isRemoveLineWhenBlank="true" uuid="5688cb84-12c1-405a-b6f9-c0bb3da8a0d4">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[40 MM and above size Private meters]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="286" y="902" width="45" height="13" uuid="9b07eb15-1403-4974-900f-4b8c3613963f">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[B Class]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="295" y="917" width="39" height="20" isRemoveLineWhenBlank="true" uuid="cb82b9d7-40f7-4d78-a5b5-842a13f700de">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[(C.F.C)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="426" y="932" width="36" height="14" isRemoveLineWhenBlank="true" uuid="5f92d483-c7e2-437f-b2ca-464591fcf6a5">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[PASS]]></text>
+			</staticText>
+			<subreport runToBottom="false">
+				<reportElement positionType="Float" isPrintRepeatedValues="false" mode="Transparent" x="14" y="334" width="524" height="100" uuid="46e1b28f-491e-4e8c-b1b1-010a3b54efeb"/>
+				<subreportParameter name="CS_CCN">
+					<subreportParameterExpression><![CDATA[$P{CS_CCN}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="billNumber">
+					<subreportParameterExpression><![CDATA[$P{billNumber}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Dispute_Notice_report_subreport2.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="465" width="509" height="59" isRemoveLineWhenBlank="true" forecolor="#003333" uuid="9f4d61d0-22ff-45ea-b62e-2cca4639915a">
+					<printWhenExpression><![CDATA[$P{condNo1}.equals("1")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[
+(1)DeeHeCeeme Hee"efJeC³eele Dee}s}er meoj  pe}DeeJeÀej    os³eJeÀ /  os³eJesÀ ner  Jej veceto pe}ceeHeJeÀe®³ee  Òel³e#e ÒeeHle nesCee-³ee Jee®evee®³ee DeeOeejeJej efveie&efcele JeÀjC³eele Dee}s}er Deensle. meoj pe}DeeJeÀej os³eJeÀ ns pe}DeeJeÀej efve³eceeJe}er  ¬eÀ.                   Devegmeej o Devegmeej ogjs#e mebj®evee ojevegmeej DeeJeÀejC³eele  Dee}s}er  Demetve leer ³eesi³e Deensle.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="524" width="509" height="37" isRemoveLineWhenBlank="true" uuid="e63af801-82c9-4f75-8792-67fdb1f0e2dd">
+					<printWhenExpression><![CDATA[$P{condNo2}.equals("2")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[(2)DeeHeCeeme Hee"efJeC³eele Dee}s}er   pe}os³eJeÀ / pe}os³eJesÀ   ner pe}ceeHeJeÀ Jee®eve efJeéemeveer³e veener  ³ee pe}eceHeJeÀ eqmLeleerJej  mejemejerves DeeJeÀejC³eele Dee}er Deensle.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="24" width="246" height="14" uuid="9d5a4400-43ea-4af5-8859-702b583eda2c"/>
+				<textFieldExpression><![CDATA[$F{CS_ADDRESS_LINE1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="20" y="38" width="246" height="18" uuid="bd57ce76-dc95-4429-b062-50f9d4366a2d"/>
+				<textFieldExpression><![CDATA[$F{CS_ADDRESS_LINE2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="20" y="56" width="246" height="18" uuid="6e67b929-175c-4949-b1e2-f284f3057ef2"/>
+				<textFieldExpression><![CDATA[$F{CS_ADDRESS_LINE3}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="19" y="72" width="247" height="15" uuid="9567b83b-2cc5-44f7-834b-0914db7bb53e"/>
+				<textFieldExpression><![CDATA[$F{CS_ADDRESS_LINE4}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="89" y="191" width="42" height="16" uuid="a17882a8-d8eb-4d63-8d53-961251085421"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[DeeHe}s efo.  ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="94" y="137" width="81" height="15" uuid="a6627fb9-b00c-4c72-bf84-2a15c98d2aa7"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[pe}pees[Ceer  ¬eÀceebJeÀ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="89" y="163" width="164" height="15" uuid="45c0d4df-fef1-4d74-b3d0-4109f19b51fc"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[( pe}ceeHeJeÀ HegeqmleJeÀe        /           ) ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="188" y="192" width="27" height="25" uuid="a95f900d-b067-474a-9f4d-92b3711672d4"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[®es He$e.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="86" y="101" width="245" height="22" uuid="adae1199-e6e6-400f-b257-05971a95c222"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[pe}os³eJesÀ peeoe DeeJeÀejC³eele  Deeu³eeyeeyele . os³eJeÀ ¬eÀceebJeÀ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="39" y="125" width="28" height="16" uuid="41b3c1ab-9805-4f36-83e1-04f4f2751137"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[efJe<e³e :-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="41" y="190" width="28" height="16" uuid="1e74a2c4-4f2b-42c8-8df9-3baaa2b668e3"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[meboYe& :-]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="272" y="101" width="260" height="20" uuid="84779667-ca0d-48c1-b3f8-7d6f8be5421a"/>
+				<textFieldExpression><![CDATA[$P{billNumber}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="169" y="136" width="100" height="20" uuid="7d6ea975-15fa-4bfa-8b8d-0ca3d385c764"/>
+				<textFieldExpression><![CDATA[$P{CS_CCN}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="137" y="162" width="67" height="20" uuid="6d95e6cb-a7ef-4960-b0a6-8777bcf6b3aa"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{CS_COD_DWZID2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="188" y="162" width="49" height="20" uuid="2a5e770d-ad46-491b-a6f5-6a67ff38dd6d"/>
+				<textFieldExpression><![CDATA[$F{CS_COD_DWZID3}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="75" y="98" width="1" height="119" uuid="e21028d1-5278-4fa3-975f-009a3723e7e3"/>
+			</line>
+			<line>
+				<reportElement x="19" y="181" width="524" height="1" uuid="8dc8260d-ff5a-4724-9cc5-55d5f50c0137"/>
+			</line>
+			<staticText>
+				<reportElement positionType="Float" x="17" y="228" width="521" height="104" uuid="723fbe43-d9fb-47bc-9c45-89a6c846c61b"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[ceneso³e /ceneso³ee / ces.
+GHejesJeÌle efJe<e³eeyeeyele DeeHeu³ee meboe|Yele He$eevegmeej DeeHeCeeme JeÀUefJeC³eele ³esles JeÀer, DeeHeCeeme osC³eele Dee}su³ee pe}pees[Ceer  ¬eÀ.
+pe}ceeHeJeÀ  Jee®eve HegeqmleJeÀe ¬eÀ.                          ) ³ee.pe}pees[CeerJej               JebÀHeveer®ee                efce.ceer.J³eemee®ee  pe}ceeHeJeÀ
+efo.                          yemeefJeC³eele Dee}e Deens.
+lemes®e, DeeHeCeebme meoj  pe}pees[Ceer®es  ³ee                       ®es  Je  efo.
+les                           ³ee  JeÀe}eJeOeer®eer  pe}os³eJesÀ  peeoe DeeJeÀejC³eele Deeu³eeyeÎ} DeeHeCe le¬eÀej veesboefJe}s}er Deens.           ]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="117" y="257" width="81" height="17" uuid="ac0f6023-b2a8-46a5-8af5-d1dd2a59fb15"/>
+				<textFieldExpression><![CDATA[$P{CS_CCN}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="561" width="509" height="134" isRemoveLineWhenBlank="true" uuid="326225d7-c894-4c6f-99f5-4149d44a6500">
+					<printWhenExpression><![CDATA[$P{condNo3}.equals("3")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[(‹)  DeeHeCeeme osC³eele Dee}s}er pe}pees[Ceer GYee veUKeebye pe}pees[Ceer Demetve  pe}os³eJesÀ pe}DeeJeÀej os³eJesÀ ns Jej veceto pe}ceeHeJeÀe®³ee  Òel³e#e ÒeeHle nesCee-³ee Jee®evee®³ee DeeOeejeJej efveie&efcele JeÀjC³eele Dee}s}er Deensle nesCee-³ee Jee®evee®³ee DeeOeejeJej efveie&efcele JeÀjC³eele Dee}s}er Deensle.
+DeeHeCeebme Jej veceto JesÀ}su³ee pe}ceeHeJeÀe®³ee  Jee®eveeyeeyele  JeÀener  µebJeÀe Demeu³eeme, DeeHeCe                  efce.ceer. J³eemee®³ee pe}ceeHeJeÀe®es leHeemeCeer  µegJeÌ} jJeÌJeÀce   ª.            /- l³ee®eyejesyej pe}DeeJeÀej efve³eceeJe}er  Œ. vegmeej Jej veceto JesÀ}su³ee  JeÀe}eJeOeerleer}  os³eJeÀ jJeÌJeÀces®³ee ˆ… jJeÌJeÀces®ee  YejCee ceneHeeef}JesÀ®³ee veeiejer  megefJeOee JeWÀêeJej              jesKe / [er[er / Hes Dee@[&jves JeÀjCes  DeLeJee                 He×leerves JeÀjCes  DeeJeµ³eJeÀ Deens lemes®e ceeieer} meJe& LeefJeÀle pe}DeeJeÀej  os³eJeÀeb®ee YejCee JeÀjCesmeg×e DeeJeµ³eJeÀ Deens. meesyele pe}ceeHeJeÀe®es  ®ee®eCeer  DeeJeÀej  YejCee JeÀjC³ee®es  ®e}ve Je pe}os³eJeÀe®eer ˆ… jJeÌJeÀce YejC³eemee"er  DeeJeµ³eJeÀ l³ee ®e}vee®eer  Òele pees[le  Deenesle.
+pe}ceeHeJeÀ leHeemeCeer DenJee} ÒeeHle Peeu³eeveblej DeeHeu³ee pe}DeeJeÀej os³eJeÀeb®³ee Depee&yeeyele iegCeJeÊesvegmeej Heg{er} JeÀe³e&Jeener  JeÀjC³eele ³esF&} ³ee®eer  veesbo I³eeJeer.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="96" y="618" width="46" height="13" isRemoveLineWhenBlank="true" uuid="26eaaed6-d865-4564-87ce-72b7a6d8b3d8">
+					<printWhenExpression><![CDATA[$P{condNo3}.equals("3")]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[(C.F.C)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="271" y="618" width="44" height="17" isRemoveLineWhenBlank="true" uuid="afb7be9a-667a-470b-a19f-2d025306d308">
+					<printWhenExpression><![CDATA[$P{condNo3}.equals("3")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[online]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="695" width="509" height="103" isRemoveLineWhenBlank="true" uuid="4f7c36d6-172e-4993-b0ac-5683e93443dc">
+					<printWhenExpression><![CDATA[$P{condNo4}.equals("4")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[(Œ) DeeHeCeeme Hee"efJeC³eele Dee}s}er pe}os³eJesÀ ner      pe}ceeHeJeÀ Jee®eveeme GHe}yOe vemeu³eeves           /        pe}ceeHeJeÀ peefceveer Kee}er iee[}su³ee eqmLeleer le Demeu³eeJeÀejCeeves              / JeÀe³ecemJeªHeer  Jee®eveeme GHe}yOe ve Peeu³eeves           / ³ee pe}ceeHeJeÀ eqmLeleerJej veesboefJeC³eele Dee}er Demetve mejemejerves DeeJeÀejC³eele Dee}er Deensle  DeeHeu³ee pe}pees[CeerJej  yemeefJeC³eele Dee}s}e pe}ceeHeJeÀ Jee®eveeme GHe}yOe JeÀªve osC³eeyeeyele DeeHeCeeme ³eeHetJeea®e  ¬eÀ.
+ efo.                     DevJe³es DevJe³es JeÀUefJeC³eele  Dee}s Deens. ³eemleJe meoj Jeeo ne efJe®eejele  IesC³eele  ³esCeej veener.
+DeeHeCeeme efJevebleer  JeÀjC³eele ³esles JeÀer, DeeHeCe DeeHeu³ee pe}pees[CeerJej yemeefJe}s}e pe}ceeHeJeÀ  Jee®eveeme GHe}yOe JeÀªve osC³eele ³eeJee  Je JeÀe³ee&}³eele   l³eevegmeej  JeÀUefJeC³eele ³eeJes leodveblej®e DeeHe}er pe}os³eJesÀ pe}ceeHeJeÀe®³ee  Jee®eveevegmeej  DeeJeÀjC³eele  ³esleer}]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="324" y="694" width="43" height="17" isRemoveLineWhenBlank="true" uuid="2f2fe0ac-59d1-4e29-ac87-0eed3921c53b">
+					<printWhenExpression><![CDATA[$P{condNo4}.equals("4")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(NAT)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="186" y="694" width="14" height="16" isRemoveLineWhenBlank="true" uuid="93449d2e-58f3-4016-ba66-817a81f41d93">
+					<printWhenExpression><![CDATA[$P{condNo4}.equals("4")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[i)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="362" y="694" width="17" height="16" isRemoveLineWhenBlank="true" uuid="e7505b1f-0ec2-4e83-917c-8f940f952c2c">
+					<printWhenExpression><![CDATA[$P{condNo4}.equals("4")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[ii)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="86" y="709" width="37" height="17" isRemoveLineWhenBlank="true" uuid="98c1e07d-7dc1-47ac-8a1f-894b279a1b38">
+					<printWhenExpression><![CDATA[$P{condNo4}.equals("4")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(NAP)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="267" y="709" width="37" height="17" isRemoveLineWhenBlank="true" uuid="2ae82f30-8767-4b70-b451-9f8a534ac6d4">
+					<printWhenExpression><![CDATA[$P{condNo4}.equals("4")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(NAP)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="798" width="509" height="106" isRemoveLineWhenBlank="true" uuid="f42a3081-9b90-478a-b652-33b786650f9b">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="AkrutiDevNewPriya" size="12" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[() DeeHeCeeme Hee"efJeC³eele Dee}s}er pe}os³eJesÀ³eJesÀ / pe}os³eJeÀ ns        meoes<e pe}ceeHeJeÀ yeo}Ces DeeJeµ³eJeÀ Demeu³eeves             /       pe}ceeHeJeÀ ogªmle JeÀjCes DeeJeµ³eJeÀ Demeu³eeves             /       pe}ceeHeJeÀele HesÀjHeÀej               ³ee pe}ceeHeJeÀ eqmLeleerJej DeeJeÀejC³eele Dee}er Deensle. mLee³eer meefceleer "jeJe ¬eÀ.‰‹‰‹ efo.Šˆ.ˆŠ.Šˆ‰ vegmeej cebpetj Je efo.ˆ‰.ˆŒ.Šˆ‰ Heemetve ÒeYeeJeer  pe}DeeJeÀej efve³eceeJe}er efve³ece ¬eÀ.‹.‰ ([er) vegmeej  Keepeieer pe}ceeHeJeÀ   ceefnv³eeHes#ee DeefOeJeÀ JeÀeU veeogªmle Demeu³eeves HeeC³ee®ee Deboeefpele JeeHej cnCepes HeeC³ee®eer owefveJeÀ iejpe eEJeÀJee ceeieer} JeÀe}eJeOeerleer} Òel³e#e JeeHeje®³ee DeeOeejeJej mebieCevee JeÀªve JeÀe{}s}e JeeHej ³eeHewJeÀer pees peemle Demes} lees lemes®e l³ee JeeHejeJej  Š… DeefOeJeÀ  Jee{erves  DeeJeÀejC³eele  Dee}er  Deensle. meoj pe}ceeHeJeÀ yeo}er JeÀjC³eeyeeyele®eer  veesìerme  DeeHeCeeme ³eeHetJeea®e  ¬eÀ.                  efo  .                  DevJe³es osC³eele  Dee}er Deens. ³eemleJe meoj Jeeo ne efJe®eejele  IesC³eele  ³esCeej veener.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="238" y="812" width="48" height="20" isRemoveLineWhenBlank="true" uuid="ff4b9854-15f4-4db9-ab81-429bdb026ab0">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(TPR)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="96" y="812" width="44" height="16" uuid="49367a8e-926c-40b3-a32e-354661c9d14a">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(MMR)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="399" y="798" width="43" height="14" isRemoveLineWhenBlank="true" uuid="e46e7e05-2714-46ad-8824-9a213d83b959">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[(EXM)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="143" y="812" width="23" height="16" isRemoveLineWhenBlank="true" uuid="15435d5f-e513-43b4-9b3f-7de52457f2cf">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[iii)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="239" y="798" width="15" height="16" isRemoveLineWhenBlank="true" uuid="57df7811-e866-4730-b74d-1754871c1902">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[i)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="447" y="797" width="18" height="16" uuid="ff162657-100d-40f6-80e7-6588d4174fc7">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[ii)]]></text>
+			</staticText>
+			<textField pattern="">
+				<reportElement positionType="Float" x="131" y="191" width="93" height="16" uuid="322f72b1-f8c8-46af-89cc-32b8bbefc845"/>
+				<textFieldExpression><![CDATA[$P{date2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="256" y="257" width="87" height="20" uuid="f0901935-7268-4e9d-9f47-052d0e42fc28"/>
+				<textFieldExpression><![CDATA[$P{mmMaker}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="318" y="256" width="80" height="20" uuid="fba2a75b-a80d-4941-b2b4-3c173510e2de"/>
+				<textFieldExpression><![CDATA[$P{meterSize}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="409" y="242" width="81" height="17" uuid="e394e7c2-5cce-4b41-9f2c-07e3abb23545"/>
+				<textFieldExpression><![CDATA[$P{CS_CCN}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="34" y="272" width="69" height="18" uuid="8392d5c3-6351-4ca2-8afc-63187376fd74"/>
+				<textFieldExpression><![CDATA[$P{date3}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="149" y="286" width="60" height="20" uuid="5dec175f-76ce-48bf-99dc-a6a9453ff9fd"/>
+				<textFieldExpression><![CDATA[$F{CYCLE_DISPLAYAS}]]></textFieldExpression>
+			</textField>
+			<textField pattern="yyyy/MM/dd">
+				<reportElement positionType="Float" x="247" y="286" width="88" height="15" uuid="7df94e75-b262-419d-bdc6-87ca93b845f3"/>
+				<textFieldExpression><![CDATA[$F{bm_fromdt}]]></textFieldExpression>
+			</textField>
+			<textField pattern="yyyy/MM/dd">
+				<reportElement positionType="Float" x="34" y="300" width="76" height="17" uuid="4dccb246-0e98-499c-8b4d-30219c5a85ac"/>
+				<textFieldExpression><![CDATA[$F{bm_todt}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="90" y="917" width="60" height="15" isRemoveLineWhenBlank="true" uuid="ca30cd67-35fc-44cd-b511-3143f51f4046">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{meterRedingDetails}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="101" y="872" width="74" height="20" isRemoveLineWhenBlank="true" uuid="1705d25f-9a9d-42a9-83ad-7b9bfa0cbc17">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{CS_CCN}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="190" y="871" width="78" height="20" isRemoveLineWhenBlank="true" uuid="7c3c7a5c-002a-493c-bbca-6e4dcb8a150e">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{datecondno5}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="443" y="725" width="74" height="19" isRemoveLineWhenBlank="true" uuid="86237f30-9868-4c87-b58b-0f2a7d5e786a">
+					<printWhenExpression><![CDATA[$P{condNo4}.equals("4")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{CS_CCN}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="36" y="739" width="85" height="20" isRemoveLineWhenBlank="true" uuid="5a2d716f-4471-4f67-a191-ab94acdd40b1">
+					<printWhenExpression><![CDATA[$P{condNo4}.equals("4")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{datecondno4}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="45" y="604" width="69" height="14" isRemoveLineWhenBlank="true" uuid="107f6519-fb2f-4d66-9e2c-b90909451e72">
+					<printWhenExpression><![CDATA[$P{condNo3}.equals("3")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{meterRedingDetails}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="318" y="590" width="71" height="20" isRemoveLineWhenBlank="true" uuid="1116cde3-c192-4a4f-a86c-6e13c2ada5c1">
+					<printWhenExpression><![CDATA[$P{condNo3}.equals("3")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{meterSize}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="235" y="494" width="53" height="20" isRemoveLineWhenBlank="true" uuid="5b6a4f01-69f5-4415-ac34-3b66b73946ee">
+					<printWhenExpression><![CDATA[$P{condNo1}.equals("1")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[1.1.01/6.2.4 (2)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="451" y="917" width="39" height="15" isRemoveLineWhenBlank="true" uuid="1553c864-565c-4dab-8937-1fd046c3c50c">
+					<printWhenExpression><![CDATA[$P{condNo5}.equals("5")]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[online]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="LD_PFROM_SUB3" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" isFloatColumnFooter="true" uuid="93f8dfda-dd9f-48d5-b457-cb7d935c08d7">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="182"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="IDN_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+any_value(idn_no),
+any_value(idn_cons_name),
+any_value(loc_name),
+any_value(LOC_ADDRESS),
+any_value(address),
+any_value(site_address),
+any_value(PLUMBER_NAME),
+any_value(PLUMBER_ADDRESS),
+any_value(val1),
+any_value(val_details),
+any_value(createddatetime),
+fp_form_no,
+any_value(details)
+FROM
+(select
+i.APM_APPLICATION_ID idn_no,
+concat_ws(' ',COALESCE(i.APM_FNAME,''),COALESCE(i.APM_MNAME,''),COALESCE(i.APM_LNAME,'')) idn_cons_name,
+l.LOC_NAME_ENG loc_name,l.LOC_ADDRESS,
+concat_ws(' ',COALESCE(cmd.CS_ADDRESS_LINE1,''),COALESCE(cmd.CS_ADDRESS_LINE2,''),COALESCE(cmd.CS_ADDRESS_LINE3,''),COALESCE(cmd.CS_ADDRESS_LINE4,''),COALESCE(CMD.CS_PINCODE)) address,
+concat_ws(' ',COALESCE(cmd.CS_POSTAL_ADDRESS_LINE1,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE2,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE3,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE4,''),COALESCE(cmd.CS_PINCODE_POSTAL,'')) site_address,
+CONCAT_WS(' ',PM.PLUM_FNAME,PM.PLUM_MNAME,PM.PLUM_LNAME) PLUMBER_NAME,PM.PLUM_ADD PLUMBER_ADDRESS,
+fp.val1, fp.val_details,date_format(date(i.LMODDATE), '%d-%m-%Y') createddatetime,
+fp.fp_form_no,
+case
+
+when fp.fp_form_no = 1 then 'To submit the application form duly signed by applicants and License Plumber.'
+when fp.fp_form_no = 2 then 'To pay scrutiny fee as applicable.'
+when fp.fp_form_no = 3 then 'To submit appointment letter of License Plumber.'
+when fp.fp_form_no = 4 then 'To submit the  undertaking of License Plumber in prescribed format.'
+when fp.fp_form_no = 5 then 'To submit the  undertaking of applicant in prescribed format.'
+when fp.fp_form_no = 6 then 'To submit self attested and  also License Plumber attested copies of all documents.'
+when fp.fp_form_no = 7 then 'To submit chain agreements showing that hutments existing on or prior to 01.01.2000.'
+when fp.fp_form_no = 8 then 'To submit location sketch of hutment structures under reference with reference to prominent  structure from License Plumber.'
+when fp.fp_form_no = 9 then concat('To point out the site to Junior Engineer Water Works ',fp.val1,' by prior appointment.')
+when fp.fp_form_no = 10 then concat('There is inadequate pressure in water main in vicinity of the structures under reference as such water connection cannot be given in proximity of the structures of the applicants.  Water connection can be granted at a convenient place i.e. at ',fp.val1,'Applicant is requested to give his consent for the same and also to give Notarized Undertaking stating that applicant shall come forward for shifting of water connection on strengthened water main network at his cost in future. If applicant is not ready then application can be considered only after strengthening of water main network in the said area and therefore application under reference will be rejected.')
+when fp.fp_form_no = 11 then concat('There is no water main network in vicinity of the structures under reference as such water connection cannot be given in proximity of the structures of the applicants.  Water connection can be granted at a convenient place i.e. at ',fp.val1,' Applicant is requested to give his consent for the same and also to give Notarized Undertaking stating that applicant shall come forward for shifting of water connection on strengthened water main network at his cost in future. If applicant is not ready then application can be considered only after providing water main network in the said areaand therefore application under reference will be rejected.')
+when fp.fp_form_no = 12 then  fp.val_details
+when fp.fp_form_no = 13 then  fp.val_details
+ end details
+from tb_cfc_application_mst i ,tb_cfc_application_address a,tb_location_mas l,
+tb_wt_plum_mas PM,
+tb_wt_SLUM_FP_LETTER fp, tb_wt_csmr_info cm, tb_wt_csmr_add cmd
+where
+a.APM_APPLICATION_ID = i.APM_APPLICATION_ID and
+i.IDN_LOC_ID = l.LOC_ID AND
+cm.PLUM_ID = PM.PLUM_ID and
+fp.IDN_ID = i.APM_APPLICATION_ID and
+cm.APM_APPLICATION_ID=i.APM_APPLICATION_ID and
+cm.cs_id=cmd.cs_id and
+cm.CS_CCNCATEGORY1 in (select COD_ID from tb_comparent_det where COM_ID=(select COM_ID from tb_comparent_mas where CPM_ID=(Select CPM_ID from tb_comparam_mas where CPM_PREFIX='CCG')) and COD_VALUE in ('R','NR')) and
+i.isdeleted = 'N' and cm.isdeleted = 'N' and
+fp.isavl = 'Y'
+and i.APM_APPLICATION_ID = $P{IDN_ID} and date(fp.CREATEDDATETIME) = (select max(date(CREATEDDATETIME)) from tb_wt_SLUM_FP_LETTER where IDN_ID= $P{IDN_ID} and isavl='Y')
+
+
+union all
+
+select
+i.APM_APPLICATION_ID idn_no,
+concat_ws(' ',COALESCE(i.APM_FNAME,''),COALESCE(i.APM_MNAME,''),COALESCE(i.APM_LNAME,'')) idn_cons_name,
+l.LOC_NAME_ENG loc_name,l.LOC_ADDRESS,
+concat_ws(' ',COALESCE(cmd.CS_ADDRESS_LINE1,''),COALESCE(cmd.CS_ADDRESS_LINE2,''),COALESCE(cmd.CS_ADDRESS_LINE3,''),COALESCE(cmd.CS_ADDRESS_LINE4,''),COALESCE(CMD.CS_PINCODE)) address,
+concat_ws(' ',COALESCE(cmd.CS_POSTAL_ADDRESS_LINE1,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE2,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE3,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE4,''),COALESCE(cmd.CS_PINCODE_POSTAL,'')) site_address,
+Null PLUMBER_NAME,Null PLUMBER_ADDRESS,
+fp.val1, fp.val_details,date_format(date(i.LMODDATE), '%d-%m-%Y') createddatetime,fp.fp_form_no,
+case
+
+when fp.fp_form_no = 1 then 'To submit the application form duly signed by applicants and License Plumber.'
+when fp.fp_form_no = 2 then 'To pay scrutiny fee as applicable.'
+when fp.fp_form_no = 3 then 'To submit appointment letter of License Plumber.'
+when fp.fp_form_no = 4 then 'To submit the  undertaking of License Plumber in prescribed format.'
+when fp.fp_form_no = 5 then 'To submit the  undertaking of applicant in prescribed format.'
+when fp.fp_form_no = 6 then 'To submit self attested and  also License Plumber attested copies of all documents.'
+when fp.fp_form_no = 7 then 'To submit chain agreements showing that hutments existing on or prior to 01.01.2000.'
+when fp.fp_form_no = 8 then 'To submit location sketch of hutment structures under reference with reference to prominent  structure from License Plumber.'
+when fp.fp_form_no = 9 then concat('To point out the site to Junior Engineer Water Works ',fp.val1,' by prior appointment.')
+when fp.fp_form_no = 10 then concat('There is inadequate pressure in water main in vicinity of the structures under reference as such water connection cannot be given in proximity of the structures of the applicants.  Water connection can be granted at a convenient place i.e. at ',fp.val1,' Applicant is requested to give his consent for the same and also to give Notarized Undertaking stating that applicant shall come forward for shifting of water connection on strengthened water main network at his cost in future. If applicant is not ready then application can be considered only after strengthening of water main network in the said area and therefore application under reference will be rejected.')
+when fp.fp_form_no = 11 then concat('There is no water main network in vicinity of the structures under reference as such water connection cannot be given in proximity of the structures of the applicants.  Water connection can be granted at a convenient place i.e. at ',fp.val1,' Applicant is requested to give his consent for the same and also to give Notarized Undertaking stating that applicant shall come forward for shifting of water connection on strengthened water main network at his cost in future. If applicant is not ready then application can be considered only after providing water main network in the said areaand therefore application under reference will be rejected.')
+when fp.fp_form_no = 12 then  fp.val_details
+when fp.fp_form_no = 13 then  fp.val_details
+end details
+from tb_cfc_application_mst i ,tb_cfc_application_address a,tb_location_mas l,tb_wt_SLUM_FP_LETTER fp, tb_wt_csmr_info cm, tb_wt_csmr_add cmd
+where
+a.APM_APPLICATION_ID = i.APM_APPLICATION_ID and
+i.IDN_LOC_ID = l.LOC_ID AND
+fp.IDN_ID = i.APM_APPLICATION_ID and
+cm.APM_APPLICATION_ID=i.APM_APPLICATION_ID and
+cm.cs_id=cmd.cs_id and
+cm.CS_CCNCATEGORY1 in (select COD_ID from tb_comparent_det where COM_ID=(select COM_ID from tb_comparent_mas where CPM_ID=(Select CPM_ID from tb_comparam_mas where CPM_PREFIX='CCG')) and COD_VALUE in ('R','NR')) and
+i.isdeleted = 'N' and cm.isdeleted = 'N' and
+fp.isavl = 'Y' and cm.PLUM_ID is null
+and i.APM_APPLICATION_ID = $P{IDN_ID}  and date(fp.CREATEDDATETIME) = (select max(date(CREATEDDATETIME)) from tb_wt_SLUM_FP_LETTER where IDN_ID= $P{IDN_ID} and isavl='Y')
+
+
+UNION ALL
+
+select
+i.APM_APPLICATION_ID idn_no,
+concat_ws(' ',COALESCE(i.APM_FNAME,''),COALESCE(i.APM_MNAME,''),COALESCE(i.APM_LNAME,'')) idn_cons_name,
+l.LOC_NAME_ENG loc_name,
+l.LOC_ADDRESS,
+concat_ws(' ',COALESCE(cmd.CS_ADDRESS_LINE1,''),COALESCE(cmd.CS_ADDRESS_LINE2,''),COALESCE(cmd.CS_ADDRESS_LINE3,''),COALESCE(cmd.CS_ADDRESS_LINE4,''),COALESCE(CMD.CS_PINCODE)) address,
+concat_ws(' ',COALESCE(cmd.CS_POSTAL_ADDRESS_LINE1,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE2,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE3,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE4,''),COALESCE(cmd.CS_PINCODE_POSTAL,'')) site_address,
+CONCAT_WS(' ',PM.PLUM_FNAME,PM.PLUM_MNAME,PM.PLUM_LNAME) PLUMBER_NAME,
+PM.PLUM_ADD PLUMBER_ADDRESS,
+fp.val1, fp.val_details,date_format(date(i.LMODDATE), '%d-%m-%Y') createddatetime,fp.fp_form_no,
+case
+when fp.fp_form_no = 1 then 'To submit the application form duly signed by applicants and License Plumber.'
+when fp.fp_form_no = 2 then concat('To point out the site to Junior Engineer Water Works  ',l.LOC_NAME_ENG,'  ward by prior appointment.')
+when fp.fp_form_no = 3 then 'To submit consent from owner of the premises'
+when fp.fp_form_no = 4 then 'To submit Recent Rent Receipt  in the name of Applicant or his close Relative.'
+when fp.fp_form_no = 5 then 'To submit Valid Rent Agreement in the name of Applicant.'
+when fp.fp_form_no = 6 then concat('No Dues Certificate issued by AEWW  ',l.LOC_NAME_ENG,'  ward.')
+when fp.fp_form_no = 7 then concat('No Dues Certificate issued by A.A.and C  ',l.LOC_NAME_ENG,'  ward.')
+when fp.fp_form_no = 8 then 'To submit copy of all Sanctioned Plans and Commencement Certificate issued by the Planning Authority.'
+when fp.fp_form_no = 9 then 'To submit Plans sanctioned along with Occupation Certificate by the Planning Authority.'
+when fp.fp_form_no = 10 then 'To submit HE NOC issued by EEWW(P and R) / Remarks issued by Empanelled  Consultant.'
+when fp.fp_form_no = 11 then 'To submit Revised HE NOC issued by EEWW(P and R) / Revised  remarks issued by Empanelled  Consultant.'
+when fp.fp_form_no = 12 then 'To submit Trade License / Licenses issued by the Competent  Authority.'
+when fp.fp_form_no = 13 then 'To submit list of Minimum 25% of Occupants along with their Signatures.'
+when fp.fp_form_no = 14 then 'To submit the Documentary Evidence about existence of premises prior to 17/04/1964, datum line fixed for Residential Premises.'
+when fp.fp_form_no = 15 then 'To submit the Documentary Evidence about existence of premises prior to 01/04/1962, datum line fixed for Non Residential Premises.'
+when fp.fp_form_no = 16 then 'To submit appointment letter of license plumber.'
+when fp.fp_form_no = 17 then  fp.val_details
+when fp.fp_form_no = 18 then  fp.val_details
+when fp.fp_form_no = 19 then  fp.val_details
+when fp.fp_form_no = 20 then  fp.val_details
+ end details
+
+from tb_cfc_application_mst i ,tb_cfc_application_address a,tb_location_mas l,
+tb_wt_plum_mas PM,
+tb_wt_SLUM_FP_LETTER fp,tb_wt_csmr_info  cm, tb_wt_csmr_add cmd
+
+where
+a.APM_APPLICATION_ID = i.APM_APPLICATION_ID and
+i.IDN_LOC_ID = l.LOC_ID AND
+cm.PLUM_ID = PM.PLUM_ID and
+fp.IDN_ID = i.APM_APPLICATION_ID and
+cm.APM_APPLICATION_ID=i.APM_APPLICATION_ID and
+cm.cs_id=cmd.cs_id and
+cm.CS_CCNCATEGORY1 in (select COD_ID from tb_comparent_det where COM_ID=(select COM_ID from tb_comparent_mas where CPM_ID=(Select CPM_ID from tb_comparam_mas where CPM_PREFIX='CCG')) and COD_VALUE in ('P','H','L','C')) and
+i.isdeleted = 'N' and
+CM.isdeleted = 'N' and
+fp.isavl = 'Y'
+and i.APM_APPLICATION_ID = $P{IDN_ID}  and date(fp.CREATEDDATETIME) = (select max(date(CREATEDDATETIME)) from tb_wt_SLUM_FP_LETTER where IDN_ID= $P{IDN_ID} and isavl='Y')
+
+
+union all
+
+
+select
+i.APM_APPLICATION_ID idn_no,
+concat_ws(' ',COALESCE(i.APM_FNAME,''),COALESCE(i.APM_MNAME,''),COALESCE(i.APM_LNAME,'')) idn_cons_name,
+l.LOC_NAME_ENG loc_name,
+l.LOC_ADDRESS,
+concat_ws(' ',COALESCE(cmd.CS_ADDRESS_LINE1,''),COALESCE(cmd.CS_ADDRESS_LINE2,''),COALESCE(cmd.CS_ADDRESS_LINE3,''),COALESCE(cmd.CS_ADDRESS_LINE4,''),COALESCE(CMD.CS_PINCODE)) address,
+concat_ws(' ',COALESCE(cmd.CS_POSTAL_ADDRESS_LINE1,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE2,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE3,''),COALESCE(cmd.CS_POSTAL_ADDRESS_LINE4,''),COALESCE(cmd.CS_PINCODE_POSTAL,'')) site_address,
+NULL PLUMBER_NAME,NULL PLUMBER_ADDRESS,
+fp.val1,
+fp.val_details,
+date_format(date(i.LMODDATE), '%d-%m-%Y') createddatetime,fp.fp_form_no,
+case
+when fp.fp_form_no = 1 then 'To submit the application form duly signed by applicants and License Plumber.'
+when fp.fp_form_no = 2 then concat('To point out the site to Junior Engineer Water Works  ',l.LOC_NAME_ENG,'  ward by prior appointment.')
+when fp.fp_form_no = 3 then 'To submit consent from owner of the premises'
+when fp.fp_form_no = 4 then 'To submit Recent Rent Receipt  in the name of Applicant or his close Relative.'
+when fp.fp_form_no = 5 then 'To submit Valid Rent Agreement in the name of Applicant.'
+when fp.fp_form_no = 6 then concat('No Dues Certificate issued by AEWW  ',l.LOC_NAME_ENG,'  ward.')
+when fp.fp_form_no = 7 then concat('No Dues Certificate issued by A.A.and C  ',l.LOC_NAME_ENG,'  ward.')
+when fp.fp_form_no = 8 then 'To submit copy of all Sanctioned Plans and Commencement Certificate issued by the Planning Authority.'
+when fp.fp_form_no = 9 then 'To submit Plans sanctioned along with Occupation Certificate by the Planning Authority.'
+when fp.fp_form_no = 10 then 'To submit HE NOC issued by EEWW(P and R) / Remarks issued by Empanelled  Consultant.'
+when fp.fp_form_no = 11 then 'To submit Revised HE NOC issued by EEWW(P and R) / Revised  remarks issued by Empanelled  Consultant.'
+when fp.fp_form_no = 12 then 'To submit Trade License / Licenses issued by the Competent  Authority.'
+when fp.fp_form_no = 13 then 'To submit list of Minimum 25% of Occupants along with their Signatures.'
+when fp.fp_form_no = 14 then 'To submit the Documentary Evidence about existence of premises prior to 17/04/1964, datum line fixed for Residential Premises.'
+when fp.fp_form_no = 15 then 'To submit the Documentary Evidence about existence of premises prior to 01/04/1962, datum line fixed for Non Residential Premises.'
+when fp.fp_form_no = 16 then  'To submit appointment letter of license plumber.'
+when fp.fp_form_no = 17 then  fp.val_details
+when fp.fp_form_no = 18 then  fp.val_details
+when fp.fp_form_no = 19 then  fp.val_details
+when fp.fp_form_no = 20 then  fp.val_details
+end details
+
+
+from tb_cfc_application_mst i ,tb_cfc_application_address a,tb_location_mas l,tb_wt_SLUM_FP_LETTER fp, tb_wt_csmr_info cm, tb_wt_csmr_add cmd
+
+where
+a.APM_APPLICATION_ID = i.APM_APPLICATION_ID and
+i.IDN_LOC_ID = l.LOC_ID AND
+fp.IDN_ID = i.APM_APPLICATION_ID and
+cm.APM_APPLICATION_ID=i.APM_APPLICATION_ID and
+cm.cs_id=cmd.cs_id and
+cm.CS_CCNCATEGORY1 in (select COD_ID from tb_comparent_det where COM_ID=(select COM_ID from tb_comparent_mas where CPM_ID=(Select CPM_ID from tb_comparam_mas where CPM_PREFIX='CCG')) and COD_VALUE in ('P','H','L','C')) and
+i.isdeleted = 'N' and
+CM.isdeleted = 'N' and cm.PLUM_ID is null and 
+fp.isavl = 'Y'
+and i.APM_APPLICATION_ID = $P{IDN_ID}  and date(fp.CREATEDDATETIME) = (select max(date(CREATEDDATETIME)) from tb_wt_SLUM_FP_LETTER where IDN_ID= $P{IDN_ID} and isavl='Y')) AS TBL1
+]]>
+	</queryString>
+	<field name="any_value(idn_no)" class="java.lang.Long"/>
+	<field name="any_value(idn_cons_name)" class="java.lang.String"/>
+	<field name="any_value(loc_name)" class="java.lang.String"/>
+	<field name="any_value(LOC_ADDRESS)" class="java.lang.String"/>
+	<field name="any_value(address)" class="java.lang.String"/>
+	<field name="any_value(site_address)" class="java.lang.String"/>
+	<field name="any_value(PLUMBER_NAME)" class="java.lang.String"/>
+	<field name="any_value(PLUMBER_ADDRESS)" class="java.lang.String"/>
+	<field name="any_value(val1)" class="java.lang.String"/>
+	<field name="any_value(val_details)" class="java.lang.String"/>
+	<field name="any_value(createddatetime)" class="java.lang.String"/>
+	<field name="fp_form_no" class="java.lang.Long"/>
+	<field name="any_value(details)" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="263" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-1" x="0" y="16" width="535" height="17" uuid="ab120406-26ab-4f45-b57a-2b2fa93d0b87"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<textFieldExpression><![CDATA["HYDRAULIC ENGINEER’S DEPARTMENT"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-2" x="0" y="0" width="535" height="17" uuid="747fb6bb-485e-4abd-9e14-bfc43013c16e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Brihanmumbai Municipal Corporation (BMC)"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-9" x="108" y="163" width="427" height="31" uuid="8e7be685-6610-46f3-bfb2-7083053e461d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Subject:-Application for water connection for property situated at "+$F{any_value(site_address)}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-12" x="0" y="109" width="32" height="17" uuid="6f1d70fa-dfb8-48fb-9a82-2e508ebd0211"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["To,"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-13" x="0" y="218" width="88" height="14" uuid="52be28ac-6e47-463e-8c68-ae6e704c1cc7"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Dear Sir/Madam,"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-14" x="0" y="232" width="218" height="14" uuid="2db74139-18fd-4307-bb05-b91d56d2887b"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Please refer your above referred application"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-15" x="0" y="246" width="535" height="14" uuid="85224ff5-7a98-48da-8f3e-ab4ed1e86ec5"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Your application will be processed further after submission / compliance of following documents."]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-30" x="258" y="41" width="277" height="15" uuid="0cefe48e-e123-47fc-bea7-deac1b270c13"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA["Office of Assistant Engineer (Water Works)"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-31" x="0" y="126" width="535" height="17" uuid="40b746cc-f3ad-48c7-82d1-b2da1260348a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{any_value(idn_cons_name)}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-32" x="0" y="142" width="535" height="19" uuid="7c7b3598-085b-479f-9fa9-ca89d96de8e4"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{any_value(address)}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField-33" x="108" y="196" width="427" height="18" uuid="bc45534d-5c5d-4590-830c-f76608cf0ddf"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Reference:- 1. Your application vide IDN no. "+$F{any_value(idn_no)}+" received on "+$F{any_value(createddatetime)}+""]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement key="line-1" x="0" y="38" width="535" height="1" uuid="6b0417bd-8d2f-4470-942a-68241a50ade4"/>
+			</line>
+			<textField>
+				<reportElement x="258" y="52" width="228" height="51" uuid="28f5b5d2-fe71-4fca-ba44-f7374ce8b489"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{any_value(LOC_ADDRESS)}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="15">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="33" y="2" width="502" height="13" isRemoveLineWhenBlank="true" uuid="688fe071-fd5e-4397-913e-54b2797959da"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{any_value(details)}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="1" y="2" width="29" height="13" isRemoveLineWhenBlank="true" uuid="c6037b1d-568f-4409-bc45-41534c0e296f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<lastPageFooter>
+		<band height="160" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-42" x="0" y="3" width="535" height="29" uuid="3cece995-d433-45f8-b707-968125f1b685"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Note:- If compliance is not submitted in this office within 15 days then your application shall stands cancelled without any further notice. In such circumstances you will have to submit fresh application."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-45" x="299" y="34" width="220" height="15" uuid="733ebe5a-ab3b-4a2e-a97b-2d4e45976ae2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["Your’s Faithfully,"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-46" x="5" y="115" width="530" height="14" uuid="5f7b98a9-2ddb-4546-91fc-57412bf99238"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{any_value(PLUMBER_NAME)}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-47" x="5" y="146" width="237" height="14" uuid="3dfe5030-c256-4c11-b312-f5531ab177ed"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[($F{any_value(PLUMBER_NAME)}==null && $F{any_value(PLUMBER_ADDRESS)}==null) ? null:"For information and doing needful please."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-48" x="299" y="74" width="222" height="19" uuid="545bb30b-4304-4474-9de9-1fa5a080d617"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["Assitant Engineer (Water works) "+$F{any_value(loc_name)}+""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-49" x="5" y="96" width="237" height="14" uuid="11a9b2a7-993a-4838-8a34-500921788a21"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[($F{any_value(PLUMBER_NAME)}==null && $F{any_value(PLUMBER_ADDRESS)}==null) ? null: "Copy to License plumber"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-46" x="4" y="132" width="530" height="14" uuid="03f2930c-1428-4875-baeb-5a2d07ede32f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{any_value(PLUMBER_ADDRESS)}]]></textFieldExpression>
+			</textField>
+		</band>
+	</lastPageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

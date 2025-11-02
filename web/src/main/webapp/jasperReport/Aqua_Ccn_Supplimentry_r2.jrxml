@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Aqua_Ccn_Supplimentry_r2" pageWidth="297" pageHeight="555" columnWidth="297" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="8cdc7ecf-5bf7-4b4b-9e41-e60cdd9bcfb8">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="3.797498335832415"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="receiptCode" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select  distinct rm.RM_RCPTID,m.BANKID ,rm.RM_RCPTNO RECEIPT_CODE,
+m.RD_CHEQUEDDNO INST_INST_NUMBER,
+date_format(m.RD_CHEQUEDDDATE,'%Y-%m-%d') INST_INST_DATE,
+m.RD_INS_MICR_CODE INST_INS_MICR_CODE,
+sum(m.RD_AMOUNT) inst_amount,
+case
+when ADDITIONAL_REF_NO !=0 then
+(select concat('MCGM',TRAN_CM_ID) from tb_onl_tran_mas_service sd where REFERENCE_ID=rm.ADDITIONAL_REF_NO limit 1 )
+when rm.APM_APPLICATION_ID !=0 then
+(select concat('MCGM',TRAN_CM_ID) from tb_onl_tran_mas_service sd where REFERENCE_ID=rm.APM_APPLICATION_ID limit 1 )
+end
+TRAN_CM_ID
+from tb_receipt_mas rm,tb_receipt_mode m
+where m.RM_RCPTID=rm.RM_RCPTID
+  and rm.RM_RCPTNO=$P{receiptCode}
+Group by  rm.RM_RCPTID,rm.RM_RCPTNO,m.BANKID,m.RD_INS_MICR_CODE,m.RD_CHEQUEDDNO,date_format(m.RD_CHEQUEDDDATE,'%Y-%m-%d')]]>
+	</queryString>
+	<field name="RM_RCPTID" class="java.lang.Long">
+		<fieldDescription><![CDATA[primary Key]]></fieldDescription>
+	</field>
+	<field name="BANKID" class="java.lang.Long">
+		<fieldDescription><![CDATA[Customer Bank Reference key]]></fieldDescription>
+	</field>
+	<field name="RECEIPT_CODE" class="java.lang.String"/>
+	<field name="INST_INST_NUMBER" class="java.lang.Long"/>
+	<field name="INST_INST_DATE" class="java.lang.String"/>
+	<field name="INST_INS_MICR_CODE" class="java.lang.Long"/>
+	<field name="inst_amount" class="java.math.BigDecimal"/>
+	<field name="TRAN_CM_ID" class="java.lang.String"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="11" splitType="Prevent">
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement key="textField" x="1" y="1" width="60" height="10" uuid="7f2ac67e-172a-42bf-8512-4264223800d4"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{INST_INST_DATE}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" x="62" y="1" width="48" height="10" uuid="bafc0ecb-4e03-4a3b-936c-25af9c48f80d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{INST_INST_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="109" y="1" width="60" height="10" uuid="298fb973-323b-457b-bb7f-014143eaca70"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{INST_INS_MICR_CODE}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" x="168" y="1" width="74" height="10" uuid="b40a4dde-ed98-4d87-9e55-49dabce652bf"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{inst_amount}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="241" y="1" width="56" height="10" uuid="c87b6d82-73e9-4e30-beb9-7db1b820a2f1"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TRAN_CM_ID}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Prevent"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

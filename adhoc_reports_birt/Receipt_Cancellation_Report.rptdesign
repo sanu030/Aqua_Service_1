@@ -1,0 +1,1373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.8.0.v201805221921</property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="fromDate" id="6">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="toDate" id="7">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="locId" id="8">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="New BIRT JDBC Data Source(3)" id="4">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://192.168.100.16:3306/aqua_16</property>
+            <property name="odaUser">dev</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">RGV2IzEyMzQ1</encrypted-property>
+            <property name="odaJndiName">java:/MySqlDS</property>
+            <property name="OdaConnProfileName">New BIRT JDBC Data Source(3)</property>
+            <property name="OdaConnProfileStorePath">Aqua_16.cps</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set" id="9">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">CCN_IDN</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CCN_IDN</text-property>
+                    <text-property name="heading">CCN_IDN</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">createddatetime</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">createddatetime</text-property>
+                    <text-property name="heading">createddatetime</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">user_id</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">user_id</text-property>
+                    <text-property name="heading">user_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">createdat</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">createdat</text-property>
+                    <text-property name="heading">createdat</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">RM_RCPTID</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">RM_RCPTID</text-property>
+                    <text-property name="heading">RM_RCPTID</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">RM_RCPTNO</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">RM_RCPTNO</text-property>
+                    <text-property name="heading">RM_RCPTNO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">RC_RECEIPT_AMOUNT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">RC_RECEIPT_AMOUNT</text-property>
+                    <text-property name="heading">RC_RECEIPT_AMOUNT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">RECEIPT_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">RECEIPT_DATE</text-property>
+                    <text-property name="heading">RECEIPT_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">RECEIPT_CAN__DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">RECEIPT_CAN__DATE</text-property>
+                    <text-property name="heading">RECEIPT_CAN__DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">RC_REASON_OF_CANCELLATION</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">RC_REASON_OF_CANCELLATION</text-property>
+                    <text-property name="heading">RC_REASON_OF_CANCELLATION</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CAN_BY</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CAN_BY</text-property>
+                    <text-property name="heading">CAN_BY</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">LOC_NAME_ENG</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">LOC_NAME_ENG</text-property>
+                    <text-property name="heading">LOC_NAME_ENG</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">TODAY</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">TODAY</text-property>
+                    <text-property name="heading">TODAY</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DEPARTMENT</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DEPARTMENT</text-property>
+                    <text-property name="heading">DEPARTMENT</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">locId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_2</property>
+                    <property name="paramName">fromDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">2</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_3</property>
+                    <property name="paramName">toDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">3</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_4</property>
+                    <property name="paramName">locId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">4</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_5</property>
+                    <property name="paramName">fromDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">5</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_6</property>
+                    <property name="paramName">toDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">6</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_7</property>
+                    <property name="paramName">locId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">7</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_8</property>
+                    <property name="paramName">fromDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">8</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_9</property>
+                    <property name="paramName">toDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">9</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_10</property>
+                    <property name="paramName">locId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">10</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_11</property>
+                    <property name="paramName">fromDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">11</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_12</property>
+                    <property name="paramName">toDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">12</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_13</property>
+                    <property name="paramName">locId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">13</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_14</property>
+                    <property name="paramName">fromDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">14</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_15</property>
+                    <property name="paramName">toDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">15</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">CCN_IDN</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">createddatetime</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">user_id</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">createdat</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">RM_RCPTID</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">RM_RCPTNO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">RC_RECEIPT_AMOUNT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">RECEIPT_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">RECEIPT_CAN__DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">RC_REASON_OF_CANCELLATION</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">CAN_BY</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">LOC_NAME_ENG</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">TODAY</property>
+                        <property name="dataType">date</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">DEPARTMENT</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">CCN_IDN</property>
+                    <property name="nativeName">CCN_IDN</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">createddatetime</property>
+                    <property name="nativeName">createddatetime</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">user_id</property>
+                    <property name="nativeName">user_id</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">createdat</property>
+                    <property name="nativeName">createdat</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">RM_RCPTID</property>
+                    <property name="nativeName">RM_RCPTID</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">RM_RCPTNO</property>
+                    <property name="nativeName">RM_RCPTNO</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">RC_RECEIPT_AMOUNT</property>
+                    <property name="nativeName">RC_RECEIPT_AMOUNT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">RECEIPT_DATE</property>
+                    <property name="nativeName">RECEIPT_DATE</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">RECEIPT_CAN__DATE</property>
+                    <property name="nativeName">RECEIPT_CAN__DATE</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">RC_REASON_OF_CANCELLATION</property>
+                    <property name="nativeName">RC_REASON_OF_CANCELLATION</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">CAN_BY</property>
+                    <property name="nativeName">CAN_BY</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">LOC_NAME_ENG</property>
+                    <property name="nativeName">LOC_NAME_ENG</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">TODAY</property>
+                    <property name="nativeName">TODAY</property>
+                    <property name="dataType">date</property>
+                    <property name="nativeDataType">91</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">DEPARTMENT</property>
+                    <property name="nativeName">DEPARTMENT</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select
+CCN_IDN,
+createddatetime,
+user_id,
+createdat,
+RM_RCPTID,
+RM_RCPTNO,
+RC_RECEIPT_AMOUNT,
+RECEIPT_DATE, RECEIPT_CAN__DATE, RC_REASON_OF_CANCELLATION, CAN_BY, LOC_NAME_ENG, TODAY, DEPARTMENT/*, paymode*/ from
+(
+SELECT
+CM.CS_CCN CCN_IDN,
+arc.createddatetime,
+1 user_id,
+arc.createdat,
+AR.RM_RCPTID,
+AR.RM_RCPTNO,
+sum(am.RD_AMOUNT) RC_RECEIPT_AMOUNT,
+AR.RM_DATE RECEIPT_DATE,
+ARC.CREATEDDATETIME RECEIPT_CAN__DATE,
+ARC.RC_REASON_OF_CANCELLATION,
+AU.EMPLOGINNAME CAN_BY,
+AL.LOC_NAME_ENG,
+curdate() TODAY,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID=2) AS DEPARTMENT/*,
+(select cpd_desc from tb_comparam_det where cpd_id=CPD_FEEMODE) paymode*/
+FROM TB_RECEIPT_MAS AR
+join ABM_RECEIPT_CANCELLATION ARC on AR.RM_RCPTID = ARC.RC_RECEIPT_ID
+join tb_receipt_mode am on ar.RM_RCPTID=am.RM_RCPTID
+join employee AU on AU.EMPID= ARC.CREATEDBY
+join tb_LOCATION_mas AL on ARC.CREATEDAT = AL.LOC_ID
+left join tb_wt_csmr_info CM on AR.ADDITIONAL_REF_NO = CM.cs_id
+WHERE
+ARC.ISDELETED = 'N' AND
+ARC.CREATEDAT =? and
+date_format(ARC.CREATEDDATETIME,'%Y-%m-%d') between ? and ?
+AND CM.ISDELETED = 'N' and supp_bill_id is null
+group by CM.CS_CCN,arc.createddatetime,arc.createdat, AR.RM_RCPTID,AR.RM_RCPTNO,AR.RM_DATE,ARC.CREATEDDATETIME,
+ARC.RC_REASON_OF_CANCELLATION,AU.EMPLOGINNAME,AL.LOC_NAME_ENG/*,CPD_FEEMODE*/
+
+union all
+SELECT
+case
+when CM.APM_APPLICATION_ID!=0 then
+(select coalesce(ats.REF_NO,ats.APM_APPLICATION_ID) from tb_cfc_application_mst ats where ats.APM_APPLICATION_ID in(CM.APM_APPLICATION_ID) limit 1)
+when AR.ADDITIONAL_REF_NO!=0 then
+(select cm.CS_CCN from tb_wt_csmr_info cm where cm.CS_ID=AR.ADDITIONAL_REF_NO limit 1) end CCN_IDN,
+arc.createddatetime,
+1 user_id,
+arc.createdat,
+AR.RM_RCPTID,
+AR.RM_RCPTNO,
+sum(am.RD_AMOUNT) RC_RECEIPT_AMOUNT,
+AR.RM_DATE RECEIPT_DATE,
+ARC.CREATEDDATETIME RECEIPT_CAN__DATE,
+ARC.RC_REASON_OF_CANCELLATION,
+AU.EMPLOGINNAME CAN_BY,
+
+AL.LOC_NAME_ENG,
+curdate() TODAY,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID=2) AS DEPARTMENT/*,
+(select cpd_desc from tb_comparam_det where cpd_id=CPD_FEEMODE) paymode*/
+
+FROM TB_RECEIPT_MAS AR
+join ABM_RECEIPT_CANCELLATION ARC on AR.RM_RCPTID = ARC.RC_RECEIPT_ID
+join tb_receipt_mode am on ar.RM_RCPTID=am.RM_RCPTID
+join employee AU on AU.EMPID= ARC.CREATEDBY
+join tb_LOCATION_mas AL on ARC.CREATEDAT = AL.LOC_ID
+left join tb_bill_mas CM on Am.supp_bill_id = CM.bm_id
+WHERE ARC.ISDELETED = 'N' AND
+ARC.CREATEDAT = ? and
+date_format(arc.CREATEDDATETIME,'%Y-%m-%d') between ? and ?
+AND CM.ISDELETED = 'N' and supp_bill_id is not null
+group by CM.APM_APPLICATION_ID,arc.createddatetime,arc.createdat, AR.RM_RCPTID,AR.RM_RCPTNO,AR.RM_DATE,ARC.CREATEDDATETIME,
+ARC.RC_REASON_OF_CANCELLATION,AU.EMPLOGINNAME,AL.LOC_NAME_ENG/*,CPD_FEEMODE*/
+
+union all
+select
+case
+when AR.APM_APPLICATION_ID!=0 then
+(select coalesce(ats.REF_NO,ats.APM_APPLICATION_ID) from tb_cfc_application_mst ats where ats.APM_APPLICATION_ID in(AR.APM_APPLICATION_ID) limit 1)
+when AR.ADDITIONAL_REF_NO!=0 then
+(select cm.CS_CCN from tb_wt_csmr_info cm where cm.CS_ID=AR.ADDITIONAL_REF_NO limit 1) end CCN_IDN,
+ar.CREATED_DATE,1 user_id,ar.field_id, AR.RM_RCPTID,
+AR.RM_RCPTNO,
+-- sum(COALESCE(AR.RM_AMOUNT, 0) + COALESCE(AR.REBATE, 0)) RC_RECEIPT_AMOUNT, -- Ask Siddesh why used
+sum(COALESCE(AR.RM_AMOUNT, 0)) RC_RECEIPT_AMOUNT,
+AR.RM_DATE RECEIPT_DATE,
+AR.UPDATED_DATE RECEIPT_CAN__DATE,
+AR.RECEIPT_DEL_REMARK,
+AU.EMPLOGINNAME CAN_BY,
+
+AL.LOC_NAME_ENG,
+curdate() TODAY,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID=2) AS DEPARTMENT
+/*,(select cpd_desc from tb_comparam_det where cpd_id=CPD_FEEMODE) paymode*/
+FROM TB_RECEIPT_MAS AR
+-- join tb_receipt_mode am on ar.RM_RCPTID=am.RM_RCPTID
+join tb_LOCATION_mas AL on AR.field_id = AL.LOC_ID
+join employee AU on AU.EMPID= AR.UPDATED_BY
+/*left join tb_bill_mas CM on Am.supp_bill_id = CM.bm_id*/
+WHERE -- ar.rm_date > '2020-01-10' and
+AR.field_id = ?
+and ar.RECEIPT_DEL_FLAG='Y' and
+date_format(AR.RECEIPT_DEL_DATE,'%Y-%m-%d') between ? and ?
+-- AND CM.ISDELETED = 'N'
+group by AR.APM_APPLICATION_ID,ar.CREATED_DATE,ar.field_id, AR.RM_RCPTID,AR.RM_RCPTNO,AR.RM_DATE,AR.UPDATED_DATE,
+AR.RECEIPT_DEL_REMARK,AU.EMPLOGINNAME,AL.LOC_NAME_ENG/*,CPD_FEEMODE*/
+UNION ALL
+select
+case
+when ARE.RECEIPT_CCN_ID!=0 then
+(select cm.CS_CCN from tb_wt_csmr_info cm where cm.CS_ID=ARE.RECEIPT_CCN_ID limit 1) end CCN_IDN,
+DATE(are.CREATEDDATETIME) CREATED_DATE,
+1 user_id,
+are.CREATEDAT field_id,
+ARE.RECEIPT_ID RM_RCPTID,
+ARE.RECEIPT_CODE RM_RCPTNO,
+sum(COALESCE(ARE.RECEIPT_AMOUNT, 0)) RC_RECEIPT_AMOUNT,
+ARE.RECEIPT_DATE RECEIPT_DATE,
+ARE.LASTUPDATEDDATETIME RECEIPT_CAN__DATE,
+ARE.RECEIPT_REMARKS RECEIPT_DEL_REMARK,
+AU.EMPLOGINNAME CAN_BY,
+
+AL.LOC_NAME_ENG,
+curdate() TODAY,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID=2) AS DEPARTMENT
+
+FROM tb_wt_oldbill_receipt are
+join tb_LOCATION_mas AL on ARE.CREATEDAT = AL.LOC_ID
+join employee AU on AU.EMPID= ARE.LASTUPDATEDBY
+
+WHERE
+ARE.CREATEDAT = ?
+and arE.ISDELETED='Y' and
+arE.RECEIPT_DATE between ? and ?
+
+group by
+arE.CREATEDDATETIME,
+arE.CREATEDAT,
+ARE.RECEIPT_ID,
+ARE.RECEIPT_CODE,
+ARE.RECEIPT_DATE,
+ARE.LASTUPDATEDDATETIME,
+ARE.RECEIPT_REMARKS,
+AU.EMPLOGINNAME
+
+UNION ALL
+
+select
+case
+when ARE.RECEIPT_CCN_ID!=0 then
+(select cm.CS_CCN from tb_wt_csmr_info cm where cm.CS_ID=ARE.RECEIPT_CCN_ID limit 1) end CCN_IDN,
+DATE(ar.CREATEDDATETIME) CREATED_DATE,
+1 user_id,
+ar.CREATEDAT field_id,
+AR.RC_RECEIPT_ID RM_RCPTID,
+ARE.RECEIPT_CODE RM_RCPTNO,
+-- sum(COALESCE(AR.RM_AMOUNT, 0) + COALESCE(AR.REBATE, 0)) RC_RECEIPT_AMOUNT, -- Ask Siddesh why used
+sum(COALESCE(AR.RC_RECEIPT_AMOUNT, 0)) RC_RECEIPT_AMOUNT,
+AR.RC_RECEIPT_DATE RECEIPT_DATE,
+AR.LASTUPDATEDDATETIME RECEIPT_CAN__DATE,
+AR.RC_REASON_OF_CANCELLATION RECEIPT_DEL_REMARK,
+AU.EMPLOGINNAME CAN_BY,
+
+AL.LOC_NAME_ENG,
+curdate() TODAY,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID=2) AS DEPARTMENT
+/*,(select cpd_desc from tb_comparam_det where cpd_id=CPD_FEEMODE) paymode*/
+FROM tb_wt_oldbillreceipt_cancl AR
+JOIN tb_wt_oldbill_receipt are
+on ar.rc_receipt_id=are.RECEIPT_ID
+join tb_LOCATION_mas AL on AR.CREATEDAT = AL.LOC_ID
+join employee AU on AU.EMPID= AR.LASTUPDATEDBY
+/*left join tb_bill_mas CM on Am.supp_bill_id = CM.bm_id*/
+WHERE -- ar.rm_date > '2020-01-10' and
+ARE.CREATEDAT = ?
+and arE.ISDELETED='Y' and
+date_format(AR.LASTUPDATEDDATETIME,'%Y-%m-%d') between ? and ?
+-- AND CM.ISDELETED = 'N'
+group by ar.CREATEDDATETIME,ar.CREATEDAT,AR.RC_RECEIPT_ID,ARE.RECEIPT_CODE,AR.RC_RECEIPT_AMOUNT,AR.RC_RECEIPT_DATE,AR.LASTUPDATEDDATETIME,AR.RC_REASON_OF_CANCELLATION,AU.EMPLOGINNAME
+
+/*union all
+
+select
+case
+when AR.APM_APPLICATION_ID!=0 then
+(select ats.REF_NO from tb_cfc_application_mst ats where ats.APM_APPLICATION_ID in(AR.APM_APPLICATION_ID) limit 1)
+when AR.ADDITIONAL_REF_NO!=0 then
+(select cm.CS_CCN from tb_wt_csmr_info cm where cm.CS_ID=AR.ADDITIONAL_REF_NO limit 1) end CCN_IDN,
+ar.CREATED_DATE,1 user_id,ar.field_id, AR.RM_RCPTID,
+AR.RM_RCPTNO,
+sum(COALESCE(AR.RM_AMOUNT, 0) + COALESCE(AR.REBATE, 0)) RC_RECEIPT_AMOUNT,
+AR.RM_DATE RECEIPT_DATE,
+AR.UPDATED_DATE RECEIPT_CAN__DATE,
+AR.RECEIPT_DEL_REMARK,
+AU.EMPLOGINNAME CAN_BY,
+(select EMPLOGINNAME from employee AU2 where AU2.EMPID =1)USER_LOGIN,
+AL.LOC_NAME_ENG,
+curdate() TODAY,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID=2) AS DEPARTMENT
+/*,(select cpd_desc from tb_comparam_det where cpd_id=CPD_FEEMODE) paymode*/
+/*FROM TB_RECEIPT_MAS AR
+-- join tb_receipt_mode am on ar.RM_RCPTID=am.RM_RCPTID
+join tb_LOCATION_mas AL on AR.field_id = AL.LOC_ID
+join employee AU on AU.EMPID= AR.UPDATED_BY
+/*left join tb_bill_mas CM on Am.supp_bill_id = CM.bm_id*/
+/*WHERE ar.rm_date < '2020-01-10' and
+AR.field_id = 20 and ar.RECEIPT_DEL_FLAG='Y' and AR.APM_APPLICATION_ID is not null and AR.ADDITIONAL_REF_NO is not null and
+date_format(AR.RM_DATE,'%Y-%m-%d') between '2020-03-14' and '2020-03-14'
+-- AND CM.ISDELETED = 'N'
+group by AR.APM_APPLICATION_ID,ar.CREATED_DATE,ar.field_id, AR.RM_RCPTID,AR.RM_RCPTNO,AR.RM_DATE,AR.UPDATED_DATE,
+AR.RECEIPT_DEL_REMARK,AU.EMPLOGINNAME,AL.LOC_NAME_ENG/*,CPD_FEEMODE*/
+
+
+-- union all
+--
+-- SELECT (select cs_ccn from tb_wt_csmr_info ats where ats.cs_id in (ar.ADDITIONAL_REF_NO) limit 1) CCN_IDN,
+-- ar.CREATED_DATE,1 user_id,ar.field_id, AR.RM_RCPTID,
+-- AR.RM_RCPTNO,
+-- sum(am.RD_AMOUNT) RC_RECEIPT_AMOUNT,
+-- AR.RM_DATE RECEIPT_DATE,
+-- AR.UPDATED_DATE RECEIPT_CAN__DATE,
+-- AR.RECEIPT_DEL_REMARK,
+-- AU.EMPLOGINNAME CAN_BY,
+-- (select EMPLOGINNAME from employee AU2 where AU2.EMPID =1)USER_LOGIN,
+-- AL.LOC_NAME_ENG,
+-- curdate() TODAY,
+-- (select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID=2) AS DEPARTMENT,
+-- (select cpd_desc from tb_comparam_det where cpd_id=CPD_FEEMODE) paymode
+-- FROM TB_RECEIPT_MAS AR
+-- -- join tb_receipt_mode am on ar.RM_RCPTID=am.RM_RCPTID
+-- join employee AU on AU.EMPID= AR.UPDATED_BY
+-- join tb_LOCATION_mas AL on AR.field_id = AL.LOC_ID
+-- left join tb_wt_bill_mas CM on ar..bm_idno = CM.bm_idno
+-- WHERE ar.rm_date > '2020-01-10' and
+-- AR.field_id = 20 and ar.RECEIPT_DEL_FLAG='Y' and
+-- date_format(AR.RM_DATE,'%Y-%m-%d') between date_format('2020-03-03','%Y-%m-%d') and date_format('2020-03-03','%Y-%m-%d')
+-- AND CM.ISDELETED = 'N' and supp_bill_id is null
+-- group by ar.CREATED_DATE,ar.field_id, AR.RM_RCPTID,AR.RM_RCPTNO,AR.RM_DATE,AR.UPDATED_DATE,
+-- AR.RECEIPT_DEL_REMARK,AU.EMPLOGINNAME,AL.LOC_NAME_ENG,CPD_FEEMODE,ar.ADDITIONAL_REF_NO
+
+
+/*
+SELECT CM.CS_CCN CCN_IDN,arc.createddatetime,1 user_id,arc.createdat, AR.RM_RCPTID,
+AR.RM_RCPTNO,
+ARC.RC_RECEIPT_AMOUNT,
+AR.RM_DATE RECEIPT_DATE,
+ARC.CREATEDDATETIME RECEIPT_CAN__DATE,
+ARC.RC_REASON_OF_CANCELLATION,
+AU.EMPLOGINNAME CAN_BY,
+(select EMPLOGINNAME from employee AU2 where AU2.EMPID =)USER_LOGIN,
+AL.LOC_NAME_ENG,
+curdate() TODAY,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID=8) AS DEPARTMENT,
+CPD_FEEMODE paymode
+FROM TB_RECEIPT_MAS AR
+join ABM_RECEIPT_CANCELLATION ARC on AR.RM_RCPTID = ARC.RC_RECEIPT_ID
+join tb_receipt_mode am on ar.RM_RCPTID=am.RM_RCPTID
+join employee AU on AU.EMPID= ARC.CREATEDBY
+join tb_LOCATION_mas AL on ARC.CREATEDAT = AL.LOC_ID
+left join tb_wt_csmr_info CM on AR.ADDITIONAL_REF_NO = CM.cs_id
+WHERE ARC.ISDELETED = 'N' AND
+ARC.CREATEDAT = and
+ARC.CREATEDDATETIME between '2020-03-03' and '2020-03-03'
+AND CM.ISDELETED = 'N'
+
+UNION ALL
+SELECT DISTINCT IDN.IDN_NO CCN_IDN,arc.createddatetime,au2.user_id,arc.createdat, AR.RECEIPT_ID,
+AR.RECEIPT_CODE,
+ARC.RC_RECEIPT_AMOUNT,
+TO_CHAR(AR.RECEIPT_DATE,'DD-MM-RRRR') RECEIPT_DATE,
+TO_CHAR(ARC.CREATEDDATETIME,'DD-MM-RRRR') RECEIPT_CAN__DATE,
+ARC.RC_REASON_OF_CANCELLATION,
+AU.USER_LOGIN CAN_BY,
+AU2.USER_LOGIN,
+AL.LOC_NAME,
+TO_CHAR(SYSDATE,'DD-MM-YYYY') TODAY,
+(select T.DEPT_NAME from abm_department t WHERE T.DEPT_ID=2 AND T.ISACTIVE='Y') AS DEPARTMENT,
+decode(ar.receipt_payment_mode_id,11287,'CARD','') paymode
+FROM ABM_RECEIPT AR,
+ABM_RECEIPT_CANCELLATION ARC,
+ABM_USER AU,
+ABM_USER AU2,
+ABM_LOCATION AL,
+ABM_IDN IDN,
+ABM_INST_DETAILS ID,
+ABM_INST_RECEIPT IDR,
+ABM_SUPPBILL SB,
+ABM_PAYMENT_TRANSACTION PT
+
+WHERE ARC.ISDELETED = 'N' AND
+AU.ISDELETED = 'N' AND
+AU2.ISDELETED = 'N' AND
+AL.ISDELETED = 'N' AND
+AR.RECEIPT_ID = ARC.RC_RECEIPT_ID AND
+AU.USER_ID = ARC.CREATEDBY AND
+ARC.CREATEDAT = AL.LOC_ID AND
+AU2.USER_ID = AND
+ARC.CREATEDAT = } and
+TO_DATE(ARC.CREATEDDATETIME,'DD-MM-RRRR') between to_date(,'dd/mm/rrrr') and
+to_date(,'dd/mm/rrrr')
+AND AR.RECEIPT_PT_ID = PT.PT_ID
+AND PT.PT_ID = ID.INST_PT_ID
+AND IDR.IR_INST_ID = ID.INST_ID
+AND ID.INST_SUPP_BILL_ID = SB.SB_ID
+AND IDN.IDN_SB_ID = SB.SB_ID
+
+union all
+
+SELECT CM.CCN_NUMBER CCN_IDN,arc.createddatetime,au2.user_id,arc.createdat, AR.RECEIPT_ID,
+AR.RECEIPT_CODE,
+ARC.RC_RECEIPT_AMOUNT,
+TO_CHAR(AR.RECEIPT_DATE,'DD-MM-RRRR') RECEIPT_DATE,
+TO_CHAR(ARC.CREATEDDATETIME,'DD-MM-RRRR') RECEIPT_CAN__DATE,
+ARC.RC_REASON_OF_CANCELLATION,
+AU.USER_LOGIN CAN_BY,
+AU2.USER_LOGIN,
+AL.LOC_NAME,
+TO_CHAR(SYSDATE,'DD-MM-YYYY') TODAY,
+(select T.DEPT_NAME from abm_department t WHERE T.DEPT_ID=2 AND T.ISACTIVE='Y') AS DEPARTMENT,
+decode(ar.receipt_payment_mode_id,11287,'CARD','') paymode
+FROM abm_oldbill_receipt AR,
+abm_oldbillreceipt_cancl ARC,
+ABM_USER AU,
+ABM_USER AU2,
+ABM_LOCATION AL,
+abm_ccn_master CM
+
+WHERE ARC.ISDELETED = 'N' AND
+AU.ISDELETED = 'N' AND AU2.ISDELETED = 'N' AND
+AL.ISDELETED = 'N' AND
+AR.RECEIPT_ID = ARC.RC_RECEIPT_ID AND
+AU.USER_ID = AR.CREATEDBY AND
+ARC.CREATEDAT = AL.LOC_ID and
+AU2.USER_ID = AND
+ARC.CREATEDAT = and
+TO_DATE(ARC.CREATEDDATETIME,'DD-MM-RRRR') between to_date(,'dd/mm/rrrr') and
+to_date(,'dd/mm/rrrr')
+AND AR.RECEIPT_CCN_ID = CM.CCN_ID
+AND CM.ISDELETED = 'N'*/)qr
+where RECEIPT_CAN__DATE is not null
+group by CCN_IDN, createddatetime, user_id, createdat, RM_RCPTID, RM_RCPTNO, RC_RECEIPT_AMOUNT, RECEIPT_DATE, RECEIPT_CAN__DATE, RC_REASON_OF_CANCELLATION, CAN_BY, LOC_NAME_ENG, TODAY, DEPARTMENT/*, paymode*/
+order by RECEIPT_CAN__DATE]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="headerHeight">12%</property>
+            <page-header>
+                <grid id="58">
+                    <property name="dataSet">Data Set</property>
+                    <list-property name="boundDataColumns">
+                        <structure>
+                            <property name="name">CCN_IDN</property>
+                            <text-property name="displayName">CCN_IDN</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["CCN_IDN"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">createddatetime</property>
+                            <text-property name="displayName">createddatetime</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["createddatetime"]</expression>
+                            <property name="dataType">date-time</property>
+                        </structure>
+                        <structure>
+                            <property name="name">user_id</property>
+                            <text-property name="displayName">user_id</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["user_id"]</expression>
+                            <property name="dataType">decimal</property>
+                        </structure>
+                        <structure>
+                            <property name="name">createdat</property>
+                            <text-property name="displayName">createdat</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["createdat"]</expression>
+                            <property name="dataType">decimal</property>
+                        </structure>
+                        <structure>
+                            <property name="name">RM_RCPTID</property>
+                            <text-property name="displayName">RM_RCPTID</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["RM_RCPTID"]</expression>
+                            <property name="dataType">decimal</property>
+                        </structure>
+                        <structure>
+                            <property name="name">RM_RCPTNO</property>
+                            <text-property name="displayName">RM_RCPTNO</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["RM_RCPTNO"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">RC_RECEIPT_AMOUNT</property>
+                            <text-property name="displayName">RC_RECEIPT_AMOUNT</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["RC_RECEIPT_AMOUNT"]</expression>
+                            <property name="dataType">decimal</property>
+                        </structure>
+                        <structure>
+                            <property name="name">RECEIPT_DATE</property>
+                            <text-property name="displayName">RECEIPT_DATE</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["RECEIPT_DATE"]</expression>
+                            <property name="dataType">date-time</property>
+                        </structure>
+                        <structure>
+                            <property name="name">RECEIPT_CAN__DATE</property>
+                            <text-property name="displayName">RECEIPT_CAN__DATE</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["RECEIPT_CAN__DATE"]</expression>
+                            <property name="dataType">date-time</property>
+                        </structure>
+                        <structure>
+                            <property name="name">RC_REASON_OF_CANCELLATION</property>
+                            <text-property name="displayName">RC_REASON_OF_CANCELLATION</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["RC_REASON_OF_CANCELLATION"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">CAN_BY</property>
+                            <text-property name="displayName">CAN_BY</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["CAN_BY"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">LOC_NAME_ENG</property>
+                            <text-property name="displayName">LOC_NAME_ENG</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["LOC_NAME_ENG"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">TODAY</property>
+                            <text-property name="displayName">TODAY</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["TODAY"]</expression>
+                            <property name="dataType">date</property>
+                        </structure>
+                        <structure>
+                            <property name="name">DEPARTMENT</property>
+                            <text-property name="displayName">DEPARTMENT</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["DEPARTMENT"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">Column Binding</property>
+                            <expression name="expression" type="javascript">"Receipt Cancellation Report "+" FROM " +(params["fromDate"].value).substring(8,10)+(params["fromDate"].value).substring(7,8)+(params["fromDate"].value).substring(5,7)+(params["fromDate"].value).substring(4,5)+(params["fromDate"].value).substring(0,4)+ " To " +(params["toDate"].value).substring(8,10)+(params["toDate"].value).substring(7,8)+(params["toDate"].value).substring(5,7)+(params["toDate"].value).substring(4,5)+(params["toDate"].value).substring(0,4)</expression>
+                            <property name="dataType">string</property>
+                            <property name="allowExport">true</property>
+                        </structure>
+                    </list-property>
+                    <column id="59"/>
+                    <column id="60"/>
+                    <column id="61"/>
+                    <row id="62">
+                        <cell id="63"/>
+                        <cell id="64">
+                            <label id="74">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">"Brihanmumbai Municipal Corporation (BMC)"</text-property>
+                            </label>
+                        </cell>
+                        <cell id="65"/>
+                    </row>
+                    <row id="66">
+                        <cell id="67"/>
+                        <cell id="68">
+                            <data id="75">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">DEPARTMENT</property>
+                            </data>
+                        </cell>
+                        <cell id="69"/>
+                    </row>
+                    <row id="70">
+                        <cell id="71">
+                            <grid id="86">
+                                <column id="87"/>
+                                <column id="88"/>
+                                <row id="89">
+                                    <cell id="90">
+                                        <label id="92">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">Ward:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="91">
+                                        <data id="93">
+                                            <property name="resultSetColumn">LOC_NAME_ENG</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                        <cell id="72">
+                            <data id="77">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">Column Binding</property>
+                            </data>
+                        </cell>
+                        <cell id="73">
+                            <grid id="78">
+                                <column id="79"/>
+                                <column id="80"/>
+                                <row id="81">
+                                    <cell id="82">
+                                        <label id="84">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">Date:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="83">
+                                        <data id="85">
+                                            <structure name="dateTimeFormat">
+                                                <property name="category">Custom</property>
+                                                <property name="pattern">dd-MM-yyyy</property>
+                                            </structure>
+                                            <property name="resultSetColumn">TODAY</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <text id="3">
+                    <property name="contentType">html</property>
+                    <text-property name="content"><![CDATA[<value-of>new Date()</value-of>]]></text-property>
+                </text>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="10">
+            <property name="dataSet">Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">CCN_IDN</property>
+                    <text-property name="displayName">CCN_IDN</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CCN_IDN"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">RM_RCPTNO</property>
+                    <text-property name="displayName">RM_RCPTNO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["RM_RCPTNO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">RC_RECEIPT_AMOUNT</property>
+                    <text-property name="displayName">RC_RECEIPT_AMOUNT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["RC_RECEIPT_AMOUNT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">RECEIPT_DATE</property>
+                    <text-property name="displayName">RECEIPT_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["RECEIPT_DATE"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">RECEIPT_CAN__DATE</property>
+                    <text-property name="displayName">RECEIPT_CAN__DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["RECEIPT_CAN__DATE"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">RC_REASON_OF_CANCELLATION</property>
+                    <text-property name="displayName">RC_REASON_OF_CANCELLATION</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["RC_REASON_OF_CANCELLATION"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CAN_BY</property>
+                    <text-property name="displayName">CAN_BY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CAN_BY"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation</property>
+                    <property name="dataType">integer</property>
+                    <property name="aggregateFunction">RUNNINGCOUNT</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+            </list-property>
+            <column id="49"/>
+            <column id="50"/>
+            <column id="51"/>
+            <column id="52"/>
+            <column id="53"/>
+            <column id="54"/>
+            <column id="55"/>
+            <header>
+                <row id="11">
+                    <property name="fontWeight">bold</property>
+                    <cell id="12">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="13">
+                            <text-property name="text">Receipt No</text-property>
+                        </label>
+                    </cell>
+                    <cell id="14">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="15">
+                            <text-property name="text">CCN/IDN</text-property>
+                        </label>
+                    </cell>
+                    <cell id="16">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="17">
+                            <text-property name="text">Receipt Amount</text-property>
+                        </label>
+                    </cell>
+                    <cell id="18">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="19">
+                            <text-property name="text">Receipt Date</text-property>
+                        </label>
+                    </cell>
+                    <cell id="20">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="21">
+                            <text-property name="text">Receipt Cancellation Date</text-property>
+                        </label>
+                    </cell>
+                    <cell id="22">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="23">
+                            <text-property name="text">Reason Of Cancellation</text-property>
+                        </label>
+                    </cell>
+                    <cell id="24">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="25">
+                            <text-property name="text">Cancelled By</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <detail>
+                <row id="26">
+                    <property name="textAlign">center</property>
+                    <cell id="27">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="30">
+                            <property name="resultSetColumn">RM_RCPTNO</property>
+                        </data>
+                    </cell>
+                    <cell id="29">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="28">
+                            <property name="resultSetColumn">CCN_IDN</property>
+                        </data>
+                    </cell>
+                    <cell id="31">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="32">
+                            <property name="resultSetColumn">RC_RECEIPT_AMOUNT</property>
+                        </data>
+                    </cell>
+                    <cell id="33">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="34">
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MM-yyyy</property>
+                            </structure>
+                            <property name="resultSetColumn">RECEIPT_DATE</property>
+                        </data>
+                    </cell>
+                    <cell id="35">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="36">
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MM-yyyy</property>
+                            </structure>
+                            <property name="resultSetColumn">RECEIPT_CAN__DATE</property>
+                        </data>
+                    </cell>
+                    <cell id="37">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="38">
+                            <property name="resultSetColumn">RC_REASON_OF_CANCELLATION</property>
+                        </data>
+                    </cell>
+                    <cell id="39">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="40">
+                            <property name="resultSetColumn">CAN_BY</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+            <footer>
+                <row id="41">
+                    <cell id="42">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="56">
+                            <property name="fontWeight">bold</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">Total No. Of Records</text-property>
+                        </label>
+                    </cell>
+                    <cell id="44">
+                        <data id="57">
+                            <property name="fontWeight">bold</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">Aggregation</property>
+                        </data>
+                    </cell>
+                    <cell id="45"/>
+                    <cell id="46"/>
+                    <cell id="47"/>
+                    <cell id="48"/>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

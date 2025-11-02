@@ -1,0 +1,1297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.8.0.v201806261756</property>
+    <list-property name="propertyBindings">
+        <structure>
+            <property name="name">odaDriverClass</property>
+            <property name="id">4</property>
+        </structure>
+        <structure>
+            <property name="name">odaURL</property>
+            <property name="id">4</property>
+        </structure>
+        <structure>
+            <property name="name">odaUser</property>
+            <property name="id">4</property>
+        </structure>
+        <structure>
+            <property name="name">odaAutoCommit</property>
+            <property name="id">4</property>
+        </structure>
+        <structure>
+            <property name="name">odaIsolationMode</property>
+            <property name="id">4</property>
+        </structure>
+        <structure>
+            <property name="name">odaPassword</property>
+            <property name="id">4</property>
+        </structure>
+        <structure>
+            <property name="name">odaJndiName</property>
+            <property name="id">4</property>
+        </structure>
+        <structure>
+            <property name="name">OdaConnProfileName</property>
+            <property name="id">4</property>
+        </structure>
+        <structure>
+            <property name="name">OdaConnProfileStorePath</property>
+            <property name="id">4</property>
+        </structure>
+    </list-property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="layoutPreference">auto layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">144</property>
+    <parameters>
+        <scalar-parameter name="csCcn" id="69">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="date" id="461">
+            <property name="hidden">true</property>
+            <text-property name="promptText">Select From Date</text-property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">date</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Short Date</property>
+                <property name="pattern">Short Date</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="reName" id="478">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="textName1" id="479">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="textName2" id="480">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="textName3" id="481">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="textName4" id="482">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="subject" id="483">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="subject2" id="551">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="reminderNo1" id="536">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="reminderNo2" id="537">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="reminderNo3" id="538">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant"></value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="New BIRT JDBC Data Source(3)" id="4">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://192.168.100.16:3306/aqua_16</property>
+            <property name="odaUser">dev</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">RGV2IzEyMzQ1</encrypted-property>
+            <property name="odaJndiName">java:/MySqlDS</property>
+            <property name="OdaConnProfileName">New BIRT JDBC Data Source(3)</property>
+            <property name="OdaConnProfileStorePath">Aqua_16.cps</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Main Data Set" id="68">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">address</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">address</text-property>
+                    <text-property name="heading">address</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CS_CCN</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CS_CCN</text-property>
+                    <text-property name="heading">CS_CCN</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">ward_name</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">ward_name</text-property>
+                    <text-property name="heading">ward_name</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">ward_address</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">ward_address</text-property>
+                    <text-property name="heading">ward_address</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CS_NAME</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CS_NAME</text-property>
+                    <text-property name="heading">CS_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">MM_MTRNO</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">MM_MTRNO</text-property>
+                    <text-property name="heading">MM_MTRNO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CPD_VALUE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CPD_VALUE</text-property>
+                    <text-property name="heading">CPD_VALUE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CS_COD_DWZID3</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CS_COD_DWZID3</text-property>
+                    <text-property name="heading">CS_COD_DWZID3</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CS_COD_DWZID2</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CS_COD_DWZID2</text-property>
+                    <text-property name="heading">CS_COD_DWZID2</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PM_PROP_NO</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">PM_PROP_NO</text-property>
+                    <text-property name="heading">PM_PROP_NO</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_2</property>
+                    <property name="paramName">csCcn</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isOptional">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">address</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">CS_CCN</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">ward_name</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">ward_address</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">CS_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">MM_MTRNO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">CPD_VALUE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">CS_COD_DWZID3</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">CS_COD_DWZID2</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">PM_PROP_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">address</property>
+                    <property name="nativeName">address</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">CS_CCN</property>
+                    <property name="nativeName">CS_CCN</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">ward_name</property>
+                    <property name="nativeName">LOC_NAME_REG</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">ward_address</property>
+                    <property name="nativeName">LOC_ADDRESS</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">CS_NAME</property>
+                    <property name="nativeName">CS_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">MM_MTRNO</property>
+                    <property name="nativeName">MM_MTRNO</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">CPD_VALUE</property>
+                    <property name="nativeName">CPD_VALUE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">CS_COD_DWZID3</property>
+                    <property name="nativeName">CS_COD_DWZID3</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">CS_COD_DWZID2</property>
+                    <property name="nativeName">CS_COD_DWZID2</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">PM_PROP_NO</property>
+                    <property name="nativeName">PM_PROP_NO</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select CONCAT(ifnull(b.CS_ADDRESS_LINE1,''),' ',ifnull(b.CS_ADDRESS_LINE2,''),' ',ifnull(b.CS_ADDRESS_LINE3,''),' ',ifnull(b.CS_ADDRESS_LINE4,'')) as address,a.CS_CCN,c.LOC_NAME_REG
+as ward_name,c.LOC_ADDRESS as ward_address,concat(a.cs_name," ",a.CS_MNAME," ",a.CS_LNAME) as CS_NAME,d.MM_MTRNO,e.CPD_VALUE,a.CS_COD_DWZID3,
+a.CS_COD_DWZID2,a.PM_PROP_NO from 
+tb_wt_csmr_info a,tb_wt_csmr_add b ,tb_location_mas c,tb_wt_meter_mas d, 
+tb_comparam_det e 
+where a.cs_id=b.cs_id and a.loc_id=c.loc_id and 
+a.CS_METER_ID=d.meter_id and e.CPD_ID=d.MM_METER_SIZE_ID
+and a.CS_CCN = ?
+order by 1 desc;]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>address</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>1066</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>address</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>address</design:label>
+            <design:formattingHints>
+              <design:displaySize>1066</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CS_CCN</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>53</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CS_CCN</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CS_CCN</design:label>
+            <design:formattingHints>
+              <design:displaySize>53</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_NAME_REG</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>1000</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>ward_name</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>ward_name</design:label>
+            <design:formattingHints>
+              <design:displaySize>1000</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_ADDRESS</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>2000</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>ward_address</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>ward_address</design:label>
+            <design:formattingHints>
+              <design:displaySize>2000</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CS_NAME</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>21845</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CS_NAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CS_NAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>21845</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>MM_MTRNO</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>53</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>MM_MTRNO</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>MM_MTRNO</design:label>
+            <design:formattingHints>
+              <design:displaySize>53</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">a4</property>
+            <property name="orientation">auto</property>
+            <property name="height">11in</property>
+            <property name="width">8.5in</property>
+            <property name="headerHeight">1in</property>
+            <page-header>
+                <grid id="71">
+                    <property name="fontFamily">"Times New Roman"</property>
+                    <column id="72"/>
+                    <row id="75">
+                        <cell id="76">
+                            <text id="79">
+                                <property name="fontSize">13pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="color">black</property>
+                                <property name="textAlign">center</property>
+                                <property name="contentType">auto</property>
+                                <text-property name="content"><![CDATA[बृहन्मुंबई महानगरपालिका]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                    <row id="77">
+                        <cell id="78">
+                            <text id="80">
+                                <property name="fontSize">11pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="contentType">auto</property>
+                                <text-property name="content"><![CDATA[जल अभियंता खाते]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <text id="3">
+                    <list-property name="visibility">
+                        <structure>
+                            <property name="format">all</property>
+                            <expression name="valueExpr" type="javascript">true</expression>
+                        </structure>
+                    </list-property>
+                    <property name="contentType">html</property>
+                    <text-property name="content"><![CDATA[<value-of>new Date()</value-of>]]></text-property>
+                </text>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <grid id="297">
+            <property name="fontFamily">"Verdana"</property>
+            <property name="marginLeft">0pt</property>
+            <property name="marginRight">0pt</property>
+            <property name="width">100%</property>
+            <property name="dataSet">Main Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">address</property>
+                    <text-property name="displayName">address</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["address"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CS_CCN</property>
+                    <text-property name="displayName">CS_CCN</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CS_CCN"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">ward_name</property>
+                    <text-property name="displayName">ward_name</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ward_name"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">ward_address</property>
+                    <text-property name="displayName">ward_address</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ward_address"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CS_NAME</property>
+                    <text-property name="displayName">CS_NAME</text-property>
+                    <expression name="expression" type="javascript">"श्री/श्रीमती/मे. "+dataSetRow["CS_NAME"]</expression>
+                    <property name="dataType">string</property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">MM_MTRNO</property>
+                    <text-property name="displayName">MM_MTRNO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["MM_MTRNO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CPD_VALUE</property>
+                    <text-property name="displayName">CPD_VALUE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CPD_VALUE"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CS_COD_DWZID3</property>
+                    <text-property name="displayName">CS_COD_DWZID3</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CS_COD_DWZID3"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">CS_COD_DWZID2</property>
+                    <text-property name="displayName">CS_COD_DWZID2</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CS_COD_DWZID2"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">PM_PROP_NO</property>
+                    <text-property name="displayName">PM_PROP_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PM_PROP_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <column id="596">
+                <property name="width">2%</property>
+            </column>
+            <column id="298">
+                <property name="width">45%</property>
+            </column>
+            <column id="299">
+                <property name="width">17%</property>
+            </column>
+            <column id="300">
+                <property name="width">35%</property>
+            </column>
+            <column id="639">
+                <property name="width">3%</property>
+            </column>
+            <row id="301">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">true</expression>
+                    </structure>
+                </list-property>
+                <cell id="569"/>
+                <cell id="302">
+                    <property name="colSpan">1</property>
+                    <property name="rowSpan">2</property>
+                </cell>
+                <cell id="303">
+                    <property name="colSpan">1</property>
+                    <property name="rowSpan">2</property>
+                </cell>
+                <cell id="304">
+                    <text id="467">
+                        <property name="contentType">auto</property>
+                        <text-property name="content"><![CDATA[कार्यालयाचा पत्ताः -]]></text-property>
+                    </text>
+                </cell>
+                <cell id="612"/>
+            </row>
+            <row id="463">
+                <cell id="570"/>
+                <cell id="466">
+                    <text id="313">
+                        <property name="textAlign">justify</property>
+                        <property name="lineHeight">0.2in</property>
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[सहाय्यक अभियंता (जलकामे) <VALUE-OF>row["ward_name"]
+</VALUE-OF> विभाग
+ ]]></text-property>
+                    </text>
+                    <text id="314">
+                        <property name="textAlign">justify</property>
+                        <property name="lineHeight">0.2in</property>
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[<VALUE-OF>row["ward_address"]</VALUE-OF>]]></text-property>
+                    </text>
+                </cell>
+                <cell id="613"/>
+            </row>
+            <row id="329">
+                <cell id="571"/>
+                <cell id="330">
+                    <label id="333"/>
+                    <label id="336"/>
+                </cell>
+                <cell id="331">
+                    <label id="334"/>
+                    <label id="337"/>
+                </cell>
+                <cell id="332">
+                    <label id="335"/>
+                    <label id="338"/>
+                </cell>
+                <cell id="614"/>
+            </row>
+            <row id="305">
+                <cell id="572"/>
+                <cell id="306">
+                    <label id="315">
+                        <property name="lineHeight">0.2in</property>
+                        <text-property name="text">प्रति, </text-property>
+                    </label>
+                    <data id="316">
+                        <property name="lineHeight">0.2in</property>
+                        <property name="resultSetColumn">CS_NAME</property>
+                    </data>
+                </cell>
+                <cell id="307">
+                    <property name="colSpan">1</property>
+                    <property name="rowSpan">2</property>
+                </cell>
+                <cell id="308">
+                    <property name="colSpan">1</property>
+                    <property name="rowSpan">2</property>
+                </cell>
+                <cell id="615"/>
+            </row>
+            <row id="456">
+                <cell id="573"/>
+                <cell id="457">
+                    <data id="460">
+                        <property name="resultSetColumn">address</property>
+                    </data>
+                </cell>
+                <cell id="616"/>
+            </row>
+            <row id="309">
+                <cell id="574"/>
+                <cell id="310">
+                    <label id="340"/>
+                    <label id="341"/>
+                </cell>
+                <cell id="311">
+                    <label id="342"/>
+                    <label id="343"/>
+                </cell>
+                <cell id="312">
+                    <label id="344"/>
+                    <label id="345"/>
+                </cell>
+                <cell id="617"/>
+            </row>
+            <row id="325">
+                <cell id="575"/>
+                <cell id="326">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <grid id="346">
+                        <property name="width">100%</property>
+                        <column id="347">
+                            <property name="width">20%</property>
+                        </column>
+                        <column id="348">
+                            <property name="width">50%</property>
+                        </column>
+                        <column id="349">
+                            <property name="width">20%</property>
+                        </column>
+                        <row id="350">
+                            <cell id="351"/>
+                            <cell id="352">
+                                <property name="textAlign">left</property>
+                                <grid id="434">
+                                    <property name="width">100%</property>
+                                    <column id="436">
+                                        <property name="width">87%</property>
+                                    </column>
+                                    <row id="437">
+                                        <cell id="439">
+                                            <text id="358">
+                                                <property name="fontSize">10pt</property>
+                                                <property name="fontWeight">normal</property>
+                                                <property name="textAlign">left</property>
+                                                <property name="contentType">html</property>
+                                                <text-property name="content"><![CDATA[<B>विषय :-</B> <FONT size="2" color="black" face="">
+<VALUE-OF>params["subject"].value</VALUE-OF></FONT>]]></text-property>
+                                            </text>
+                                        </cell>
+                                    </row>
+                                    <row id="608">
+                                        <cell id="609">
+                                            <property name="colSpan">1</property>
+                                            <property name="rowSpan">1</property>
+                                            <label id="611"/>
+                                        </cell>
+                                    </row>
+                                    <row id="603">
+                                        <cell id="605">
+                                            <text id="607">
+                                                <property name="fontSize">10pt</property>
+                                                <property name="fontWeight">normal</property>
+                                                <property name="contentType">html</property>
+                                                <text-property name="content"><![CDATA[<B>संदर्भ :- </B><FONT size="2" color="black" face="">
+<VALUE-OF>params["subject2"].value</VALUE-OF></FONT>]]></text-property>
+                                            </text>
+                                        </cell>
+                                    </row>
+                                    <row id="641">
+                                        <cell id="642">
+                                            <label id="643"/>
+                                        </cell>
+                                    </row>
+                                    <row id="644">
+                                        <cell id="645">
+                                            <grid id="670">
+                                                <column id="671">
+                                                    <property name="width">0.6458333333333334in</property>
+                                                </column>
+                                                <column id="672">
+                                                    <property name="width">3.361111111111111in</property>
+                                                </column>
+                                                <row id="673">
+                                                    <cell id="674">
+                                                        <grid id="675">
+                                                            <property name="textAlign">right</property>
+                                                            <property name="width">100%</property>
+                                                            <column id="676"/>
+                                                            <row id="677">
+                                                                <cell id="678">
+                                                                    <label id="679">
+                                                                        <property name="fontSize">9pt</property>
+                                                                        <property name="fontWeight">bold</property>
+                                                                        <property name="textAlign">left</property>
+                                                                        <text-property name="text">स्मरणपत्र :</text-property>
+                                                                    </label>
+                                                                </cell>
+                                                            </row>
+                                                        </grid>
+                                                    </cell>
+                                                    <cell id="680">
+                                                        <grid id="681">
+                                                            <column id="682"/>
+                                                            <column id="683"/>
+                                                            <column id="684"/>
+                                                            <row id="685">
+                                                                <list-property name="visibility">
+                                                                    <structure>
+                                                                        <property name="format">all</property>
+                                                                        <expression name="valueExpr" type="javascript">params["reminderNo1"].value == null || params["reminderNo1"].value == ""</expression>
+                                                                    </structure>
+                                                                </list-property>
+                                                                <cell id="686">
+                                                                    <property name="colSpan">3</property>
+                                                                    <property name="rowSpan">1</property>
+                                                                    <text id="648">
+                                                                        <property name="contentType">html</property>
+                                                                        <text-property name="content"><![CDATA[<VALUE-OF>params["reminderNo1"].value</VALUE-OF>]]></text-property>
+                                                                    </text>
+                                                                </cell>
+                                                            </row>
+                                                            <row id="687">
+                                                                <list-property name="visibility">
+                                                                    <structure>
+                                                                        <property name="format">all</property>
+                                                                        <expression name="valueExpr" type="javascript">params["reminderNo2"].value == null || params["reminderNo2"].value == ""</expression>
+                                                                    </structure>
+                                                                </list-property>
+                                                                <cell id="688">
+                                                                    <property name="colSpan">3</property>
+                                                                    <property name="rowSpan">1</property>
+                                                                    <text id="649">
+                                                                        <property name="contentType">html</property>
+                                                                        <text-property name="content"><![CDATA[<VALUE-OF>params["reminderNo2"].value</VALUE-OF>]]></text-property>
+                                                                    </text>
+                                                                </cell>
+                                                            </row>
+                                                            <row id="689">
+                                                                <list-property name="visibility">
+                                                                    <structure>
+                                                                        <property name="format">all</property>
+                                                                        <expression name="valueExpr" type="javascript">params["reminderNo3"].value == null || params["reminderNo3"].value == ""</expression>
+                                                                    </structure>
+                                                                </list-property>
+                                                                <cell id="690">
+                                                                    <property name="colSpan">3</property>
+                                                                    <property name="rowSpan">1</property>
+                                                                    <text id="650">
+                                                                        <property name="contentType">html</property>
+                                                                        <text-property name="content"><![CDATA[<VALUE-OF>params["reminderNo3"].value</VALUE-OF>]]></text-property>
+                                                                    </text>
+                                                                </cell>
+                                                            </row>
+                                                        </grid>
+                                                    </cell>
+                                                </row>
+                                            </grid>
+                                        </cell>
+                                    </row>
+                                </grid>
+                            </cell>
+                            <cell id="353"/>
+                        </row>
+                        <row id="354">
+                            <cell id="355">
+                                <label id="359"/>
+                            </cell>
+                            <cell id="356">
+                                <label id="360"/>
+                            </cell>
+                            <cell id="357">
+                                <label id="363"/>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="618"/>
+            </row>
+            <row id="468">
+                <cell id="576"/>
+                <cell id="469">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="472"/>
+                </cell>
+                <cell id="619"/>
+            </row>
+            <row id="541">
+                <cell id="577"/>
+                <cell id="542">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="559">
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[SAC क्र - <VALUE-OF>row["PM_PROP_NO"]</VALUE-OF>]]></text-property>
+                    </text>
+                </cell>
+                <cell id="620"/>
+            </row>
+            <row id="545">
+                <cell id="578"/>
+                <cell id="546">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="549"/>
+                </cell>
+                <cell id="621"/>
+            </row>
+            <row id="321">
+                <cell id="579"/>
+                <cell id="322">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="374">
+                        <text-property name="text">महोदय / महोदया,</text-property>
+                    </label>
+                </cell>
+                <cell id="622"/>
+            </row>
+            <row id="473">
+                <cell id="580"/>
+                <cell id="474">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="477">
+                        <property name="fontSize">11pt</property>
+                    </label>
+                </cell>
+                <cell id="623"/>
+            </row>
+            <row id="370">
+                <cell id="581"/>
+                <cell id="371">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="379">
+                        <property name="fontSize">10pt</property>
+                        <property name="textAlign">justify</property>
+                        <property name="lineHeight">0.3in</property>
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[&amp;emsp; &amp;emsp; उपरोक्त विषयासंदर्भान्वये आपण दिनांक  <B> <VALUE-OF format="dd/MM/yyyy">params["date"].value</VALUE-OF> </B> रोजी जलजोडणी क्रमांक  <B><VALUE-OF>params["csCcn"].value</VALUE-OF></B> च्या मालकी हक्काबाबत बदल करण्याबाबत केलेल्या अर्जानुसार सादर करण्यात आलेल्या कागदपत्रांच्या आधारावर<br> सक्षम प्राधिका-याने मालकी हक्कामध्ये श्री/श्रीमती/मे. <B>
+<FONT size="2" color="" face=""><VALUE-OF>row["CS_NAME"]</VALUE-OF></FONT>
+</B> ऐवजी श्री/श्रीमती/मे. <B><FONT size="2" color="black" face="">
+<VALUE-OF>params["reName"].value</VALUE-OF></FONT>
+</B> यांच्या नावे बदल करण्यास अटी/शर्तीपूर्ती सापेक्ष मंजूरी नुसार / सदर अटी / शर्तीच्या पूर्ततेनंतर सदर<br> जलजोडणीच्या मालकी हक्कात बदल करण्यात आला आहे. ]]></text-property>
+                    </text>
+                </cell>
+                <cell id="624"/>
+            </row>
+            <row id="380">
+                <cell id="582"/>
+                <cell id="381">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="384"/>
+                </cell>
+                <cell id="625"/>
+            </row>
+            <row id="484">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">params["textName1"].value==null || params["textName1"].value == ""</expression>
+                    </structure>
+                </list-property>
+                <cell id="583"/>
+                <cell id="485">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="552">
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[>> <VALUE-OF>params["textName1"].value</VALUE-OF>]]></text-property>
+                    </text>
+                </cell>
+                <cell id="626"/>
+            </row>
+            <row id="390">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">params["textName1"].value == null || params["textName1"].value == ""</expression>
+                    </structure>
+                </list-property>
+                <cell id="584"/>
+                <cell id="391">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="394"/>
+                </cell>
+                <cell id="627"/>
+            </row>
+            <row id="489">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">params["textName2"].value == null || params["textName2"].value == ""</expression>
+                    </structure>
+                </list-property>
+                <cell id="585"/>
+                <cell id="490">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text-data id="494">
+                        <expression name="valueExpr">">> "+params["textName2"].value</expression>
+                        <property name="contentType">html</property>
+                    </text-data>
+                </cell>
+                <cell id="628"/>
+            </row>
+            <row id="495">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">params["textName2"].value == null || params["textName2"].value == ""</expression>
+                    </structure>
+                </list-property>
+                <cell id="586"/>
+                <cell id="496">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="499"/>
+                </cell>
+                <cell id="629"/>
+            </row>
+            <row id="500">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">params["textName3"].value == null || params["textName3"].value == ""</expression>
+                    </structure>
+                </list-property>
+                <cell id="587"/>
+                <cell id="501">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text-data id="504">
+                        <expression name="valueExpr">">> "+params["textName3"].value</expression>
+                        <property name="contentType">html</property>
+                    </text-data>
+                </cell>
+                <cell id="630"/>
+            </row>
+            <row id="505">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">params["textName3"].value == null || params["textName3"].value == ""</expression>
+                    </structure>
+                </list-property>
+                <cell id="588"/>
+                <cell id="506">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="509"/>
+                </cell>
+                <cell id="631"/>
+            </row>
+            <row id="510">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">params["textName4"].value == null || params["textName4"].value == ""</expression>
+                    </structure>
+                </list-property>
+                <cell id="589"/>
+                <cell id="511">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text-data id="514">
+                        <expression name="valueExpr">">> "+params["textName4"].value</expression>
+                        <property name="contentType">html</property>
+                    </text-data>
+                </cell>
+                <cell id="632"/>
+            </row>
+            <row id="515">
+                <list-property name="visibility">
+                    <structure>
+                        <property name="format">all</property>
+                        <expression name="valueExpr" type="javascript">params["textName4"].value == null || params["textName4"].value == ""</expression>
+                    </structure>
+                </list-property>
+                <cell id="590"/>
+                <cell id="516">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="519"/>
+                </cell>
+                <cell id="633"/>
+            </row>
+            <row id="395">
+                <cell id="591"/>
+                <cell id="396">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="399">
+                        <property name="fontSize">10pt</property>
+                        <property name="textAlign">left</property>
+                        <property name="lineHeight">0.3in</property>
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[आपल्या माहितीकरिता रवाना.]]></text-property>
+                    </text>
+                </cell>
+                <cell id="634"/>
+            </row>
+            <row id="400">
+                <cell id="592"/>
+                <cell id="401">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="404"/>
+                </cell>
+                <cell id="635"/>
+            </row>
+            <row id="415">
+                <cell id="593"/>
+                <cell id="416">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="640">
+                        <property name="fontSize">50pt</property>
+                    </label>
+                </cell>
+                <cell id="636"/>
+            </row>
+            <row id="375">
+                <cell id="594"/>
+                <cell id="376"/>
+                <cell id="377"/>
+                <cell id="378">
+                    <text id="431">
+                        <property name="textAlign">center</property>
+                        <property name="lineHeight">0.2in</property>
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[आपला  विश्वासू]]></text-property>
+                    </text>
+                    <text id="432">
+                        <property name="textAlign">center</property>
+                        <property name="lineHeight">0.2in</property>
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[सहाय्यक  अभियंता (जलकामे) विभाग <VALUE-OF>row["ward_name"]</VALUE-OF>]]></text-property>
+                    </text>
+                </cell>
+                <cell id="637"/>
+            </row>
+            <row id="317">
+                <cell id="595"/>
+                <cell id="318"/>
+                <cell id="319"/>
+                <cell id="320"/>
+                <cell id="638"/>
+            </row>
+        </grid>
+    </body>
+</report>

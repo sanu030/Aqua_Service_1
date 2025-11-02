@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="CRC_WISE_REPORT_USER" pageWidth="878" pageHeight="850" orientation="Landscape" whenNoDataType="BlankPage" columnWidth="818" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="ccf974fa-849d-4003-a783-4918569b35a6">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="29"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="ward_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="from_date" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="to_date" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="user_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select user_name,cc_name, sum(rcpt_done),sum(rcpt_del) from (select user_name,cc_name, rcpt_done,rcpt_del from
+
+(select z.user_name,z.cc_name,z.rcpt_done+coalesce(w.rcpt_done,0) rcpt_done,z.rcpt_del+coalesce(w.rcpt_del,0) rcpt_del from
+
+(select user_name,cc_name, sum(rcpt_done) rcpt_done, sum(rcpt_del) rcpt_del
+
+from(
+
+select concat(au.EMPNAME,' ',au.EMPLNAME) user_name,
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) cc_name,
+
+count(distinct ar.RM_RCPTID) rcpt_done,
+
+0 rcpt_del, 0 plumber_recipt
+
+from tb_receipt_mas ar
+
+join tb_location_mas al on al.LOC_ID=ar.FIELD_ID
+
+join employee au on au.EMPID = ar.CREATED_BY
+
+left join abm_receipt_cancellation arc on ar.RM_RCPTID= arc.rc_receipt_id
+
+where  al.loc_id = $P{ward_id} and
+
+coalesce(au.counter_id,0)<>(-1)
+
+and ar.RM_DATE between $P{from_date} AND $P{to_date}
+
+group by concat(au.EMPNAME,' ',au.EMPLNAME) ,au.counter_id
+
+union all
+
+select concat(au.EMPNAME,' ',au.EMPLNAME), (select cc_name from abm_collection_center where cc_id=au.counter_id) ,count(1),0,0
+
+from tb_wt_oldbill_receipt ar
+
+join tb_location_mas l on ar.CREATEDAT = l.loc_id
+
+join employee au on au.EMPID = ar.CREATEDBY
+
+left join
+
+abm_collection_center ac on ar.cc_id = ac.cc_id
+
+where ar.CREATEDAT = $P{ward_id}
+
+and ar.RECEIPT_DATE between $P{from_date} AND $P{to_date}
+
+group by au.counter_id,concat(au.EMPNAME,' ',au.EMPLNAME)) z
+
+group by user_name,cc_name) z
+
+
+
+
+left join
+
+(select user_name,cc_name, sum(rcpt_done/*+plumber_recipt*/) rcpt_done, sum(rcpt_del) rcpt_del
+
+from( select concat(au.EMPNAME,' ',au.EMPLNAME) user_name,
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) cc_name,
+
+0 rcpt_done,
+
+count(distinct arc.rc_receipt_id) rcpt_del, 0 plumber_recipt
+
+from tb_receipt_mas ar
+
+join tb_location_mas al on al.LOC_ID=ar.FIELD_ID
+
+join employee au on au.EMPID = ar.CREATED_BY
+
+join abm_receipt_cancellation arc on ar.RM_RCPTID= arc.rc_receipt_id
+
+where al.loc_id = $P{ward_id} and
+
+coalesce(ar.RECEIPT_DEL_FLAG,'N')='Y'
+
+and coalesce(au.counter_id,0)<>(-1)
+
+and arc.CREATEDDATETIME between $P{from_date} AND $P{to_date}
+
+group by concat(au.EMPNAME,' ',au.EMPLNAME) ,au.counter_id
+
+
+
+
+union all
+
+
+
+
+select concat(au.EMPNAME,' ',au.EMPLNAME) user_name,
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) cc_name,
+
+0 rcpt_done,
+
+count(distinct ar.RM_RCPTID) rcpt_del, 0 plumber_recipt
+
+from tb_receipt_mas ar
+
+join tb_location_mas al on al.LOC_ID=ar.FIELD_ID
+
+join employee au on au.EMPID = ar.CREATED_BY
+
+where al.loc_id = $P{ward_id} and
+
+coalesce(ar.RECEIPT_DEL_FLAG,'N')='Y'
+
+and coalesce(au.counter_id,0)<>(-1)
+
+and DATE(ar.RECEIPT_DEL_DATE) between $P{from_date} AND $P{to_date}
+
+and ar.RM_RCPTID not in (select rc_receipt_id from abm_receipt_cancellation)
+
+group by concat(au.EMPNAME,' ',au.EMPLNAME) ,au.counter_id
+
+union all
+
+select concat(au.EMPNAME,' ',au.EMPLNAME),
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) ,0,count(1),0
+
+from tb_wt_oldbill_receipt ar
+
+join tb_location_mas l on ar.CREATEDAT = l.loc_id
+
+join employee au on au.EMPID = ar.CREATEDBY
+
+left join
+
+abm_collection_center ac on ar.cc_id = ac.cc_id
+
+where ar.CREATEDAT =$P{ward_id} and
+
+ar.isdeleted='Y'
+
+and ar.RECEIPT_DATE between $P{from_date} AND $P{to_date}
+
+group by au.counter_id,concat(au.EMPNAME,' ',au.EMPLNAME)) z
+
+group by user_name,cc_name) w on z.user_name=w.user_name
+
+union all
+
+(select w.user_name,w.cc_name,coalesce(z.rcpt_done,0)+coalesce(w.rcpt_done,0) rcpt_done,coalesce(z.rcpt_del,0)+coalesce(w.rcpt_del,0) rcpt_del from
+
+(select user_name,cc_name, sum(rcpt_done) rcpt_done, sum(rcpt_del) rcpt_del
+
+from(
+
+select concat(au.EMPNAME,' ',au.EMPLNAME) user_name,
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) cc_name,
+
+count(distinct ar.RM_RCPTID) rcpt_done,
+
+0 rcpt_del, 0 plumber_recipt
+
+from tb_receipt_mas ar
+
+join tb_location_mas al on al.LOC_ID=ar.FIELD_ID
+
+join employee au on au.EMPID = ar.CREATED_BY
+
+left join abm_receipt_cancellation arc on ar.RM_RCPTID= arc.rc_receipt_id
+
+where  al.loc_id = $P{ward_id} and
+
+coalesce(au.counter_id,0)<>(-1)
+
+and ar.RM_DATE between $P{from_date} AND $P{to_date}
+
+group by concat(au.EMPNAME,' ',au.EMPLNAME) ,au.counter_id
+
+union all
+
+select concat(au.EMPNAME,' ',au.EMPLNAME), (select cc_name from abm_collection_center where cc_id=au.counter_id) ,count(1),0,0
+
+from tb_wt_oldbill_receipt ar
+
+join tb_location_mas l on ar.CREATEDAT = l.loc_id
+
+join employee au on au.EMPID = ar.CREATEDBY
+
+left join
+
+abm_collection_center ac on ar.cc_id = ac.cc_id
+
+where ar.CREATEDAT = $P{ward_id} and
+
+ar.isdeleted='N'
+
+and ar.RECEIPT_DATE between $P{from_date} AND $P{to_date}
+
+group by au.counter_id,concat(au.EMPNAME,' ',au.EMPLNAME)) z
+
+group by user_name,cc_name) z
+
+
+
+
+right join
+
+(select user_name,cc_name, sum(rcpt_done/*+plumber_recipt*/) rcpt_done, sum(rcpt_del) rcpt_del
+
+from( select concat(au.EMPNAME,' ',au.EMPLNAME) user_name,
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) cc_name,
+
+0 rcpt_done,
+
+count(distinct arc.rc_receipt_id) rcpt_del, 0 plumber_recipt
+
+from tb_receipt_mas ar
+
+join tb_location_mas al on al.LOC_ID=ar.FIELD_ID
+
+join employee au on au.EMPID = ar.CREATED_BY
+
+join abm_receipt_cancellation arc on ar.RM_RCPTID= arc.rc_receipt_id
+
+where al.loc_id = $P{ward_id} and
+
+coalesce(ar.RECEIPT_DEL_FLAG,'N')='Y'
+
+and coalesce(au.counter_id,0)<>(-1)
+
+and arc.CREATEDDATETIME between $P{from_date} AND $P{to_date}
+
+group by concat(au.EMPNAME,' ',au.EMPLNAME) ,au.counter_id
+
+union all
+
+select concat(au.EMPNAME,' ',au.EMPLNAME) user_name,
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) cc_name,
+
+0 rcpt_done,
+
+count(distinct ar.RM_RCPTID) rcpt_del, 0 plumber_recipt
+
+from tb_receipt_mas ar
+
+join tb_location_mas al on al.LOC_ID=ar.FIELD_ID
+
+join employee au on au.EMPID = ar.CREATED_BY
+
+where al.loc_id = $P{ward_id} and
+
+coalesce(ar.RECEIPT_DEL_FLAG,'N')='Y'
+
+and coalesce(au.counter_id,0)<>(-1)
+
+and DATE(ar.RECEIPT_DEL_DATE) between $P{from_date} AND $P{to_date}
+
+and ar.RM_RCPTID not in (select rc_receipt_id from abm_receipt_cancellation)
+
+group by concat(au.EMPNAME,' ',au.EMPLNAME) ,au.counter_id
+
+union all
+
+select concat(au.EMPNAME,' ',au.EMPLNAME),
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) ,0,count(1),0
+
+from tb_wt_oldbill_receipt ar
+
+join tb_location_mas l on ar.CREATEDAT = l.loc_id
+
+join employee au on au.EMPID = ar.CREATEDBY
+
+left join
+
+abm_collection_center ac on ar.cc_id = ac.cc_id
+
+where ar.CREATEDAT =$P{ward_id} and
+
+ar.isdeleted='Y'
+
+and ar.RECEIPT_DATE between $P{from_date} AND $P{to_date}
+
+group by au.counter_id,concat(au.EMPNAME,' ',au.EMPLNAME)) z
+
+group by user_name,cc_name) w on z.user_name=w.user_name where z.user_name is null
+
+)) tb1
+
+union all
+
+select
+
+concat(au.EMPNAME,' ',au.EMPLNAME) user_name,
+
+(select cc_name from abm_collection_center where cc_id=au.counter_id) cc_name,
+
+count(distinct c.pl_challan_receiptno) rcpt_done,
+
+0 rcpt_del
+
+from abm_plumbing_challan c left join tb_location_mas al on al.LOC_ID=c.collectionat
+
+left join employee au on au.EMPID = c.collectionby
+
+where al.loc_id =$P{ward_id}  and
+
+coalesce(au.counter_id,0)<>(-1)
+
+and date(c.pl_challan_receiptdate) between $P{from_date} AND $P{to_date}
+
+group by concat(au.EMPNAME,' ',au.EMPLNAME),cc_name) tb2
+
+group by user_name,cc_name
+
+order by user_name
+
+
+ ]]>
+	</queryString>
+	<field name="user_name" class="java.lang.String"/>
+	<field name="cc_name" class="java.lang.String"/>
+	<field name="sum(rcpt_done)" class="java.math.BigDecimal"/>
+	<field name="sum(rcpt_del)" class="java.math.BigDecimal"/>
+	<variable name="SUM_RCPT_DONE_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{sum(rcpt_done)}]]></variableExpression>
+	</variable>
+	<variable name="SUM_RCPT_DEL_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{sum(rcpt_del)}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="2" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="2" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="125" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-1" isPrintRepeatedValues="false" x="0" y="14" width="818" height="22" isPrintInFirstWholeBand="true" forecolor="#FF3333" uuid="688dcacc-3ebe-4b33-880e-c88f0768eefa"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="18"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Brihanmumbai Municipal Corporation (BMC)"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-2" isPrintRepeatedValues="false" mode="Opaque" x="0" y="41" width="818" height="18" isPrintInFirstWholeBand="true" forecolor="#FF9933" uuid="e8e5e506-5eb8-41fb-9f6e-c358f41aa291"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Hydraulic Engineering Department "]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report" pattern="dd/MM/yyyy" isBlankWhenNull="false">
+				<reportElement key="textField-3" x="653" y="43" width="100" height="18" uuid="da3bb226-8116-4572-b537-3670f589799d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-2" x="602" y="43" width="50" height="17" uuid="a1a66d40-88a1-4dfb-aeeb-e67aea92b494"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[      Date :
+]]></text>
+			</staticText>
+			<line>
+				<reportElement key="line-1" x="1" y="96" width="814" height="1" uuid="5144267a-3889-4b5c-bc4e-53b774257eaa"/>
+			</line>
+			<staticText>
+				<reportElement key="staticText-15" x="69" y="101" width="23" height="17" uuid="3406f55c-fe49-4183-8a8b-f9eebe3bb7a5"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[SR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-16" x="109" y="101" width="89" height="17" uuid="89c5ea34-4c40-4089-8797-1d2317d53642"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[USER NAME]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-17" x="602" y="101" width="180" height="17" uuid="31aad308-1ca8-46a8-8edd-5cca639916a0"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[RECEIPT DELETED AS ON DATE]]></text>
+			</staticText>
+			<line>
+				<reportElement key="line-4" x="1" y="123" width="814" height="1" uuid="1c8465ad-534b-4b6f-8a93-0dbf97bcef3f"/>
+			</line>
+			<staticText>
+				<reportElement key="staticText-24" x="337" y="102" width="109" height="17" uuid="6a04fe5b-8e57-4467-b485-0d639fb59b4e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[COUNTER]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-25" x="481" y="102" width="119" height="17" uuid="3da71d3c-bfde-4b07-9802-618595fb9c87"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[RECEIPT DONE]]></text>
+			</staticText>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-5" x="0" y="67" width="818" height="23" uuid="56bb806e-3179-46d2-a6e5-ee6e595e2d56"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CRC WISE RECEIPT SUMMARY REPORT " + $P{from_date} + " To " + $P{to_date}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="false">
+				<reportElement key="textField" x="110" y="0" width="224" height="18" uuid="77d5f244-aa84-4b05-a990-d42da7cbaed8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{user_name}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="337" y="0" width="142" height="18" uuid="18b8d0e2-f35b-411c-99ad-b39756292fdb"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{cc_name}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField" x="486" y="0" width="100" height="18" uuid="608630a5-c05c-4d19-a054-58b68beb46c9"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{sum(rcpt_done)}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField" x="606" y="0" width="100" height="18" uuid="43b4afa3-9a9f-403b-971e-7d816710d5f2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{sum(rcpt_del)}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField" x="70" y="1" width="33" height="18" uuid="75c67b20-d949-4c4b-b323-bcf4feed6a31"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$V{COLUMN_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="1" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<lastPageFooter>
+		<band height="2" splitType="Stretch"/>
+	</lastPageFooter>
+	<summary>
+		<band height="51" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-19" x="349" y="28" width="130" height="17" uuid="1e4cb72b-c421-45e9-a9d8-62db862f5b94"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[ACTUAL RECEIPTS DONE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-22" x="12" y="35" width="107" height="13" uuid="7b08456e-7b44-4828-8488-bca34c869fcc"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[ABM - Aqua Super]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField" x="487" y="4" width="98" height="18" uuid="e98ea1ed-25da-4b81-b7c4-88520c2ba657"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{SUM_RCPT_DONE_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField" x="605" y="4" width="100" height="18" uuid="8d73e2ae-a551-4794-9fdc-2fc68e56f047"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{SUM_RCPT_DEL_1}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-26" x="382" y="4" width="96" height="17" uuid="c7279671-5374-4d51-b1e3-4c79ad8d7206"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[TOTAL RECEIPTS ]]></text>
+			</staticText>
+			<line>
+				<reportElement key="line-5" x="2" y="1" width="814" height="1" uuid="b3bb4b3a-4753-453e-b77e-1e8471c3484a"/>
+			</line>
+			<line>
+				<reportElement key="line-6" x="2" y="49" width="814" height="1" uuid="811f3421-8dd3-415b-86a1-17e76bfb52ad"/>
+			</line>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField-4" x="489" y="27" width="98" height="18" uuid="553ab8d7-99c5-44c7-b98c-bdd89fa1a9c3"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{SUM_RCPT_DONE_1}.subtract($V{SUM_RCPT_DEL_1} )]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="umdertaking_form" pageWidth="480" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="440" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7fddfc48-044e-4f36-951d-de1aeba8d2c2">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="96"/>
+	<parameter name="plumber_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT Z.*,CONCAT(from_year,'-',END_YEAR) YR  FROM (
+select plum_fname,plum_add,plum_contact_no,date_format(now(),'%d-%m-%Y') SYS_DATE,email_id,
+case when (select count(1) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null) > 1 then
+ (select rn_todate from tb_wt_plumrenewal_reg where plum_rn_id in (
+ select max(plum_rn_id) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null))
+when (select count(1) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null) <= 1 then
+(select plum_lic_to_date from tb_wt_plum_mas where plum_id =$P{plumber_id}) end to_date,
+case when (select count(1) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null) > 1 then
+ (select date_format(rn_todate,'%Y') from tb_wt_plumrenewal_reg where plum_rn_id in (
+ select max(plum_rn_id) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null))
+when (select count(1) from tb_wt_plumrenewal_reg where plum_id =$P{plumber_id} and rn_todate is not null) <= 1 then
+(select date_format(plum_lic_to_date,'%Y') from tb_wt_plum_mas where plum_id =$P{plumber_id}) end from_year,
+case when date_format(curdate(),'%m')<>3 then
+(select date_format(fa_todate,'%Y') fa_todate from tb_financialyear
+where DATE_SUB(curdate(),INTERVAL 0 day) between fa_fromdate and fa_todate)
+when date_format(curdate(),'%m')=3 then (date_format(DATE_SUB(curdate(), INTERVAL -1 YEAR),'%Y')) end end_year,
+PLUM_LIC_NO
+from tb_wt_plum_mas where PLUM_ID=$P{plumber_id}) z
+]]>
+	</queryString>
+	<field name="plum_fname" class="java.lang.String">
+		<fieldDescription><![CDATA[FIRST NAME OF PLUMBER]]></fieldDescription>
+	</field>
+	<field name="plum_add" class="java.lang.String">
+		<fieldDescription><![CDATA[ADDRESS OF THE PLUMBER]]></fieldDescription>
+	</field>
+	<field name="plum_contact_no" class="java.lang.String">
+		<fieldDescription><![CDATA[CONTACT NUMBER OF PLUMBER]]></fieldDescription>
+	</field>
+	<field name="SYS_DATE" class="java.lang.String"/>
+	<field name="email_id" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="to_date" class="java.sql.Timestamp">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="from_year" class="java.lang.String"/>
+	<field name="end_year" class="java.lang.String"/>
+	<field name="PLUM_LIC_NO" class="java.lang.String">
+		<fieldDescription><![CDATA[LICENSE NO]]></fieldDescription>
+	</field>
+	<field name="YR" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="500" splitType="Stretch">
+			<staticText>
+				<reportElement x="182" y="2" width="100" height="20" uuid="a4096d1b-578b-4c76-a53f-a9ce0a4a1ccd"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[UNDERTAKING]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="37" width="160" height="59" uuid="f676eefa-b90e-482e-8595-c14711aaf4cd"/>
+				<textElement>
+					<font fontName="Verdana" size="12"/>
+				</textElement>
+				<text><![CDATA[To,                             Hon.Hydraulic Engineer   M.C.G.M.          ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="282" y="314" width="135" height="20" uuid="426e9aca-54c3-4cc6-997e-9876d761cb30"/>
+				<textElement>
+					<font fontName="Verdana" size="12"/>
+				</textElement>
+				<text><![CDATA[Signature and Name]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="22" y="113" width="406" height="18" uuid="ff0567fb-53c6-4d8e-98cb-ca0e19077c39"/>
+				<textFieldExpression><![CDATA["         I have a plumbing \" "  + $F{plum_fname} +"\" License Vide No. "+$F{PLUM_LIC_NO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="22" y="128" width="406" height="18" uuid="b82f3e35-d589-4881-b47e-b5556452b2c4"/>
+				<textFieldExpression><![CDATA[" My Plumbing License has not been renewd from "+$F{YR}+". I hereby give this undertaking"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="22" y="142" width="406" height="18" uuid="24d4e547-7ccf-4904-bd6e-7a554adf9f68"/>
+				<textFieldExpression><![CDATA["that I have not used my plumbing License bearing No. "+$F{PLUM_LIC_NO}+" from "+$F{from_year}+" to till date"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="23" y="156" width="405" height="69" uuid="b9c3d487-40cf-4cb8-bbf6-f61ce0aa8c8d"/>
+				<textFieldExpression><![CDATA["for any projects in any ward in Mumbai Municipal corporation.I have also affirm that I have neither been blacklisted nor any disciplinary action has been taken by M.C.G.M. against me & I hereby indemnify M.C.G.M. against any claims,damagaes,etc. whatsoever arising during non-renewal period of my said plumbing License as it has lapsed on " +$F{from_year}+"."]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="1" splitType="Stretch"/>
+	</summary>
+</jasperReport>

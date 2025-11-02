@@ -1,0 +1,1955 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.8.0.v201805221921</property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">144</property>
+    <parameters>
+        <scalar-parameter name="empId" id="105">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="New BIRT JDBC Data Source(3)" id="4">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://192.168.100.16:3306/aqua_16</property>
+            <property name="odaUser">dev</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">RGV2IzEyMzQ1</encrypted-property>
+            <property name="odaJndiName">java:/MySqlDS</property>
+            <property name="OdaConnProfileName">New BIRT JDBC Data Source(3)</property>
+            <property name="OdaConnProfileStorePath">Aqua_16.cps</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set1" id="104">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">EMPLOGINNAME</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">EMPLOGINNAME</text-property>
+                    <text-property name="heading">EMPLOGINNAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">todays_date</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">todays_date</text-property>
+                    <text-property name="heading">todays_date</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">empId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">EMPLOGINNAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">todays_date</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">EMPLOGINNAME</property>
+                    <property name="nativeName">EMPLOGINNAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">todays_date</property>
+                    <property name="nativeName">todays_date</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select EMPLOGINNAME,date_format(NOW(),'%d-%m-%Y') todays_date from employee where empid=?]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name></design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-1</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Unknown</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>EMPLOGINNAME</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>EMPLOGINNAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>EMPLOGINNAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>todays_date</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>10</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>todays_date</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>todays_date</design:label>
+            <design:formattingHints>
+              <design:displaySize>10</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set" id="125">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">LOC_NAME_REG</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">LOC_NAME_REG</text-property>
+                    <text-property name="heading">LOC_NAME_REG</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">LIVE_CCN</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">LIVE_CCN</text-property>
+                    <text-property name="heading">LIVE_CCN</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">LIVE_BILL_COUNT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">LIVE_BILL_COUNT</text-property>
+                    <text-property name="heading">LIVE_BILL_COUNT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">LIVE_OUTSTANDING_AMOUNT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">LIVE_OUTSTANDING_AMOUNT</text-property>
+                    <text-property name="heading">LIVE_OUTSTANDING_AMOUNT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">cut_off_permanent_ccn</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">cut_off_permanent_ccn</text-property>
+                    <text-property name="heading">cut_off_permanent_ccn</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PERMANENT_BILL_COUNT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">PERMANENT_BILL_COUNT</text-property>
+                    <text-property name="heading">PERMANENT_BILL_COUNT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">cut_off_permanent_ccn_outstanding</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">cut_off_permanent_ccn_outstanding</text-property>
+                    <text-property name="heading">cut_off_permanent_ccn_outstanding</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">cut_off_temp_ccn</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">cut_off_temp_ccn</text-property>
+                    <text-property name="heading">cut_off_temp_ccn</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">TEMP_BILL_COUNT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">TEMP_BILL_COUNT</text-property>
+                    <text-property name="heading">TEMP_BILL_COUNT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">cut_off_temp_ccn_outstanding</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">cut_off_temp_ccn_outstanding</text-property>
+                    <text-property name="heading">cut_off_temp_ccn_outstanding</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">total_ccn</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">total_ccn</text-property>
+                    <text-property name="heading">total_ccn</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">total_bill_count</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">total_bill_count</text-property>
+                    <text-property name="heading">total_bill_count</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Total_outstanding</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">Total_outstanding</text-property>
+                    <text-property name="heading">Total_outstanding</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">LOC_NAME_REG</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">LIVE_CCN</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">LIVE_BILL_COUNT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">LIVE_OUTSTANDING_AMOUNT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">cut_off_permanent_ccn</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">PERMANENT_BILL_COUNT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">cut_off_permanent_ccn_outstanding</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">cut_off_temp_ccn</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">TEMP_BILL_COUNT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">cut_off_temp_ccn_outstanding</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">total_ccn</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">total_bill_count</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">Total_outstanding</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">LOC_NAME_REG</property>
+                    <property name="nativeName">LOC_NAME_REG</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">LIVE_CCN</property>
+                    <property name="nativeName">LIVE_CCN</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">LIVE_BILL_COUNT</property>
+                    <property name="nativeName">LIVE_BILL_COUNT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">LIVE_OUTSTANDING_AMOUNT</property>
+                    <property name="nativeName">LIVE_OUTSTANDING_AMOUNT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">cut_off_permanent_ccn</property>
+                    <property name="nativeName">cut_off_permanent_ccn</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">PERMANENT_BILL_COUNT</property>
+                    <property name="nativeName">PERMANENT_BILL_COUNT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">cut_off_permanent_ccn_outstanding</property>
+                    <property name="nativeName">cut_off_permanent_ccn_outstanding</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">cut_off_temp_ccn</property>
+                    <property name="nativeName">cut_off_temp_ccn</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">TEMP_BILL_COUNT</property>
+                    <property name="nativeName">TEMP_BILL_COUNT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">cut_off_temp_ccn_outstanding</property>
+                    <property name="nativeName">cut_off_temp_ccn_outstanding</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">total_ccn</property>
+                    <property name="nativeName">total_ccn</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">total_bill_count</property>
+                    <property name="nativeName">total_bill_count</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">Total_outstanding</property>
+                    <property name="nativeName">Total_outstanding</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[SELECT X.LOC_NAME_REG,coalesce(LIVE_CCN,0) + coalesce(LIVE_CCN_1,0) + coalesce(LIVE_CCN_2,0) AS LIVE_CCN,
+coalesce(LIVE_BILL_COUNT,0) + coalesce(LIVE_BILL_COUNT_1,0) + coalesce(LIVE_BILL_COUNT_2,0) AS LIVE_BILL_COUNT,
+coalesce(LIVE_OUTSTANDING_AMOUNT,0) + coalesce(LIVE_OUTSTANDING_AMOUNT_1,0) + coalesce(LIVE_OUTSTANDING_AMOUNT_2,0) AS LIVE_OUTSTANDING_AMOUNT,
+coalesce(PERMANENT_CCN,0) as cut_off_permanent_ccn,coalesce(PERMANENT_BILL_COUNT,0) AS PERMANENT_BILL_COUNT,coalesce(PERMANENT_OUTSTANDING_AMOUNT,0) as cut_off_permanent_ccn_outstanding,
+coalesce(TEMP_CCN,0) AS cut_off_temp_ccn,coalesce(TEMP_BILL_COUNT,0) AS TEMP_BILL_COUNT,coalesce(TEMP_OUTSTANDING_AMOUNT,0) AS cut_off_temp_ccn_outstanding,
+coalesce(LIVE_CCN,0) + coalesce(PERMANENT_CCN,0) + coalesce(TEMP_CCN,0) + coalesce(LIVE_CCN_1,0) + coalesce(LIVE_CCN_2,0) AS total_ccn,
+coalesce(LIVE_BILL_COUNT,0) + coalesce(PERMANENT_BILL_COUNT,0) + coalesce(TEMP_BILL_COUNT,0) + coalesce(LIVE_BILL_COUNT_1,0) + coalesce(LIVE_BILL_COUNT_2,0) AS total_bill_count,
+coalesce(LIVE_OUTSTANDING_AMOUNT,0) + coalesce(PERMANENT_OUTSTANDING_AMOUNT,0) + coalesce(TEMP_OUTSTANDING_AMOUNT,0) 
++ coalesce(LIVE_OUTSTANDING_AMOUNT_1,0) + coalesce(LIVE_OUTSTANDING_AMOUNT_2,0) AS Total_outstanding
+FROM
+(select LOC_NAME_REG,count(a.CS_ID) LIVE_CCN,sum(LIVE_BILL_COUNT) LIVE_BILL_COUNT,sum(LIVE_OUTSTANDING_AMOUNT) LIVE_OUTSTANDING_AMOUNT from
+(select distinct acm.cs_id CS_ID,al.LOC_NAME_REG
+from TB_WT_CSMR_INFO acm,TB_LOCATION_MAS al,ABM_OUTSTANDING_NEW_BILL_DATE a
+where acm.CS_ID = a.CS_ID
+and al.loc_id=acm.LOC_ID
+and acm.isdeleted='N'
+AND CS_CCN IS NOT NULL
+-- and al.loc_id = ?
+AND COALESCE(cut_status, 'R') != 'C' 
+AND CS_CCNSTATUS not LIKE '%CX%') a
+join
+(select al.loc_id,CS_ID,sum(ABM_BILL_COUNT) LIVE_BILL_COUNT,sum(ABM_OUTSTANDING_AMOUNT) LIVE_OUTSTANDING_AMOUNT from ABM_OUTSTANDING_NEW_BILL_DATE a,TB_LOCATION_MAS al 
+where al.LOC_NAME_REG = ABM_LOC_NAME
+-- and al.loc_id = ?
+group by al.loc_id,CS_ID) b on a.CS_ID = b.CS_ID
+group by LOC_NAME_REG) X
+LEFT JOIN
+(select LOC_NAME_REG,count(a.CS_ID) PERMANENT_CCN,sum(PERMANENT_BILL_COUNT) PERMANENT_BILL_COUNT,sum(PERMANENT_OUTSTANDING_AMOUNT) PERMANENT_OUTSTANDING_AMOUNT from
+(select distinct acm.cs_id CS_ID,al.LOC_NAME_REG
+from TB_WT_CSMR_INFO acm,TB_LOCATION_MAS al,ABM_OUTSTANDING_NEW_BILL_DATE a
+where acm.CS_ID = a.CS_ID
+and al.loc_id=acm.LOC_ID
+and acm.isdeleted='N'
+AND CS_CCN IS NOT NULL
+-- and al.loc_id = ?
+AND CS_CCNSTATUS LIKE '%CX%') a
+join
+(select al.loc_id,CS_ID,sum(ABM_BILL_COUNT) PERMANENT_BILL_COUNT,sum(ABM_OUTSTANDING_AMOUNT) PERMANENT_OUTSTANDING_AMOUNT from ABM_OUTSTANDING_NEW_BILL_DATE a,TB_LOCATION_MAS al 
+where al.LOC_NAME_REG = ABM_LOC_NAME
+-- and al.loc_id = ?
+group by al.loc_id,CS_ID) b on a.CS_ID = b.CS_ID
+group by LOC_NAME_REG) Y ON X.LOC_NAME_REG = Y.LOC_NAME_REG
+LEFT JOIN
+(select LOC_NAME_REG,count(a.CS_ID) TEMP_CCN,sum(TEMP_BILL_COUNT) TEMP_BILL_COUNT,sum(TEMP_OUTSTANDING_AMOUNT) TEMP_OUTSTANDING_AMOUNT from
+(select a.* from
+(select z.*,(SELECT C.CPD_ID FROM TB_WT_CCN_CUTOFF A,TB_COMPARAM_DET C
+WHERE A.CUT_ID=z.CUT_ID AND A.CUT_REASON_AQ8_ID=C.CPD_ID) CUT_REASON_id,
+(select CUT_STATUS from TB_WT_CCN_CUTOFF b where b.CUT_ID=z.CUT_ID) CUT_STATUS 
+from
+(select distinct acm.cs_id CS_ID,al.LOC_NAME_REG,(SELECT MAX(CUT_ID) CUT_ID FROM TB_WT_CCN_CUTOFF b WHERE CUT_CCN_ID=acm.CS_ID and b.isdeleted='N') CUT_ID
+from TB_WT_CSMR_INFO acm,TB_LOCATION_MAS al,ABM_OUTSTANDING_NEW_BILL_DATE a
+where acm.CS_ID = a.CS_ID
+and al.loc_id=acm.LOC_ID
+and acm.isdeleted='N'
+AND CS_CCN IS NOT NULL
+-- and al.loc_id = ?
+AND COALESCE(cut_status, 'R') LIKE '%C%' 
+AND CS_CCNSTATUS not LIKE '%CX%') z
+) a
+where CUT_REASON_id in (3579,3580,3583,3584,4214,4213,4212,4215,4216,4217,4218,4219,4220,4221,4326,4327,4328)) a
+join
+(select al.loc_id,CS_ID,sum(ABM_BILL_COUNT) TEMP_BILL_COUNT,sum(ABM_OUTSTANDING_AMOUNT) TEMP_OUTSTANDING_AMOUNT from ABM_OUTSTANDING_NEW_BILL_DATE a,TB_LOCATION_MAS al 
+where al.LOC_NAME_REG = ABM_LOC_NAME
+-- and al.loc_id = ?
+group by al.loc_id,CS_ID) b on a.CS_ID = b.CS_ID
+group by LOC_NAME_REG) Z ON X.LOC_NAME_REG = Z.LOC_NAME_REG
+LEFT JOIN
+(select LOC_NAME_REG,count(a.CS_ID) LIVE_CCN_1,SUM(LIVE_BILL_COUNT_1) LIVE_BILL_COUNT_1,sum(LIVE_OUTSTANDING_AMOUNT_1) LIVE_OUTSTANDING_AMOUNT_1 from
+(select a.* from
+(select z.*,(SELECT C.CPD_ID FROM TB_WT_CCN_CUTOFF A,TB_COMPARAM_DET C
+WHERE A.CUT_ID=z.CUT_ID AND A.CUT_REASON_AQ8_ID=C.CPD_ID) CUT_REASON_id,
+(select CUT_STATUS from TB_WT_CCN_CUTOFF b where b.CUT_ID=z.CUT_ID) CUT_STATUS 
+from
+(select distinct acm.cs_id CS_ID,al.LOC_NAME_REG,(SELECT MAX(CUT_ID) CUT_ID FROM TB_WT_CCN_CUTOFF b WHERE CUT_CCN_ID=acm.CS_ID and b.isdeleted='N') CUT_ID
+from TB_WT_CSMR_INFO acm,TB_LOCATION_MAS al,ABM_OUTSTANDING_NEW_BILL_DATE a
+where acm.CS_ID = a.CS_ID
+and al.loc_id=acm.LOC_ID
+and acm.isdeleted='N'
+AND CS_CCN IS NOT NULL
+-- and al.loc_id = ?
+AND COALESCE(cut_status, 'R') LIKE '%C%' 
+AND CS_CCNSTATUS not LIKE '%CX%') z
+) a
+where CUT_REASON_id not in (3579,3580,3583,3584,4214,4213,4212,4215,4216,4217,4218,4219,4220,4221,4326,4327,4328)) a
+join
+(select al.loc_id,CS_ID,sum(ABM_BILL_COUNT) LIVE_BILL_COUNT_1,sum(ABM_OUTSTANDING_AMOUNT) LIVE_OUTSTANDING_AMOUNT_1 from ABM_OUTSTANDING_NEW_BILL_DATE a,TB_LOCATION_MAS al 
+where al.LOC_NAME_REG = ABM_LOC_NAME
+-- and al.loc_id = ?
+group by al.loc_id,CS_ID) b on a.CS_ID = b.CS_ID
+group by LOC_NAME_REG) S ON X.LOC_NAME_REG = S.LOC_NAME_REG
+LEFT JOIN
+(select LOC_NAME_REG,count(a.CS_ID) LIVE_CCN_2,SUM(LIVE_BILL_COUNT_2) LIVE_BILL_COUNT_2,sum(LIVE_OUTSTANDING_AMOUNT_2) LIVE_OUTSTANDING_AMOUNT_2 from
+(select a.* from
+(select z.*,(SELECT C.CPD_ID FROM TB_WT_CCN_CUTOFF A,TB_COMPARAM_DET C
+WHERE A.CUT_ID=z.CUT_ID AND A.CUT_REASON_AQ8_ID=C.CPD_ID) CUT_REASON_id,
+(select CUT_STATUS from TB_WT_CCN_CUTOFF b where b.CUT_ID=z.CUT_ID) CUT_STATUS 
+from
+(select distinct acm.cs_id CS_ID,al.LOC_NAME_REG,(SELECT MAX(CUT_ID) CUT_ID FROM TB_WT_CCN_CUTOFF b WHERE CUT_CCN_ID=acm.CS_ID and b.isdeleted='N') CUT_ID
+from TB_WT_CSMR_INFO acm,TB_LOCATION_MAS al,ABM_OUTSTANDING_NEW_BILL_DATE a
+where acm.CS_ID = a.CS_ID
+and al.loc_id=acm.LOC_ID
+and acm.isdeleted='N'
+AND CS_CCN IS NOT NULL
+-- and al.loc_id = ?
+AND COALESCE(cut_status, 'R') LIKE '%C%' 
+AND CS_CCNSTATUS not LIKE '%CX%') z
+) a
+where CUT_REASON_id is null) a
+join
+(select al.loc_id,CS_ID,sum(ABM_BILL_COUNT) LIVE_BILL_COUNT_2,sum(ABM_OUTSTANDING_AMOUNT) LIVE_OUTSTANDING_AMOUNT_2 from ABM_OUTSTANDING_NEW_BILL_DATE a,TB_LOCATION_MAS al 
+where al.LOC_NAME_REG = ABM_LOC_NAME
+-- and al.loc_id = ?
+group by al.loc_id,CS_ID) b on a.CS_ID = b.CS_ID
+group by LOC_NAME_REG) T ON X.LOC_NAME_REG = T.LOC_NAME_REG
+order by X.LOC_NAME_REG
+]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_NAME_REG</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>1000</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LOC_NAME_REG</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LOC_NAME_REG</design:label>
+            <design:formattingHints>
+              <design:displaySize>1000</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LIVE_CCN</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-5</design:nativeDataTypeCode>
+            <design:precision>23</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LIVE_CCN</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LIVE_CCN</design:label>
+            <design:formattingHints>
+              <design:displaySize>23</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LIVE_BILL_COUNT</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>65</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LIVE_BILL_COUNT</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LIVE_BILL_COUNT</design:label>
+            <design:formattingHints>
+              <design:displaySize>66</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LIVE_OUTSTANDING_AMOUNT</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>65</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LIVE_OUTSTANDING_AMOUNT</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LIVE_OUTSTANDING_AMOUNT</design:label>
+            <design:formattingHints>
+              <design:displaySize>66</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>cut_off_permanent_ccn</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-5</design:nativeDataTypeCode>
+            <design:precision>21</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>cut_off_permanent_ccn</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>cut_off_permanent_ccn</design:label>
+            <design:formattingHints>
+              <design:displaySize>21</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>PERMANENT_BILL_COUNT</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>63</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>PERMANENT_BILL_COUNT</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>PERMANENT_BILL_COUNT</design:label>
+            <design:formattingHints>
+              <design:displaySize>64</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>cut_off_permanent_ccn_outstanding</design:name>
+              <design:position>7</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>63</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>cut_off_permanent_ccn_outstanding</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>cut_off_permanent_ccn_outstanding</design:label>
+            <design:formattingHints>
+              <design:displaySize>64</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>cut_off_temp_ccn</design:name>
+              <design:position>8</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-5</design:nativeDataTypeCode>
+            <design:precision>21</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>cut_off_temp_ccn</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>cut_off_temp_ccn</design:label>
+            <design:formattingHints>
+              <design:displaySize>21</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>TEMP_BILL_COUNT</design:name>
+              <design:position>9</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>63</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>TEMP_BILL_COUNT</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>TEMP_BILL_COUNT</design:label>
+            <design:formattingHints>
+              <design:displaySize>64</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>cut_off_temp_ccn_outstanding</design:name>
+              <design:position>10</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>63</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>cut_off_temp_ccn_outstanding</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>cut_off_temp_ccn_outstanding</design:label>
+            <design:formattingHints>
+              <design:displaySize>64</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>total_ccn</design:name>
+              <design:position>11</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-5</design:nativeDataTypeCode>
+            <design:precision>25</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>total_ccn</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>total_ccn</design:label>
+            <design:formattingHints>
+              <design:displaySize>25</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>total_bill_count</design:name>
+              <design:position>12</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>66</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>total_bill_count</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>total_bill_count</design:label>
+            <design:formattingHints>
+              <design:displaySize>67</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>Total_outstanding</design:name>
+              <design:position>13</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>66</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>Total_outstanding</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>Total_outstanding</design:label>
+            <design:formattingHints>
+              <design:displaySize>67</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">11in</property>
+            <property name="width">15in</property>
+            <property name="headerHeight">0.8in</property>
+            <page-header>
+                <grid id="70">
+                    <column id="71"/>
+                    <column id="72"/>
+                    <column id="73"/>
+                    <row id="74">
+                        <cell id="75"/>
+                        <cell id="76">
+                            <label id="86">
+                                <property name="fontSize">10pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Brihanmumbai Municipal Corporation (BMC)</text-property>
+                            </label>
+                        </cell>
+                        <cell id="77"/>
+                    </row>
+                    <row id="78">
+                        <cell id="79"/>
+                        <cell id="80">
+                            <label id="87">
+                                <property name="fontSize">10pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Hydraulic Engineering Department</text-property>
+                            </label>
+                        </cell>
+                        <cell id="81"/>
+                    </row>
+                    <row id="82">
+                        <cell id="83">
+                            <grid id="106">
+                                <column id="107"/>
+                                <column id="108"/>
+                                <row id="109">
+                                    <cell id="110">
+                                        <label id="112">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">Date:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="111">
+                                        <data id="113">
+                                            <property name="dataSet">Data Set1</property>
+                                            <list-property name="boundDataColumns">
+                                                <structure>
+                                                    <property name="name">todays_date</property>
+                                                    <text-property name="displayName">todays_date</text-property>
+                                                    <expression name="expression" type="javascript">dataSetRow["todays_date"]</expression>
+                                                    <property name="dataType">string</property>
+                                                </structure>
+                                                <structure>
+                                                    <property name="name">Column Binding</property>
+                                                    <expression name="expression" type="javascript">dataSetRow["todays_date"]</expression>
+                                                    <property name="dataType">string</property>
+                                                    <property name="allowExport">true</property>
+                                                </structure>
+                                            </list-property>
+                                            <property name="resultSetColumn">Column Binding</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                        <cell id="84">
+                            <label id="252">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">All Ward Outstanding Summary Report</text-property>
+                            </label>
+                        </cell>
+                        <cell id="85">
+                            <grid id="114">
+                                <column id="115"/>
+                                <column id="116"/>
+                                <row id="117">
+                                    <cell id="118">
+                                        <label id="120">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">Printed By:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="119">
+                                        <data id="121">
+                                            <property name="dataSet">Data Set1</property>
+                                            <list-property name="boundDataColumns">
+                                                <structure>
+                                                    <property name="name">EMPLOGINNAME</property>
+                                                    <text-property name="displayName">EMPLOGINNAME</text-property>
+                                                    <expression name="expression" type="javascript">dataSetRow["EMPLOGINNAME"]</expression>
+                                                    <property name="dataType">string</property>
+                                                </structure>
+                                                <structure>
+                                                    <property name="name">Column Binding</property>
+                                                    <expression name="expression" type="javascript">dataSetRow["EMPLOGINNAME"]</expression>
+                                                    <property name="dataType">string</property>
+                                                    <property name="allowExport">true</property>
+                                                </structure>
+                                            </list-property>
+                                            <property name="resultSetColumn">Column Binding</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <text id="3">
+                    <property name="contentType">html</property>
+                    <text-property name="content"><![CDATA[<value-of>new Date()</value-of>]]></text-property>
+                </text>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="126">
+            <property name="dataSet">Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">LOC_NAME_REG</property>
+                    <text-property name="displayName">LOC_NAME_REG</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LOC_NAME_REG"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">LIVE_CCN</property>
+                    <text-property name="displayName">LIVE_CCN</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LIVE_CCN"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">LIVE_BILL_COUNT</property>
+                    <text-property name="displayName">LIVE_BILL_COUNT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LIVE_BILL_COUNT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">LIVE_OUTSTANDING_AMOUNT</property>
+                    <text-property name="displayName">LIVE_OUTSTANDING_AMOUNT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LIVE_OUTSTANDING_AMOUNT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">cut_off_permanent_ccn</property>
+                    <text-property name="displayName">cut_off_permanent_ccn</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["cut_off_permanent_ccn"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">PERMANENT_BILL_COUNT</property>
+                    <text-property name="displayName">PERMANENT_BILL_COUNT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PERMANENT_BILL_COUNT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">cut_off_permanent_ccn_outstanding</property>
+                    <text-property name="displayName">cut_off_permanent_ccn_outstanding</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["cut_off_permanent_ccn_outstanding"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">cut_off_temp_ccn</property>
+                    <text-property name="displayName">cut_off_temp_ccn</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["cut_off_temp_ccn"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TEMP_BILL_COUNT</property>
+                    <text-property name="displayName">TEMP_BILL_COUNT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TEMP_BILL_COUNT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">cut_off_temp_ccn_outstanding</property>
+                    <text-property name="displayName">cut_off_temp_ccn_outstanding</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["cut_off_temp_ccn_outstanding"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">total_ccn</property>
+                    <text-property name="displayName">total_ccn</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["total_ccn"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">total_bill_count</property>
+                    <text-property name="displayName">total_bill_count</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["total_bill_count"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">Total_outstanding</property>
+                    <text-property name="displayName">Total_outstanding</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Total_outstanding"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["LIVE_CCN"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_1</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["LIVE_BILL_COUNT"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_2</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["LIVE_OUTSTANDING_AMOUNT"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_3</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["cut_off_permanent_ccn"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_4</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["PERMANENT_BILL_COUNT"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_5</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["cut_off_permanent_ccn_outstanding"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_6</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["cut_off_temp_ccn"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_7</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["TEMP_BILL_COUNT"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_8</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["cut_off_temp_ccn_outstanding"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_9</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["total_ccn"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_10</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["total_bill_count"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">Aggregation_11</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">dataSetRow["Total_outstanding"]</expression>
+                        </structure>
+                    </list-property>
+                    <property name="allowExport">true</property>
+                </structure>
+            </list-property>
+            <column id="195"/>
+            <column id="196"/>
+            <column id="197"/>
+            <column id="198"/>
+            <column id="199"/>
+            <column id="200"/>
+            <column id="201"/>
+            <column id="202"/>
+            <column id="203"/>
+            <column id="204"/>
+            <column id="205"/>
+            <column id="206"/>
+            <column id="207"/>
+            <header>
+                <row id="210">
+                    <property name="fontWeight">bold</property>
+                    <cell id="211">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">2</property>
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="226">
+                            <text-property name="text">Ward</text-property>
+                        </label>
+                    </cell>
+                    <cell id="212">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="224">
+                            <text-property name="text">Live CCN Outstanding</text-property>
+                        </label>
+                    </cell>
+                    <cell id="215">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="230">
+                            <text-property name="text">Permanent Cut Off CCN Outstanding</text-property>
+                        </label>
+                    </cell>
+                    <cell id="218">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="237">
+                            <text-property name="text">Temp Cut Off CCN Outstanding</text-property>
+                        </label>
+                    </cell>
+                    <cell id="221">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="238">
+                            <text-property name="text">Grand Total</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="127">
+                    <property name="fontWeight">bold</property>
+                    <cell id="130">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="208">
+                            <text-property name="text">No. Of CCN</text-property>
+                        </label>
+                    </cell>
+                    <cell id="132">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="225">
+                            <text-property name="text">Bill Count</text-property>
+                        </label>
+                    </cell>
+                    <cell id="134">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="209">
+                            <text-property name="text">Outstanding Amount</text-property>
+                        </label>
+                    </cell>
+                    <cell id="136">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="227">
+                            <text-property name="text">No. Of CCN</text-property>
+                        </label>
+                    </cell>
+                    <cell id="138">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="228">
+                            <text-property name="text">Bill Count</text-property>
+                        </label>
+                    </cell>
+                    <cell id="140">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="229">
+                            <text-property name="text">Outstanding Amount</text-property>
+                        </label>
+                    </cell>
+                    <cell id="142">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="231">
+                            <text-property name="text">No. Of CCN</text-property>
+                        </label>
+                    </cell>
+                    <cell id="144">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="232">
+                            <text-property name="text">Bill Count</text-property>
+                        </label>
+                    </cell>
+                    <cell id="146">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="233">
+                            <text-property name="text">Outstanding Amount</text-property>
+                        </label>
+                    </cell>
+                    <cell id="148">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="236">
+                            <text-property name="text">No. Of CCN</text-property>
+                        </label>
+                    </cell>
+                    <cell id="150">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="235">
+                            <text-property name="text">Bill Count</text-property>
+                        </label>
+                    </cell>
+                    <cell id="152">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="234">
+                            <text-property name="text">Outstanding Amount</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <detail>
+                <row id="154">
+                    <property name="textAlign">center</property>
+                    <cell id="155">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="156">
+                            <property name="resultSetColumn">LOC_NAME_REG</property>
+                        </data>
+                    </cell>
+                    <cell id="157">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="158">
+                            <property name="resultSetColumn">LIVE_CCN</property>
+                        </data>
+                    </cell>
+                    <cell id="159">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="160">
+                            <property name="resultSetColumn">LIVE_BILL_COUNT</property>
+                        </data>
+                    </cell>
+                    <cell id="161">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="162">
+                            <property name="resultSetColumn">LIVE_OUTSTANDING_AMOUNT</property>
+                        </data>
+                    </cell>
+                    <cell id="163">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="164">
+                            <property name="resultSetColumn">cut_off_permanent_ccn</property>
+                        </data>
+                    </cell>
+                    <cell id="165">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="166">
+                            <property name="resultSetColumn">PERMANENT_BILL_COUNT</property>
+                        </data>
+                    </cell>
+                    <cell id="167">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="168">
+                            <property name="resultSetColumn">cut_off_permanent_ccn_outstanding</property>
+                        </data>
+                    </cell>
+                    <cell id="169">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="170">
+                            <property name="resultSetColumn">cut_off_temp_ccn</property>
+                        </data>
+                    </cell>
+                    <cell id="171">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="172">
+                            <property name="resultSetColumn">TEMP_BILL_COUNT</property>
+                        </data>
+                    </cell>
+                    <cell id="173">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="174">
+                            <property name="resultSetColumn">cut_off_temp_ccn_outstanding</property>
+                        </data>
+                    </cell>
+                    <cell id="175">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="176">
+                            <property name="resultSetColumn">total_ccn</property>
+                        </data>
+                    </cell>
+                    <cell id="177">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="178">
+                            <property name="resultSetColumn">total_bill_count</property>
+                        </data>
+                    </cell>
+                    <cell id="179">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="180">
+                            <property name="resultSetColumn">Total_outstanding</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+            <footer>
+                <row id="181">
+                    <property name="fontWeight">bold</property>
+                    <property name="textAlign">center</property>
+                    <cell id="182">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="239">
+                            <text-property name="text">Grand Total</text-property>
+                        </label>
+                    </cell>
+                    <cell id="183">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="240">
+                            <property name="resultSetColumn">Aggregation</property>
+                        </data>
+                    </cell>
+                    <cell id="184">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="241">
+                            <property name="resultSetColumn">Aggregation_1</property>
+                        </data>
+                    </cell>
+                    <cell id="185">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="242">
+                            <property name="resultSetColumn">Aggregation_2</property>
+                        </data>
+                    </cell>
+                    <cell id="186">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="243">
+                            <property name="resultSetColumn">Aggregation_3</property>
+                        </data>
+                    </cell>
+                    <cell id="187">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="244">
+                            <property name="resultSetColumn">Aggregation_4</property>
+                        </data>
+                    </cell>
+                    <cell id="188">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="245">
+                            <property name="resultSetColumn">Aggregation_5</property>
+                        </data>
+                    </cell>
+                    <cell id="189">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="246">
+                            <property name="resultSetColumn">Aggregation_6</property>
+                        </data>
+                    </cell>
+                    <cell id="190">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="247">
+                            <property name="resultSetColumn">Aggregation_7</property>
+                        </data>
+                    </cell>
+                    <cell id="191">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="248">
+                            <property name="resultSetColumn">Aggregation_8</property>
+                        </data>
+                    </cell>
+                    <cell id="192">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="249">
+                            <property name="resultSetColumn">Aggregation_9</property>
+                        </data>
+                    </cell>
+                    <cell id="193">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="250">
+                            <property name="resultSetColumn">Aggregation_10</property>
+                        </data>
+                    </cell>
+                    <cell id="194">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="251">
+                            <property name="resultSetColumn">Aggregation_11</property>
+                        </data>
+                    </cell>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

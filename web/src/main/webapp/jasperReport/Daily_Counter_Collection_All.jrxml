@@ -1,0 +1,2751 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Window_wise_Aqua_r" pageWidth="1080" pageHeight="864" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="1020" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="8fcc1c86-64a7-48f0-b75e-19933125c478">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="tran_date" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="ward_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CounterId" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select y.*
+
+
+
+from (select distinct br.TODAYS_DATE TODAYS_DATE,CC_id,
+
+
+
+LPAD(br.INST_INST_NUMBER, 6, '0') INST_INST_NUMBER,
+
+
+
+br.INST_INST_DATE INST_INST_DATE,
+
+
+
+LPAD(br.INST_INS_MICR_CODE, 9, '0') INST_INS_MICR_CODE,
+
+
+
+br.LOC_NAME LOC_NAME,
+
+
+
+(select CC_NAME from abm_collection_center where cc_id=br.CC_NAME) CC_NAME,
+
+
+
+br.USER_LOGIN USER_LOGIN,
+
+
+
+br.PAYMENTMODE PAYMENTMODE,
+
+
+
+br.INST_PAYMENT_MODE_ID INST_PAYMENT_MODE_ID,
+
+
+
+(SELECT MAX(AA.CREATED_DATE)
+
+
+
+FROM tb_receipt_mode AA
+
+
+
+WHERE AA.RD_CHEQUEDDNO = BR.INST_INST_NUMBER
+
+and coalesce(isdeleted,'N')='N'
+
+AND AA.RD_CHEQUEDDDATE =BR.inst_inst_date
+
+
+
+AND AA.RD_N1 = BR.INST_INS_MICR_CODE) DDATE,
+
+
+
+sum(case
+
+
+
+when br.paymentmode = 'C' then
+
+
+
+R_Amt
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_RBT,
+
+
+
+sum(case
+
+
+
+when br.paymentmode = 'Q' then
+
+
+
+R_Amt
+
+
+
+else
+
+
+
+0
+
+
+
+end)Q_RBT,
+
+
+
+sum(case
+
+
+
+when br.paymentmode = 'CARD' then
+
+
+
+R_Amt
+
+
+
+else
+
+
+
+0
+
+
+
+end) CARD_RBT,
+
+
+
+sum(br.c_pay) C_PAY,
+
+
+
+sum(br.q_pay) Q_PAY,
+
+
+
+sum(br.card_pay) CARD_PAY,
+
+
+
+sum(br.Q_Amt) Q_AMT,
+
+
+
+sum(br.R_Amt) R_AMT,
+
+
+
+sum(br.C_Amt) C_AMT,
+
+
+
+sum(br.Card_Amt) CARD_AMT,
+
+
+
+sum(br.Q_Amt) + sum(br.C_Amt) + sum(br.Card_Amt) TOTAL
+
+
+
+from (select z.CREATED_DATE createddatetime,CC_id,
+
+
+
+z.todays_date,
+
+
+
+z.inst_inst_number,
+
+
+
+-- lag(z.inst_inst_number) over(order by z.cc_name, z.inst_payment_mode_id) prev_inst_inst_number,
+
+
+
+z.inst_inst_date,
+
+
+
+-- lag(z.inst_inst_date) over(order by z.cc_name, z.inst_payment_mode_id) prev_inst_inst_date,
+
+
+
+z.inst_ins_micr_code,
+
+
+
+-- lag(z.inst_ins_micr_code) over(order by z.cc_name, z.inst_payment_mode_id) prev_inst_ins_micr_code,
+
+
+
+z.loc_name,
+
+
+
+z.cc_name,
+
+
+
+z.user_login,
+
+
+
+-- PaymentMode,
+
+
+
+case when z.PaymentMode = 'Q' then 'Cheque'
+
+
+
+when z.PaymentMode = 'C' then 'Cash'
+
+
+
+when z.PaymentMode = 'R' then 'Rebate'
+
+
+
+when z.PaymentMode = 'CARD' then 'Card' ELSE '' END PaymentMode,
+
+
+
+z.inst_payment_mode_id,
+
+
+
+ifnull(z.Q_Amt, 0) as Q_Amt,
+
+
+
+ifnull(z.C_Amt, 0) as C_Amt,
+
+
+
+ifnull(z.R_Amt, 0) as R_Amt,
+
+
+
+ifnull(z.card_Amt, 0) as card_Amt,
+
+
+
+(case
+
+
+
+when (ifnull(z.C_Amt, 0) - ifnull(z.R_Amt, 0)) > 0 then
+
+
+
+(ifnull(z.C_Amt, 0) - ifnull(z.R_Amt, 0))
+
+
+
+else
+
+
+
+0
+
+
+
+end) c_pay,
+
+
+
+(case
+
+
+
+when (ifnull(z.Q_Amt, 0) - ifnull(z.R_Amt, 0)) > 0 then
+
+
+
+(ifnull(z.Q_Amt, 0) - ifnull(z.R_Amt, 0))
+
+
+
+else
+
+
+
+0
+
+
+
+end) q_pay,
+
+
+
+(case
+
+
+
+when (ifnull(z.card_Amt, 0) - ifnull(z.R_Amt, 0)) > 0 then
+
+
+
+(ifnull(z.card_Amt, 0) - ifnull(z.R_Amt, 0))
+
+
+
+else
+
+
+
+0
+
+
+
+end) card_pay
+
+
+
+from (select i.CREATED_DATE,
+
+
+
+curdate() todays_date,
+
+
+
+sum(rm.RD_AMOUNT),
+
+
+
+rm.RD_CHEQUEDDNO inst_inst_number,i.CC_id,
+
+
+
+date_format(rm.RD_CHEQUEDDDATE, '%d-%m-%Y') inst_inst_date,
+
+
+
+rm.RD_INS_MICR_CODE inst_ins_micr_code,
+
+
+
+al.LOC_NAME_REG loc_name,
+
+
+
+CC_id cc_name,
+
+
+
+u.EMPLOGINNAME user_login,
+
+
+
+'Q' as PaymentMode,
+
+
+
+rm.CPD_FEEMODE inst_payment_mode_id,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (3470,3468,3471) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) Q_Amt,
+
+
+
+sum(0) R_Amt, -- rebate amount
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3469 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3482 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) Card_Amt
+
+
+
+from
+
+
+
+tb_location_mas al,
+
+
+
+tb_receipt_mas i,
+
+
+
+tb_receipt_mode rm,
+
+
+
+employee u
+
+
+
+where rm.RM_RCPTID=i.RM_RCPTID
+
+
+
+and i.FIELD_ID=al.loc_id
+
+and coalesce(i.RECEIPT_DEL_FLAG,'N')<>'Y'
+
+and coalesce(rm.isdeleted,'N')='N'
+
+and i.created_by=u.empid
+
+
+
+and rm.CPD_FEEMODE in (3470, 3468, 3471)
+
+
+
+and al.loc_id =$P{ward_id}
+
+
+
+and i.rm_date =$P{tran_date}
+
+
+
+group by i.CREATED_DATE, rm.RD_CHEQUEDDNO,
+
+
+
+rm.RD_CHEQUEDDDATE, rm.RD_INS_MICR_CODE,
+
+
+
+al.LOC_NAME_REG, u.EMPLOGINNAME,
+
+
+
+rm.CPD_FEEMODE,i.CC_id
+
+
+
+union
+
+
+
+select i.CREATED_DATE,
+
+
+
+curdate() todays_date,
+
+
+
+sum(rm.RD_AMOUNT),
+
+
+
+rm.RD_CHEQUEDDNO inst_inst_number,i.CC_id,
+
+
+
+date_format(rm.RD_CHEQUEDDDATE, '%d-%m-%Y') inst_inst_date,
+
+
+
+rm.RD_INS_MICR_CODE inst_ins_micr_code,
+
+
+
+al.LOC_NAME_REG loc_name,
+
+
+
+CC_id cc_name,
+
+
+
+u.EMPLOGINNAME user_login,
+
+
+
+'C' as PaymentMode,
+
+
+
+rm.CPD_FEEMODE inst_payment_mode_id,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (3470,3468,3471) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) Q_Amt,
+
+
+
+sum(0) R_Amt, -- rebate amount
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3469 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3482 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) Card_Amt
+
+
+
+from
+
+
+
+tb_location_mas al,
+
+
+
+tb_receipt_mas i,
+
+
+
+tb_receipt_mode rm,
+
+
+
+employee u
+
+
+
+where rm.RM_RCPTID=i.RM_RCPTID
+
+and coalesce(i.RECEIPT_DEL_FLAG,'N')<>'Y'
+
+and coalesce(rm.isdeleted,'N')='N'
+
+and i.FIELD_ID=al.loc_id
+
+
+
+and i.created_by=u.empid
+
+
+
+and rm.CPD_FEEMODE=3469
+
+
+
+and al.loc_id = $P{ward_id}
+
+
+
+and i.rm_date =$P{tran_date}
+
+
+group by i.CREATED_DATE, rm.RD_CHEQUEDDNO,
+
+
+
+rm.RD_CHEQUEDDDATE, rm.RD_INS_MICR_CODE,
+
+
+
+al.LOC_NAME_REG, u.EMPLOGINNAME,
+
+
+
+rm.CPD_FEEMODE,i.CC_id
+
+
+
+union
+
+
+
+select i.CREATED_DATE,
+
+
+
+curdate() todays_date,
+
+
+
+sum(rm.RD_AMOUNT),
+
+
+
+rm.RD_CHEQUEDDNO inst_inst_number,i.CC_id,
+
+
+
+date_format(rm.RD_CHEQUEDDDATE, '%d-%m-%Y') inst_inst_date,
+
+
+
+rm.RD_INS_MICR_CODE inst_ins_micr_code,
+
+
+
+al.LOC_NAME_REG loc_name,
+
+
+
+CC_id cc_name,
+
+
+
+u.EMPLOGINNAME user_login,
+
+
+
+'CARD' as PaymentMode,
+
+
+
+rm.CPD_FEEMODE inst_payment_mode_id,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (3470,3468,3471) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) Q_Amt,
+
+
+
+sum(0) R_Amt, -- rebate amount
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3469 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3482 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) Card_Amt
+
+
+
+from
+
+
+
+tb_location_mas al,
+
+
+
+tb_receipt_mas i,
+
+
+
+tb_receipt_mode rm,
+
+
+
+employee u
+
+
+
+where rm.RM_RCPTID=i.RM_RCPTID
+
+and coalesce(i.RECEIPT_DEL_FLAG,'N')<>'Y'
+
+and coalesce(rm.isdeleted,'N')='N'
+
+and i.FIELD_ID=al.loc_id
+
+
+
+and i.created_by=u.empid
+
+
+
+and rm.CPD_FEEMODE in (3482)
+
+
+
+and al.loc_id =$P{ward_id}
+
+
+
+and i.rm_date =$P{tran_date}
+
+
+
+group by i.CREATED_DATE, rm.RD_CHEQUEDDNO,
+
+
+
+rm.RD_CHEQUEDDDATE, rm.RD_INS_MICR_CODE,
+
+
+
+al.LOC_NAME_REG, u.EMPLOGINNAME,
+
+
+
+rm.CPD_FEEMODE,i.CC_id
+
+
+
+union
+
+
+
+select i.CREATED_DATE,
+
+
+
+curdate() todays_date,
+
+
+
+sum(rm.RD_AMOUNT),
+
+
+
+rm.RD_CHEQUEDDNO inst_inst_number,i.CC_id,
+
+
+
+date_format(rm.RD_CHEQUEDDDATE, '%d-%m-%Y') inst_inst_date,
+
+
+
+rm.RD_INS_MICR_CODE inst_ins_micr_code,
+
+
+
+al.LOC_NAME_REG loc_name,
+
+
+
+CC_id cc_name,
+
+
+
+u.EMPLOGINNAME user_login,
+
+
+
+'R' as PaymentMode,
+
+
+
+rm.CPD_FEEMODE inst_payment_mode_id,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (3470,3468,3471) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) Q_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (4263) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) R_Amt, -- rebate amount
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3469 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3482 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) Card_Amt
+
+
+
+from
+
+
+
+tb_location_mas al,
+
+
+
+tb_receipt_mas i,
+
+
+
+tb_receipt_mode rm,
+
+
+
+employee u
+
+
+
+where rm.RM_RCPTID=i.RM_RCPTID
+
+and coalesce(i.RECEIPT_DEL_FLAG,'N')<>'Y'
+
+and coalesce(rm.isdeleted,'N')='N'
+
+and i.FIELD_ID=al.loc_id
+
+
+
+and i.created_by=u.empid
+
+
+
+and rm.CPD_FEEMODE in (4263)
+
+
+
+and al.loc_id =$P{ward_id}
+
+
+
+and i.rm_date =$P{tran_date}
+
+
+
+group by i.CREATED_DATE, rm.RD_CHEQUEDDNO,
+
+
+
+rm.RD_CHEQUEDDDATE, rm.RD_INS_MICR_CODE,
+
+
+
+al.LOC_NAME_REG, u.EMPLOGINNAME,
+
+
+
+rm.CPD_FEEMODE,i.CC_id
+
+
+
+union
+
+
+
+select i.CREATED_DATE,
+
+
+
+curdate() todays_date,
+
+
+
+sum(rm.RD_AMOUNT),
+
+
+
+rm.RD_CHEQUEDDNO inst_inst_number,i.CC_id,
+
+
+
+date_format(rm.RD_CHEQUEDDDATE, '%d-%m-%Y') inst_inst_date,
+
+
+
+rm.RD_INS_MICR_CODE inst_ins_micr_code,
+
+
+
+al.LOC_NAME_REG loc_name,
+
+
+
+CC_id cc_name,
+
+
+
+u.EMPLOGINNAME user_login,
+
+
+
+'C' as PaymentMode,
+
+
+
+rm.CPD_FEEMODE inst_payment_mode_id,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (3470,3468,3471) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) Q_Amt,
+
+
+
+sum(0) R_Amt, -- rebate amount
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3469 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3482 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) Card_Amt
+
+
+
+from
+
+
+
+tb_location_mas al,
+
+
+
+tb_receipt_mas i,
+
+
+
+tb_receipt_mode rm,
+
+
+
+employee u
+
+
+
+where rm.RM_RCPTID=i.RM_RCPTID
+
+and coalesce(i.RECEIPT_DEL_FLAG,'N')<>'Y'
+
+and coalesce(rm.isdeleted,'N')='N'
+
+and i.FIELD_ID=al.loc_id
+
+
+
+and i.created_by=u.empid
+
+
+
+and rm.CPD_FEEMODE in (3469)
+
+
+
+and al.loc_id =$P{ward_id}
+
+
+
+and i.SM_SERVICE_ID in(3,5,6)
+
+
+
+and i.rm_date =$P{tran_date}
+
+
+group by i.CREATED_DATE, rm.RD_CHEQUEDDNO,
+
+
+
+rm.RD_CHEQUEDDDATE, rm.RD_INS_MICR_CODE,
+
+
+
+al.LOC_NAME_REG, u.EMPLOGINNAME,
+
+
+
+rm.CPD_FEEMODE,i.CC_id
+
+
+
+union
+
+
+
+select i.CREATED_DATE,
+
+
+
+curdate() todays_date,
+
+
+
+sum(rm.RD_AMOUNT),
+
+
+
+rm.RD_CHEQUEDDNO inst_inst_number,i.CC_id,
+
+
+
+date_format(rm.RD_CHEQUEDDDATE, '%d-%m-%Y') inst_inst_date,
+
+
+
+rm.RD_INS_MICR_CODE inst_ins_micr_code,
+
+
+
+al.LOC_NAME_REG loc_name,
+
+
+
+CC_id cc_name,
+
+
+
+u.EMPLOGINNAME user_login,
+
+
+
+'Q' as PaymentMode,
+
+
+
+rm.CPD_FEEMODE inst_payment_mode_id,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (3470,3468,3471) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) Q_Amt,
+
+
+
+sum(0) R_Amt, -- rebate amount
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3469 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3482 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) Card_Amt
+
+
+
+from
+
+
+
+tb_location_mas al,
+
+
+
+tb_receipt_mas i,
+
+
+
+tb_receipt_mode rm,
+
+
+
+employee u
+
+
+
+where rm.RM_RCPTID=i.RM_RCPTID
+
+and coalesce(i.RECEIPT_DEL_FLAG,'N')<>'Y'
+
+and coalesce(rm.isdeleted,'N')='N'
+
+and i.FIELD_ID=al.loc_id
+
+
+
+and i.created_by=u.empid
+
+
+
+and rm.CPD_FEEMODE in (3470,3468,3471)
+
+
+
+and al.loc_id =$P{ward_id}
+
+
+
+and i.SM_SERVICE_ID in(3,5,6)
+
+
+
+and i.rm_date =$P{tran_date}
+
+
+
+group by i.CREATED_DATE, rm.RD_CHEQUEDDNO,
+
+
+
+rm.RD_CHEQUEDDDATE, rm.RD_INS_MICR_CODE,
+
+
+
+al.LOC_NAME_REG, u.EMPLOGINNAME,
+
+
+
+rm.CPD_FEEMODE,i.CC_id
+
+
+
+union
+
+
+
+select i.CREATED_DATE,
+
+
+
+curdate() todays_date,
+
+
+
+sum(rm.RD_AMOUNT),
+
+
+
+rm.RD_CHEQUEDDNO inst_inst_number,i.CC_id,
+
+
+
+date_format(rm.RD_CHEQUEDDDATE, '%d-%m-%Y') inst_inst_date,
+
+
+
+rm.RD_INS_MICR_CODE inst_ins_micr_code,
+
+
+
+al.LOC_NAME_REG loc_name,
+
+
+
+CC_id cc_name,
+
+
+
+u.EMPLOGINNAME user_login,
+
+
+
+'CARD' as PaymentMode,
+
+
+
+rm.CPD_FEEMODE inst_payment_mode_id,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (3470,3468,3471) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) Q_Amt,
+
+
+
+sum(0) R_Amt, -- rebate amount
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3469 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3482 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) Card_Amt
+
+
+
+from
+
+
+
+tb_location_mas al,
+
+
+
+tb_receipt_mas i,
+
+
+
+tb_receipt_mode rm,
+
+
+
+employee u
+
+
+
+where rm.RM_RCPTID=i.RM_RCPTID
+
+and coalesce(i.RECEIPT_DEL_FLAG,'N')<>'Y'
+
+and coalesce(rm.isdeleted,'N')='N'
+
+and i.FIELD_ID=al.loc_id
+
+
+
+and i.created_by=u.empid
+
+
+
+and rm.CPD_FEEMODE in (3482)
+
+
+
+and al.loc_id =$P{ward_id}
+
+
+
+and i.SM_SERVICE_ID in(3,5,6)
+
+
+
+and i.rm_date =$P{tran_date}
+
+
+group by i.CREATED_DATE, rm.RD_CHEQUEDDNO,
+
+
+
+rm.RD_CHEQUEDDDATE, rm.RD_INS_MICR_CODE,
+
+
+
+al.LOC_NAME_REG, u.EMPLOGINNAME,
+
+
+
+rm.CPD_FEEMODE,i.CC_id
+
+
+
+union
+
+
+
+select i.CREATED_DATE,
+
+
+
+curdate() todays_date,
+
+
+
+sum(rm.RD_AMOUNT),
+
+
+
+rm.RD_CHEQUEDDNO inst_inst_number,i.CC_id,
+
+
+
+date_format(rm.RD_CHEQUEDDDATE, '%d-%m-%Y') inst_inst_date,
+
+
+
+rm.RD_INS_MICR_CODE inst_ins_micr_code,
+
+
+
+al.LOC_NAME_REG loc_name,
+
+
+
+CC_id cc_name,
+
+
+
+u.EMPLOGINNAME user_login,
+
+
+
+'R' as PaymentMode,
+
+
+
+rm.CPD_FEEMODE inst_payment_mode_id,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (3470,3468,3471) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) Q_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE in (4263) then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+end) R_Amt, -- rebate amount
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3469 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) C_Amt,
+
+
+
+(case
+
+
+
+when rm.CPD_FEEMODE = 3482 then
+
+
+
+sum(rm.RD_AMOUNT)
+
+
+
+else
+
+
+
+0
+
+
+
+end) Card_Amt
+
+
+
+from
+
+
+
+tb_location_mas al,
+
+
+
+tb_receipt_mas i,
+
+
+
+tb_receipt_mode rm,
+
+
+
+employee u
+
+
+
+where rm.RM_RCPTID=i.RM_RCPTID
+
+and coalesce(i.RECEIPT_DEL_FLAG,'N')<>'Y'
+
+and coalesce(rm.isdeleted,'N')='N'
+
+and i.FIELD_ID=al.loc_id
+
+
+
+and i.created_by=u.empid
+
+
+
+and rm.CPD_FEEMODE in (4263)
+
+
+
+and al.loc_id =$P{ward_id}
+
+
+
+and i.SM_SERVICE_ID in(3,5,6)
+
+
+
+and i.rm_date =$P{tran_date}
+
+
+group by i.CREATED_DATE, rm.RD_CHEQUEDDNO,
+
+
+
+rm.RD_CHEQUEDDDATE, rm.RD_INS_MICR_CODE,
+
+
+
+al.LOC_NAME_REG, u.EMPLOGINNAME,
+
+
+
+rm.CPD_FEEMODE,i.CC_id
+
+
+
+)z
+
+
+
+/*order by z.cc_name, z.inst_payment_mode_id, 1*/) br
+
+
+
+group by br.TODAYS_DATE,br.CC_id,
+
+
+
+br.INST_INST_NUMBER,
+
+
+
+br.INST_INST_DATE,
+
+
+
+br.INST_INS_MICR_CODE,
+
+
+
+br.LOC_NAME,
+
+
+
+br.CC_NAME,
+
+
+
+br.USER_LOGIN,
+
+
+
+br.PAYMENTMODE,
+
+
+
+br.INST_PAYMENT_MODE_ID
+
+
+
+/*order by br.cc_name,br.inst_inst_number asc*/)y
+
+
+
+where y.CC_id=(case when COALESCE($P{CounterId},0)=0 then COALESCE(y.CC_id,0) else COALESCE($P{CounterId},0) end)
+
+
+order by y.cc_name,y.ddate asc]]>
+	</queryString>
+	<field name="TODAYS_DATE" class="java.sql.Date"/>
+	<field name="CC_id" class="java.lang.Long">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="INST_INST_NUMBER" class="java.lang.String"/>
+	<field name="INST_INST_DATE" class="java.lang.String"/>
+	<field name="INST_INS_MICR_CODE" class="java.lang.String"/>
+	<field name="LOC_NAME" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CC_NAME" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="USER_LOGIN" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="PAYMENTMODE" class="java.lang.String"/>
+	<field name="INST_PAYMENT_MODE_ID" class="java.lang.Long"/>
+	<field name="DDATE" class="java.sql.Timestamp"/>
+	<field name="C_RBT" class="java.math.BigDecimal"/>
+	<field name="Q_RBT" class="java.math.BigDecimal"/>
+	<field name="CARD_RBT" class="java.math.BigDecimal"/>
+	<field name="C_PAY" class="java.math.BigDecimal"/>
+	<field name="Q_PAY" class="java.math.BigDecimal"/>
+	<field name="CARD_PAY" class="java.math.BigDecimal"/>
+	<field name="Q_AMT" class="java.math.BigDecimal"/>
+	<field name="R_AMT" class="java.math.BigDecimal"/>
+	<field name="C_AMT" class="java.math.BigDecimal"/>
+	<field name="CARD_AMT" class="java.math.BigDecimal"/>
+	<field name="TOTAL" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="ul1" class="java.lang.String">
+		<variableExpression><![CDATA[$F{Q_AMT}!=null ? $F{USER_LOGIN}:null]]></variableExpression>
+	</variable>
+	<variable name="SUM_Q_AMT_1" class="java.math.BigDecimal" resetType="Group" resetGroup="WindowC" calculation="Sum">
+		<variableExpression><![CDATA[$F{Q_PAY}]]></variableExpression>
+	</variable>
+	<variable name="SUM_C_AMT_1" class="java.math.BigDecimal" resetType="Group" resetGroup="WindowC" calculation="Sum">
+		<variableExpression><![CDATA[$F{C_PAY}]]></variableExpression>
+	</variable>
+	<variable name="SUM_Q_AMT_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{Q_PAY}]]></variableExpression>
+	</variable>
+	<variable name="SUM_C_AMT_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{C_AMT}]]></variableExpression>
+	</variable>
+	<variable name="SUM_C_AMT_3" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{C_PAY}]]></variableExpression>
+	</variable>
+	<variable name="SUM_Q_AMT_3" class="java.math.BigDecimal" resetType="Group" resetGroup="gp" calculation="Sum">
+		<variableExpression><![CDATA[$F{Q_AMT}]]></variableExpression>
+	</variable>
+	<variable name="cheque_sum_gp" class="java.math.BigDecimal" resetType="Group" resetGroup="gp" calculation="Sum">
+		<variableExpression><![CDATA[$F{Q_PAY}]]></variableExpression>
+	</variable>
+	<variable name="sr_no" class="java.math.BigDecimal" calculation="Count"/>
+	<variable name="SUM_R_AMT_1" class="java.math.BigDecimal" resetType="Group" resetGroup="WindowC" calculation="Sum">
+		<variableExpression><![CDATA[$F{C_RBT}.add( $F{R_AMT} ).add( $F{CARD_RBT} )]]></variableExpression>
+	</variable>
+	<variable name="rebate_chq_sum" class="java.math.BigDecimal" resetType="Group" resetGroup="gp" calculation="Sum">
+		<variableExpression><![CDATA[$F{Q_RBT}]]></variableExpression>
+	</variable>
+	<variable name="Exempted Csh_chq" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{C_RBT}.add( $F{R_AMT} ).add( $F{CARD_RBT} )]]></variableExpression>
+	</variable>
+	<variable name="SUM_CARD_AMT_1" class="java.math.BigDecimal" resetType="Group" resetGroup="WindowC" calculation="Sum">
+		<variableExpression><![CDATA[$F{CARD_AMT}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CARD_AMT_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{CARD_AMT}]]></variableExpression>
+	</variable>
+	<variable name="SUM_CARD_AMT_3" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{CARD_PAY}]]></variableExpression>
+	</variable>
+	<group name="WindowC" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{CC_NAME}]]></groupExpression>
+		<groupHeader>
+			<band height="33" splitType="Stretch">
+				<staticText>
+					<reportElement key="staticText-8" isPrintRepeatedValues="false" x="189" y="18" width="119" height="14" isPrintInFirstWholeBand="true" uuid="d1b1aec8-9531-4120-913c-8d324e05cdef"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Cheque No./Card No.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-9" isPrintRepeatedValues="false" x="310" y="18" width="139" height="14" isPrintInFirstWholeBand="true" uuid="ec56e8e8-1331-464f-9b06-9c9922f2bf67"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left">
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Cheque Date/Card Type]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-10" isPrintRepeatedValues="false" x="447" y="18" width="164" height="14" isPrintInFirstWholeBand="true" uuid="48884d3a-873e-444c-a491-9281bed1f859"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[MICR Code/Bank Trans. No.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-11" isPrintRepeatedValues="false" x="609" y="18" width="72" height="14" isPrintInFirstWholeBand="true" uuid="745637aa-654b-4dca-8d2e-d76e5fd2d928"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Paid Amount]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-1" mode="Transparent" x="72" y="32" width="948" height="1" isPrintInFirstWholeBand="true" uuid="46a90210-6ee3-4819-8c08-6b4c0335070b"/>
+				</line>
+				<textField pattern="" isBlankWhenNull="true">
+					<reportElement key="textField-17" x="191" y="3" width="165" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="ac111c12-b5bc-4ab7-9aa9-173120b11bfa"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{CC_NAME}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText-14" positionType="Float" x="71" y="3" width="110" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="df105c44-e4e4-4542-b0a2-8844d51292b8"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Window/CounterNo.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-32" isPrintRepeatedValues="false" x="71" y="18" width="33" height="14" isPrintInFirstWholeBand="true" uuid="a4650ec9-d078-42b8-9999-0df0fb7503c8"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Sr No.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-38" isPrintRepeatedValues="false" x="683" y="17" width="110" height="14" isPrintInFirstWholeBand="true" uuid="99daf7a7-1d4f-4381-a2a8-fb0969e05784"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Exempted Amount]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-43" isPrintRepeatedValues="false" x="104" y="18" width="85" height="14" isPrintInFirstWholeBand="true" uuid="6386ea73-47c3-40da-a21d-548dd9e10e41"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Payment Mode]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="2" y="-147" width="100" height="20" uuid="e5742f87-1ed4-4246-bad5-3ec5e035e012"/>
+					<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText-31" isPrintRepeatedValues="false" x="769" y="17" width="133" height="14" isPrintInFirstWholeBand="true" uuid="c2cbe5af-27b2-401d-b525-e6b89062acce"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[USER LOGIN]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="75" splitType="Stretch">
+				<staticText>
+					<reportElement key="staticText-15" positionType="Float" x="517" y="15" width="82" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="debd0861-6cb9-4c0c-be68-c2d9fb79fe24"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Cash Amount]]></text>
+				</staticText>
+				<textField evaluationTime="Group" evaluationGroup="WindowC" pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField" isPrintRepeatedValues="false" x="614" y="15" width="64" height="14" isPrintInFirstWholeBand="true" uuid="909ef6f7-7cae-47e0-970c-8a025f52a9a8"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{SUM_C_AMT_1}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement key="line-4" x="72" y="1" width="948" height="1" uuid="4e8bd6f3-8f2c-4cff-9877-ac5a14896994"/>
+				</line>
+				<staticText>
+					<reportElement key="staticText-12" positionType="Float" x="494" y="1" width="109" height="14" uuid="6a7195a3-ea2a-483d-a5c2-152edf9433ac"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana"/>
+					</textElement>
+					<text><![CDATA[Cheque Amount ]]></text>
+				</staticText>
+				<textField evaluationTime="Group" evaluationGroup="WindowC" pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField" x="614" y="1" width="64" height="14" isRemoveLineWhenBlank="true" printWhenGroupChanges="WindowC" uuid="7145bd45-937c-49c5-9621-9ab6cd6b4797"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{SUM_Q_AMT_1}]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="WindowC" pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField" x="615" y="42" width="64" height="14" uuid="fb4b35b2-25de-4604-bc6a-ab5ae5792397"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.math.BigDecimal(($V{SUM_Q_AMT_1}.doubleValue())+($V{SUM_C_AMT_1}.doubleValue())+
+($V{SUM_CARD_AMT_1}.doubleValue()))]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText-16" positionType="Float" x="433" y="42" width="167" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="df28daf5-56ce-4835-b9ee-3115843df7cc"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Cash+chq+Card Amount]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-20" x="598" y="1" width="18" height="14" uuid="7d5ffab9-23c9-442b-9f31-3e05492c688f"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font fontName="Verdana"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-21" x="598" y="16" width="18" height="14" uuid="a7e42504-0b9e-46f5-aab3-6d8e53cab86e"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font fontName="Verdana"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-22" x="599" y="42" width="18" height="14" uuid="611e5a4f-62d9-4f34-a760-d88649e06489"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font fontName="Verdana"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-33" x="374" y="54" width="226" height="13" uuid="df01894a-873a-4b1f-96e1-e8140dbd47b6"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right"/>
+					<text><![CDATA[Exempted Amount Cash + Cheque + Card]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-34" x="599" y="54" width="18" height="14" uuid="be73208f-aff8-4da2-924a-47807e0f4ff9"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font fontName="Verdana"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<textField pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField" x="615" y="54" width="64" height="13" uuid="b49eb5ee-4af7-420a-8952-431ebf515e56"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{SUM_R_AMT_1}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText-39" positionType="Float" x="517" y="27" width="82" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="a3338d44-9dc1-4e6b-81ad-432e1c4f86b3"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font fontName="Verdana" size="10"/>
+					</textElement>
+					<text><![CDATA[Card Amount]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-40" x="598" y="28" width="18" height="14" uuid="b77fed3d-7b80-45c2-80d4-84a394eafd28"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font fontName="Verdana"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<textField evaluationTime="Group" evaluationGroup="WindowC" pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField" x="615" y="29" width="64" height="14" uuid="f8eafbd0-6747-416e-886f-d40354b7e667"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[$V{SUM_CARD_AMT_1}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="InstNo">
+		<groupExpression><![CDATA[$F{INST_INS_MICR_CODE}]]></groupExpression>
+		<groupHeader>
+			<band splitType="Stretch"/>
+		</groupHeader>
+		<groupFooter>
+			<band splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<group name="gp">
+		<groupExpression><![CDATA[$F{INST_INST_NUMBER}+$F{INST_INST_DATE}+$F{INST_INS_MICR_CODE}+$F{USER_LOGIN}]]></groupExpression>
+		<groupHeader>
+			<band splitType="Stretch"/>
+		</groupHeader>
+		<groupFooter>
+			<band splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="81" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-28" x="88" y="51" width="793" height="14" forecolor="#000000" uuid="c68558df-fcc2-44dc-a79e-633678a7efd2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" isBold="true" isUnderline="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Daily Counter Wise Collection(All Shift)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-29" positionType="Float" x="71" y="67" width="39" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="d19523a9-675e-43e0-988e-97fd4deaa05a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<text><![CDATA[Ward]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-30" x="174" y="67" width="18" height="14" uuid="a7ee5e7a-6828-49ee-b1d8-f0342525b8ae"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" x="191" y="67" width="165" height="14" uuid="f4a0c970-60a7-414a-8884-b7f591b31fb5"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{LOC_NAME}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-1" isPrintRepeatedValues="false" x="87" y="0" width="795" height="30" isPrintInFirstWholeBand="true" forecolor="#FF3333" uuid="4475211c-9301-4972-a4b4-a1c4f0a763f8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="18"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Brihanmumbai Municipal Corporation (BMC)"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-2" isPrintRepeatedValues="false" mode="Opaque" x="87" y="27" width="795" height="20" isPrintInFirstWholeBand="true" forecolor="#FF9933" uuid="f0551bb7-158f-49c9-a06e-6858b49bab38"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Hydraulic Engineering Dept."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-2" x="770" y="51" width="33" height="14" uuid="0c3235de-406d-46fc-b886-bdebc756ec9a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[Date :]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="803" y="51" width="72" height="14" uuid="49ae9ba6-2ffb-4a5e-b0df-3a1ee617e434"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tran_date}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="14" splitType="Prevent">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-13" x="191" y="0" width="116" height="14" isRemoveLineWhenBlank="true" uuid="61baa6b7-7ba8-4d86-b3c7-58e3b1e0865a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{INST_INST_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement key="textField-14" x="322" y="0" width="103" height="14" isRemoveLineWhenBlank="true" uuid="ccd4f0fd-a65b-44ec-b394-6f0f6009562f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{INST_INST_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-16" x="458" y="0" width="123" height="14" isRemoveLineWhenBlank="true" uuid="22d20775-fbaf-4334-b81b-e322a46635ad"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{INST_INS_MICR_CODE}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="768" y="0" width="133" height="14" isRemoveLineWhenBlank="true" uuid="63506703-5643-4112-9e46-f3a54c73d286"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$V{ul1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="true">
+				<reportElement key="textField" x="686" y="0" width="73" height="14" uuid="8a156f22-8cc5-4247-a503-e8381d9ab85f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{R_AMT}]]></textFieldExpression>
+			</textField>
+			<textField pattern="##0" isBlankWhenNull="false">
+				<reportElement key="textField" isPrintRepeatedValues="false" x="72" y="0" width="31" height="14" uuid="3d6a4bcd-ba3d-415c-a85d-25a709c32c17"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField pattern="##0" isBlankWhenNull="false">
+				<reportElement key="textField" x="594" y="0" width="86" height="14" uuid="2cc5e426-e8b4-46ab-aa83-b0b3c8beb311"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TOTAL}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="105" y="0" width="81" height="14" uuid="b5d3322f-0675-4269-9443-9eb2deb64f2e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{PAYMENTMODE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="14" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-8" x="91" y="3" width="190" height="11" uuid="edd0f325-d7ca-46f7-8f1e-9e446903a81f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ABM Aqua Super "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-10" x="814" y="3" width="65" height="11" uuid="0056efb0-a7c1-499d-bed9-a1fc025a6bfe"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " of "]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report" isBlankWhenNull="false">
+				<reportElement key="textField-11" x="879" y="3" width="25" height="11" uuid="9da8fbe9-eaf7-4e47-9e6d-5689545ad154"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["" + $V{PAGE_NUMBER} + ""]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement key="line-2" x="88" y="1" width="816" height="1" uuid="faf164ba-d8ef-40b1-9818-f4cb8a7dc122"/>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="72" splitType="Stretch">
+			<line>
+				<reportElement key="line-3" x="88" y="0" width="816" height="1" uuid="c6857476-69ff-44e4-9b3d-9968d9135b7d"/>
+			</line>
+			<textField evaluationTime="Group" evaluationGroup="WindowC" pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" isPrintRepeatedValues="false" x="619" y="58" width="58" height="14" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" uuid="d724a6eb-3153-44ed-8443-2bfda9bef1ea"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.math.BigDecimal(($V{SUM_Q_AMT_2}.doubleValue())+($V{SUM_C_AMT_3}.doubleValue())
++($V{SUM_CARD_AMT_3}).doubleValue())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-13" positionType="Float" x="290" y="58" width="311" height="14" uuid="ef254306-949d-47e6-919b-e8282310d34e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[CFC Cheque + CFC Cash + CFC Card Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-17" positionType="Float" x="492" y="3" width="109" height="14" uuid="a3f42f87-6fc2-4a66-bf73-c1635a6d84e2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[CFC Cheque Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-18" positionType="Float" x="489" y="17" width="112" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="5523bec7-f549-4d84-aa6f-766e954d855c"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<text><![CDATA[CFC Cash Total]]></text>
+			</staticText>
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" x="615" y="3" width="60" height="14" uuid="9898a419-0931-4311-b5a5-293678edec7a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{SUM_Q_AMT_2}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Group" evaluationGroup="WindowC" pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" x="616" y="18" width="58" height="14" uuid="45e0d177-8ff7-4e60-849d-d950cba7ca55"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{SUM_C_AMT_3}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-23" x="599" y="2" width="18" height="14" uuid="ab9fc779-3c23-472e-96a2-556ad98c9b1b"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-24" x="599" y="16" width="18" height="14" uuid="30428079-f926-40cc-89ae-c4e5973ccf2f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-25" x="599" y="58" width="18" height="14" uuid="b50a5aa5-c47e-4d57-9d1d-cb4441cd5b2f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-36" x="417" y="43" width="182" height="15" uuid="1058835a-4402-452f-aa77-8e54cfe4ec91"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[CFC Exempted Total Cash + Cheque + Card]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-37" x="599" y="43" width="18" height="14" uuid="2016741f-65c1-4913-a7a4-5bd6cfb411be"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" x="615" y="44" width="60" height="14" uuid="e477e9e1-d2a3-4461-a0d0-4e62902981f9"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{Exempted Csh_chq}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-41" positionType="Float" x="489" y="31" width="112" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="42721a0b-104d-437c-bd5b-8df23e99fe47"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<text><![CDATA[CFC Card Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-42" x="599" y="30" width="18" height="14" uuid="ab97ba19-f1d1-451c-b5e7-15c56bdf5ac0"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField evaluationTime="Group" evaluationGroup="WindowC" pattern="###0" isBlankWhenNull="false">
+				<reportElement key="textField" x="613" y="32" width="62" height="14" uuid="89c09e86-ad52-4939-ac8d-8f16bfdaa589"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{SUM_CARD_AMT_3}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

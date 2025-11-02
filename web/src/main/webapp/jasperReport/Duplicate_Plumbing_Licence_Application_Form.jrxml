@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="umdertaking_form" pageWidth="600" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="560" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7fddfc48-044e-4f36-951d-de1aeba8d2c2">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="plum_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select plum_fname,plum_add,plum_contact_no,email_id,plum_lic_no,date_format(now(),'%Y-%m-%d') dt
+ from tb_wt_plum_mas where plum_id=$P{plum_id}]]>
+	</queryString>
+	<field name="plum_fname" class="java.lang.String">
+		<fieldDescription><![CDATA[FIRST NAME OF PLUMBER]]></fieldDescription>
+	</field>
+	<field name="plum_add" class="java.lang.String">
+		<fieldDescription><![CDATA[ADDRESS OF THE PLUMBER]]></fieldDescription>
+	</field>
+	<field name="plum_contact_no" class="java.lang.String">
+		<fieldDescription><![CDATA[CONTACT NUMBER OF PLUMBER]]></fieldDescription>
+	</field>
+	<field name="email_id" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="plum_lic_no" class="java.lang.String">
+		<fieldDescription><![CDATA[LICENSE NO]]></fieldDescription>
+	</field>
+	<field name="dt" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="600" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="2" width="460" height="20" uuid="a4096d1b-578b-4c76-a53f-a9ce0a4a1ccd"/>
+				<textElement textAlignment="Center">
+					<font fontName="SansSerif" size="10" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[APPLICATION  FORM  FOR  THE  DUPLICATE  PLUMBING  LICENCE  IN  MCGM.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="169" width="229" height="81" uuid="f676eefa-b90e-482e-8595-c14711aaf4cd"/>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<text><![CDATA[To,
+Hydraulic Engineer,
+Brihanmumbai Mahanagarpalika,
+Engineering Hub Building, 1st floor,
+Dr. E. Moses  Road,  Worli,
+Mumbai – 400 018.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="35" y="294" width="381" height="104" uuid="c314cf49-2103-4a9a-9c46-eeec03d655c9"/>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[I                                                 the undersigned possess MCGM Plumbing Licence.  My Plumbing Licence No. is              . I had lost my Plumbing Licence and I already lodged the complaint on ______________ in the ___________________________ Police Station. I hereby attached the Original  Copy of above complaint.
+	I therefore request you to issue the Duplicate Plumbing Licence. I agree to pay necessary charges for the same.	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="251" y="22" width="309" height="21" uuid="8442aa48-5efe-49fb-bdea-0aad267c3c55"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[Plumber License No :-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="251" y="43" width="309" height="21" uuid="1cfc8a96-bb35-42b0-bc9d-b346aa1e8a3a"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[NAME  : -]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="251" y="64" width="309" height="35" uuid="eec4bea3-dffe-4418-9943-7a78c29c0f53"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[ADDRESS : -]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="251" y="105" width="206" height="20" uuid="23b25283-648b-4f0b-90e0-d48081c712e2"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[RESI./MOBILE NO.:-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="251" y="125" width="309" height="20" uuid="5d862525-94e7-4a59-8387-e29c280b37f7"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[EMAIL ID:-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="251" y="145" width="206" height="20" uuid="f24e66e8-2983-47b3-b572-4c26545c2776"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[ DATE :-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="159" y="254" width="274" height="18" uuid="2a5741b1-6427-489f-8907-3ddfa477ce10"/>
+				<textElement>
+					<font fontName="Verdana" isBold="false"/>
+				</textElement>
+				<text><![CDATA[ Application  for the Duplicate  Plumbing Licence]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="28" y="274" width="59" height="14" uuid="70f5ceb5-7454-4da9-830d-d715923c6e13"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<text><![CDATA[Sir,]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="232" y="408" width="228" height="68" uuid="2f7fdf43-017e-4fa9-8b19-655f1be9ba01"/>
+				<text><![CDATA[   Your’s Faithfully,
+        Sign ____________________
+
+                                                                                   (                                                                      )]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="503" width="262" height="36" uuid="9e2dee62-d432-43a5-a98a-a320df4319ac"/>
+				<text><![CDATA[1.  Original copy of  Complaint.
+2.  Xerox Copy of Plumbing Licence.
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="476" width="129" height="17" uuid="05c95387-fe9d-4ce0-8eea-5686716c4874"/>
+				<textElement>
+					<font fontName="Verdana" size="12" isBold="true" isItalic="false" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Attachments:-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="98" y="253" width="60" height="18" uuid="fea9d87f-06bd-45ef-8503-afde31801495"/>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Subject:-]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="375" y="24" width="185" height="20" uuid="550f16bf-0830-406b-8d3a-a21c8fc61946"/>
+				<textElement>
+					<font fontName="Verdana" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{plum_lic_no}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="307" y="44" width="253" height="20" uuid="901de050-58ea-496e-ae51-902fa6c63cef"/>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{plum_fname}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="324" y="64" width="236" height="35" uuid="b63ab8d5-5c48-45c9-a5b4-69eba756722b"/>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{plum_add}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="369" y="107" width="86" height="20" uuid="f67b0b39-be69-4f3f-9e44-dd0df28bcead"/>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{plum_contact_no}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="312" y="125" width="248" height="20" uuid="769ebf8a-b7fa-4d56-9d8e-feca0d035b2f"/>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{email_id}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="307" y="148" width="148" height="16" uuid="ec725f8c-7bee-4ca4-b34b-50700293f97c"/>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dt}.substring(8,10)+$F{dt}.substring(7,8)+$F{dt}.substring(5,7)+$F{dt}.substring(4,5)+$F{dt}.substring(0,4)]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="247" y="457" width="188" height="20" uuid="3dd5e6d5-4914-48cb-91fd-956f424358b9"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{plum_fname}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="49" y="294" width="183" height="16" uuid="d4779ddf-b673-4a8c-9708-2d7c01153fec"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{plum_fname}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="298" y="307" width="45" height="16" uuid="16647faa-4b03-41d9-8e1f-8624f319f0b1"/>
+				<textElement>
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{plum_lic_no}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="1" splitType="Stretch"/>
+	</summary>
+</jasperReport>

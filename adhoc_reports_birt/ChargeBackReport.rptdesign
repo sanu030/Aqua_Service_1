@@ -1,0 +1,987 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.8.0.v201805221921</property>
+    <list-property name="propertyBindings">
+        <structure>
+            <property name="name">queryText</property>
+            <property name="id">721</property>
+        </structure>
+        <structure>
+            <property name="name">queryTimeOut</property>
+            <property name="id">721</property>
+        </structure>
+        <structure>
+            <property name="name">rowFetchSize</property>
+            <property name="id">721</property>
+        </structure>
+        <structure>
+            <property name="name">queryText</property>
+            <property name="id">722</property>
+        </structure>
+        <structure>
+            <property name="name">queryTimeOut</property>
+            <property name="id">722</property>
+        </structure>
+        <structure>
+            <property name="name">rowFetchSize</property>
+            <property name="id">722</property>
+        </structure>
+    </list-property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">144</property>
+    <parameters>
+        <scalar-parameter name="empId" id="624">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="fromDate" id="626">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="toDate" id="627">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="New BIRT JDBC Data Source(3)" id="622">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://103.127.157.131:12453/aqualive</property>
+            <property name="odaUser">aqua</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">REU0IzQkdkU0cnQkUXdlUw==</encrypted-property>
+            <property name="odaJndiName">java:/MySqlDS</property>
+            <property name="OdaConnProfileName">New BIRT JDBC Data Source(3)</property>
+            <property name="OdaConnProfileStorePath">Aqua_16.cps</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set" id="623">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">Receipt_number</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Receipt_number</text-property>
+                    <text-property name="heading">Receipt_number</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">cs_ccn</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">cs_ccn</text-property>
+                    <text-property name="heading">cs_ccn</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">bankid</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">bankid</text-property>
+                    <text-property name="heading">bankid</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Receipt_date</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Receipt_date</text-property>
+                    <text-property name="heading">Receipt_date</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">charge_back_date</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">charge_back_date</text-property>
+                    <text-property name="heading">charge_back_date</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Bill_No</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Bill_No</text-property>
+                    <text-property name="heading">Bill_No</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Receipt_No</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Receipt_No</text-property>
+                    <text-property name="heading">Receipt_No</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">sum(rd_amount)</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">sum(rd_amount)</text-property>
+                    <text-property name="heading">sum(rd_amount)</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">charge_back_reason</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">charge_back_reason</text-property>
+                    <text-property name="heading">charge_back_reason</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">fromDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_2</property>
+                    <property name="paramName">toDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">2</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_4</property>
+                    <property name="paramName">fromDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">3</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_5</property>
+                    <property name="paramName">toDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">4</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">Receipt_number</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">cs_ccn</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">bankid</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">Receipt_date</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">charge_back_date</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">Bill_No</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">Receipt_No</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">sum(rd_amount)</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">charge_back_reason</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">Receipt_number</property>
+                    <property name="nativeName">Receipt_number</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">cs_ccn</property>
+                    <property name="nativeName">cs_ccn</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">bankid</property>
+                    <property name="nativeName">bankid</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">Receipt_date</property>
+                    <property name="nativeName">Receipt_date</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">charge_back_date</property>
+                    <property name="nativeName">charge_back_date</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">Bill_No</property>
+                    <property name="nativeName">Bill_No</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">Receipt_No</property>
+                    <property name="nativeName">Receipt_No</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">sum(rd_amount)</property>
+                    <property name="nativeName">sum(rd_amount)</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">charge_back_reason</property>
+                    <property name="nativeName">charge_back_reason</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select
+
+concat('MCGM',TXN_ID) Receipt_number,cs_ccn,(select pg_type from tb_onl_tran_mas_service where tran_cm_id=TXN_ID) bankid,RM_DATE Receipt_date, charge_back_date,bm_no Bill_No,rm_rcptno Receipt_No,sum(rd_amount),charge_back_reason
+
+from tb_receipt_mas a join tb_receipt_mode b on a.RM_RCPTID = b.RM_RCPTID left join tb_wt_csmr_info c on ADDITIONAL_REF_NO=c.cs_id
+
+where b.IS_CHARGE_BACK='Y'
+
+and b.SUPP_BILL_ID is null and BM_IDNO is not null
+
+and date(b.charge_back_date) between ? and ? and cpd_feemode<>4263
+
+and coalesce(RECEIPT_DEL_FLAG,'N')='N' and coalesce(b.ISDELETED,'N')='N' and a.FIELD_ID=1
+
+group by TXN_ID,cs_ccn,bankid,RM_DATE , charge_back_date,charge_back_reason,bm_no,rm_rcptno
+
+union
+
+select concat('MCGM',TXN_ID) Receipt_number,cs_ccn,(select pg_type from tb_onl_tran_mas_service where tran_cm_id=TXN_ID) bankid,RM_DATE Receipt_date, charge_back_date,bm_no Bill_No,rm_rcptno Receipt_No,sum(rd_amount),charge_back_reason
+
+from tb_receipt_mas a join tb_receipt_mode b on a.RM_RCPTID = b.RM_RCPTID left join tb_wt_csmr_info c
+
+on ADDITIONAL_REF_NO=c.cs_id
+
+where b.IS_CHARGE_BACK='Y'
+
+and b.SUPP_BILL_ID is null and BM_IDNO is null
+
+and date(b.charge_back_date) between ? and ? and cpd_feemode<>4263
+
+and coalesce(RECEIPT_DEL_FLAG,'N')='N' and coalesce(b.ISDELETED,'N')='N' and a.FIELD_ID=1
+
+group by TXN_ID,cs_ccn,bankid,RM_DATE , charge_back_date,charge_back_reason,bm_no,rm_rcptno]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set1" id="721">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">empname</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">empname</text-property>
+                    <text-property name="heading">empname</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">empId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">empname</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">empname</property>
+                    <property name="nativeName">EMPNAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select empname from employee where EMPID=?]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>EMPNAME</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>empname</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>empname</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set2" id="722">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">LOC_NAME_ENG</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">LOC_NAME_ENG</text-property>
+                    <text-property name="heading">LOC_NAME_ENG</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">LOC_NAME_ENG</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">LOC_NAME_ENG</property>
+                    <property name="nativeName">LOC_NAME_ENG</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select LOC_NAME_ENG from tb_location_mas where loc_id=1]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_NAME_ENG</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>1000</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LOC_NAME_ENG</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LOC_NAME_ENG</design:label>
+            <design:formattingHints>
+              <design:displaySize>1000</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">11in</property>
+            <property name="width">12in</property>
+            <property name="headerHeight">1.3in</property>
+            <page-header>
+                <grid id="723">
+                    <column id="724"/>
+                    <column id="725"/>
+                    <column id="726"/>
+                    <row id="727">
+                        <cell id="728"/>
+                        <cell id="729">
+                            <label id="743">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">"Brihanmumbai Municipal Corporation (BMC)"</text-property>
+                            </label>
+                        </cell>
+                        <cell id="730"/>
+                    </row>
+                    <row id="731">
+                        <cell id="732"/>
+                        <cell id="733">
+                            <label id="744">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Hudraulic Engineer's Department</text-property>
+                            </label>
+                        </cell>
+                        <cell id="734"/>
+                    </row>
+                    <row id="735">
+                        <cell id="736"/>
+                        <cell id="737">
+                            <label id="745">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Payment Gateway - Charge Back Report (AQUA)</text-property>
+                            </label>
+                        </cell>
+                        <cell id="738"/>
+                    </row>
+                    <row id="739">
+                        <cell id="740">
+                            <grid id="747">
+                                <column id="748"/>
+                                <column id="749"/>
+                                <row id="750">
+                                    <cell id="751">
+                                        <label id="759">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">Ward:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="752">
+                                        <data id="761">
+                                            <property name="dataSet">Data Set2</property>
+                                            <list-property name="boundDataColumns">
+                                                <structure>
+                                                    <property name="name">LOC_NAME_ENG</property>
+                                                    <text-property name="displayName">LOC_NAME_ENG</text-property>
+                                                    <expression name="expression" type="javascript">dataSetRow["LOC_NAME_ENG"]</expression>
+                                                    <property name="dataType">string</property>
+                                                </structure>
+                                                <structure>
+                                                    <property name="name">Column Binding</property>
+                                                    <expression name="expression" type="javascript">dataSetRow["LOC_NAME_ENG"]</expression>
+                                                    <property name="dataType">string</property>
+                                                    <property name="allowExport">true</property>
+                                                </structure>
+                                            </list-property>
+                                            <property name="resultSetColumn">Column Binding</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                        <cell id="741">
+                            <text id="765">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="contentType">html</property>
+                                <text-property name="content"><![CDATA[From Date:<VALUE-OF>(params["fromDate"].value).substring(8,10)+(params["fromDate"].value).substring(7,8)+(params["fromDate"].value).substring(5,7)+(params["fromDate"].value).substring(4,5)+(params["fromDate"].value).substring(0,4)</VALUE-OF>
+To Date:<VALUE-OF>(params["toDate"].value).substring(8,10)+(params["toDate"].value).substring(7,8)+(params["toDate"].value).substring(5,7)+(params["toDate"].value).substring(4,5)+(params["toDate"].value).substring(0,4)</VALUE-OF>]]></text-property>
+                            </text>
+                        </cell>
+                        <cell id="742">
+                            <grid id="753">
+                                <column id="754"/>
+                                <column id="755"/>
+                                <row id="756">
+                                    <cell id="757">
+                                        <label id="760">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">Printed By:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="758">
+                                        <data id="762">
+                                            <property name="dataSet">Data Set1</property>
+                                            <list-property name="boundDataColumns">
+                                                <structure>
+                                                    <property name="name">empname</property>
+                                                    <text-property name="displayName">empname</text-property>
+                                                    <expression name="expression" type="javascript">dataSetRow["empname"]</expression>
+                                                    <property name="dataType">string</property>
+                                                </structure>
+                                                <structure>
+                                                    <property name="name">Column Binding</property>
+                                                    <expression name="expression" type="javascript">dataSetRow["empname"]</expression>
+                                                    <property name="dataType">string</property>
+                                                    <property name="allowExport">true</property>
+                                                </structure>
+                                            </list-property>
+                                            <property name="resultSetColumn">Column Binding</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <text id="3">
+                    <property name="contentType">html</property>
+                    <text-property name="content"><![CDATA[<value-of>new Date()</value-of>]]></text-property>
+                </text>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="774">
+            <property name="dataSet">Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">Receipt_number</property>
+                    <text-property name="displayName">Receipt_number</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Receipt_number"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">cs_ccn</property>
+                    <text-property name="displayName">cs_ccn</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["cs_ccn"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">Receipt_date</property>
+                    <text-property name="displayName">Receipt_date</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Receipt_date"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">charge_back_date</property>
+                    <text-property name="displayName">charge_back_date</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["charge_back_date"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">Bill_No</property>
+                    <text-property name="displayName">Bill_No</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Bill_No"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">Receipt_No</property>
+                    <text-property name="displayName">Receipt_No</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Receipt_No"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">sum(rd_amount)</property>
+                    <text-property name="displayName">sum(rd_amount)</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["sum(rd_amount)"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">charge_back_reason</property>
+                    <text-property name="displayName">charge_back_reason</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["charge_back_reason"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <column id="818"/>
+            <column id="819"/>
+            <column id="820"/>
+            <column id="821"/>
+            <column id="822"/>
+            <column id="823"/>
+            <column id="824"/>
+            <column id="825"/>
+            <header>
+                <row id="775">
+                    <property name="fontWeight">bold</property>
+                    <cell id="776">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="777">
+                            <text-property name="text">Transaction Id</text-property>
+                        </label>
+                    </cell>
+                    <cell id="778">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="779">
+                            <text-property name="text">Connection Number</text-property>
+                        </label>
+                    </cell>
+                    <cell id="780">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="781">
+                            <text-property name="text">Collection Date</text-property>
+                        </label>
+                    </cell>
+                    <cell id="782">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="783">
+                            <text-property name="text">Charge Back Date</text-property>
+                        </label>
+                    </cell>
+                    <cell id="784">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="785">
+                            <text-property name="text">Bill No</text-property>
+                        </label>
+                    </cell>
+                    <cell id="786">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="787">
+                            <text-property name="text">Receipt No</text-property>
+                        </label>
+                    </cell>
+                    <cell id="788">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="789">
+                            <text-property name="text">Charge Back Receipt Amount</text-property>
+                        </label>
+                    </cell>
+                    <cell id="790">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="791">
+                            <text-property name="text">Charge Back Reason</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <detail>
+                <row id="792">
+                    <property name="textAlign">center</property>
+                    <cell id="793">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="794">
+                            <property name="resultSetColumn">Receipt_number</property>
+                        </data>
+                    </cell>
+                    <cell id="795">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="796">
+                            <property name="resultSetColumn">cs_ccn</property>
+                        </data>
+                    </cell>
+                    <cell id="797">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="798">
+                            <property name="resultSetColumn">Receipt_date</property>
+                        </data>
+                    </cell>
+                    <cell id="799">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="800">
+                            <property name="resultSetColumn">charge_back_date</property>
+                        </data>
+                    </cell>
+                    <cell id="801">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="802">
+                            <property name="resultSetColumn">Bill_No</property>
+                        </data>
+                    </cell>
+                    <cell id="803">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="804">
+                            <property name="resultSetColumn">Receipt_No</property>
+                        </data>
+                    </cell>
+                    <cell id="805">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="806">
+                            <property name="resultSetColumn">sum(rd_amount)</property>
+                        </data>
+                    </cell>
+                    <cell id="807">
+                        <property name="borderBottomColor">#C0C0C0</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#C0C0C0</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#C0C0C0</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#C0C0C0</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="808">
+                            <property name="resultSetColumn">charge_back_reason</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+            <footer>
+                <row id="809">
+                    <cell id="810"/>
+                    <cell id="811"/>
+                    <cell id="812"/>
+                    <cell id="813"/>
+                    <cell id="814"/>
+                    <cell id="815"/>
+                    <cell id="816"/>
+                    <cell id="817"/>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

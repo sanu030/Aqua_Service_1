@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Aqua_Supplimentry_r6" pageWidth="360" pageHeight="566" columnWidth="360" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="c7a2753b-cdcc-4789-9a51-27cd86ed79cc">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="receiptCode" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select f1.RM_RCPTID PT_ID,f1.RM_RCPTNO receipt_code ,f1.BILL_AMOUNT,f2.INST_AMOUNT,round(f1.BILL_AMOUNT-f2.INST_AMOUNT)   as SUB
+from
+(
+SELECT
+  rm.RM_RCPTID,rm.RM_RCPTNO,  SUM(bm.BM_AMOUNT)  BILL_AMOUNT
+FROM tb_receipt_mas rm,tb_bill_mas bm
+ WHERE  bm.RECEIPT_ID=rm.RM_RCPTID
+  and rm.RM_RCPTNO=$P{receiptCode}
+ group by rm.RM_RCPTID,rm.RM_RCPTNO) f1
+right join
+ (SELECT
+   rm.RM_RCPTID,rm.RM_RCPTNO,
+   SUM(rm.RM_AMOUNT) INST_AMOUNT
+FROM tb_receipt_mas rm
+ WHERE
+      rm.RM_RCPTNO=$P{receiptCode}
+group by  rm.RM_RCPTID,rm.RM_RCPTNO
+)  f2
+on f1.RM_RCPTNO= f2.RM_RCPTNO]]>
+	</queryString>
+	<field name="PT_ID" class="java.lang.Long"/>
+	<field name="receipt_code" class="java.lang.String"/>
+	<field name="BILL_AMOUNT" class="java.math.BigDecimal"/>
+	<field name="INST_AMOUNT" class="java.math.BigDecimal"/>
+	<field name="SUB" class="java.math.BigDecimal"/>
+	<variable name="V1" class="java.lang.String">
+		<variableExpression><![CDATA["Part Payment (Balance Amt. : "+$F{SUB}.abs()+" )"]]></variableExpression>
+		<initialValueExpression><![CDATA["Part Payment"]]></initialValueExpression>
+	</variable>
+	<variable name="V2" class="java.lang.String">
+		<variableExpression><![CDATA["Full Payment"]]></variableExpression>
+		<initialValueExpression><![CDATA["Full Payment"]]></initialValueExpression>
+	</variable>
+	<variable name="V3" class="java.lang.String">
+		<variableExpression><![CDATA["Excess Payment ( Excess Amt. : "+$F{SUB}.abs()+" )"]]></variableExpression>
+		<initialValueExpression><![CDATA["Excess Payment"]]></initialValueExpression>
+	</variable>
+	<variable name="ARemark" class="java.lang.String">
+		<variableExpression><![CDATA[new java.lang.String((($F{SUB}.doubleValue())>= 0)?((($F{SUB}.doubleValue())> 0) ?($V{V1}):($V{V2})):$V{V3})]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="0" y="0" width="360" height="10" uuid="5bb68657-74ad-456a-a18e-eee418268338"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{ARemark}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

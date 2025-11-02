@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Summary_Receipt_register_shift1" pageWidth="1080" pageHeight="864" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="1020" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="62c903fc-92fc-46c0-8ccf-a8e772968490">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="p_ward" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_date" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="sReportSourcePath" class="java.lang.String">
+		<defaultValueExpression><![CDATA[".\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="user_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[".\\"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT SUM(count) count, todays_date, user_login, LOC_NAME_ENG, DEPARTMENT
+  FROM (select count(distinct(ar.RM_RCPTNO)) count,
+               date_format(now(), '%d-%m-%Y') todays_date,
+               (select empname from employee where EMPID=$P{user_id}) user_login,
+               l.LOC_NAME_ENG,
+               (select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID = 2
+                ) AS DEPARTMENT
+              from tb_receipt_mas    ar,
+               tb_location_mas    l
+         where ar.FIELD_ID = $P{p_ward}
+           and ar.FIELD_ID = l.loc_id
+		   and coalesce(ar.RECEIPT_DEL_FLAG,'N')<>'Y'
+           and ar.RM_DATE between $P{p_date} and $P{p_date}
+           and date_format(ar.CREATED_DATE,'%H')>=15
+           group by l.LOC_NAME_ENG
+         union
+         select count(distinct(ar.RECEIPT_CODE)) count,
+               date_format(now(), '%d-%m-%Y') todays_date,
+               (select empname from employee where EMPID=$P{user_id}) user_login,
+               l.LOC_NAME_ENG,
+               (select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID = 2
+                ) AS DEPARTMENT
+              from tb_wt_oldbill_receipt    ar,
+                       tb_location_mas    l
+         where  ar.CREATEDAT  = $P{p_ward}
+           and ar.CREATEDAT = l.loc_id
+           and coalesce(ar.ISDELETED,'N')='N'
+           and ar.RECEIPT_DATE between $P{p_date} and $P{p_date}
+           and date_format(ar.CREATEDDATETIME,'%H')>=15
+           group by l.LOC_NAME_ENG ) z
+ GROUP BY todays_date, user_login, LOC_NAME_ENG, DEPARTMENT]]>
+	</queryString>
+	<field name="count" class="java.math.BigDecimal"/>
+	<field name="todays_date" class="java.lang.String"/>
+	<field name="user_login" class="java.lang.String"/>
+	<field name="LOC_NAME_ENG" class="java.lang.String"/>
+	<field name="DEPARTMENT" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="76" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-1" isPrintRepeatedValues="false" x="157" y="1" width="390" height="24" isPrintInFirstWholeBand="true" forecolor="#FF3333" uuid="eb0698cc-3297-4c40-9903-fa9d3a9a3892"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Brihanmumbai Municipal Corporation (BMC)"]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement key="line-2" x="1" y="75" width="980" height="1" uuid="32b8d15c-9f88-485e-9893-57b32e3246e9"/>
+			</line>
+			<staticText>
+				<reportElement key="staticText-5" x="249" y="53" width="154" height="14" uuid="398ddb84-7ed7-414e-9e7e-b29191150696"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Summary Of Receipt Register]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-6" x="685" y="30" width="69" height="14" uuid="c54d3c0b-5a96-44db-824c-a6e2d5588fa2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Page No.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-7" x="702" y="9" width="52" height="14" uuid="8e160e68-f81c-453c-86c9-cec1545051f1"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<textField evaluationTime="Report" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement key="textField-4" x="764" y="9" width="85" height="14" uuid="c0880608-01d7-4993-9e8e-418a5b31c025"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{todays_date}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-5" x="764" y="30" width="25" height="14" uuid="42073c65-727b-4033-8eb6-69e19ceaec7e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER} + " of "]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report" isBlankWhenNull="false">
+				<reportElement key="textField-6" x="789" y="30" width="40" height="14" uuid="54c08285-3df7-4449-bad7-bc8beb2433d5"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["" + $V{PAGE_NUMBER} + ""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-8" x="682" y="50" width="71" height="14" uuid="eb3744c0-568c-4a32-aa26-64e9acd802f6"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Printed By]]></text>
+			</staticText>
+			<textField evaluationTime="Report" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement key="textField-7" x="763" y="50" width="89" height="14" uuid="15e87c8e-6251-4165-aba3-3d80c5ff7642"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{user_login}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-9" x="754" y="9" width="10" height="14" uuid="94d436e1-264b-448e-8659-e8ae204b333f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-10" x="754" y="30" width="10" height="14" uuid="26fda697-66c5-4ba4-b3ea-deac474b61e0"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-11" x="753" y="50" width="10" height="14" uuid="154a2683-e05a-43cb-874d-2a0c0670572f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-12" x="404" y="53" width="82" height="14" uuid="6319e034-4b57-474c-b9da-822431eacadf"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Receipts For :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-13" x="488" y="30" width="37" height="14" uuid="43aed9fe-9732-4778-ab04-91cb5697ddfa"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Ward]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-8" x="535" y="30" width="90" height="14" uuid="0134de8e-aeb7-4d2e-a139-8b09dd8ecdc2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{LOC_NAME_ENG}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-14" x="525" y="30" width="10" height="14" uuid="34ce9585-da96-443a-bc23-e81c40311f96"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField-9" x="486" y="53" width="105" height="14" uuid="ef6dd9e4-3604-42d2-961c-249f81aca1ce"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Verdana" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{p_date}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-10" x="224" y="26" width="260" height="15" forecolor="#FF9933" uuid="ee1ddf41-841f-4528-b8d9-5750718f96d2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{DEPARTMENT}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-15" x="195" y="53" width="51" height="18" uuid="e5656f02-a3dd-4532-9b92-d19dfbb03d94"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Shift 2]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="346" splitType="Stretch">
+			<line>
+				<reportElement key="line-1" x="0" y="257" width="980" height="1" uuid="ec0f8c2e-b179-44b0-abc5-2954cb0b016e"/>
+			</line>
+			<staticText>
+				<reportElement key="staticText-2" x="178" y="270" width="368" height="32" uuid="f374cdfc-9d6c-4246-9993-2f3c1f153a3f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="18"/>
+				</textElement>
+				<text><![CDATA[  FICO Summary of Receipts Ward Wise]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-3" x="34" y="15" width="141" height="17" uuid="bff0e3b2-2cff-4963-8f31-429337396e23"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Total count]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-4" x="205" y="15" width="6" height="17" uuid="e1ffecf9-49f7-4596-8456-c42eb5d91cbe"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement key="textField" x="217" y="14" width="100" height="18" uuid="b6e4c972-acba-4079-9309-9926fec3a54d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{count}]]></textFieldExpression>
+			</textField>
+			<subreport isUsingCache="true">
+				<reportElement key="subreport-1" x="13" y="34" width="330" height="20" uuid="45c76cdb-3896-4559-b9c5-e8b8033e3502"/>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{sReportSourcePath} + "Summary_Receipt_register_subreport2_shift2.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true">
+				<reportElement key="subreport-2" x="13" y="64" width="330" height="20" uuid="abee5376-1626-4410-aeda-a5369d6270ed"/>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{sReportSourcePath} + "Summary_Receipt_register_subreport1_shift2.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true">
+				<reportElement key="subreport-3" x="13" y="94" width="330" height="20" uuid="a8fe3c45-cb61-494e-b52c-7260d9ffbfcb"/>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{sReportSourcePath} + "Summary_Receipt_register_subreport8_shift2.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true">
+				<reportElement key="subreport-4" x="13" y="124" width="330" height="20" uuid="f170e489-24d7-41fd-ad82-10a1e90650d4"/>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{sReportSourcePath} + "Summary_Receipt_register_subreport3_shift2.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true">
+				<reportElement key="subreport-5" x="13" y="154" width="330" height="20" uuid="c41dc6ce-9885-4e22-9bda-350dc4c95487"/>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{sReportSourcePath} + "Summary_Receipt_register_subreport4_shift2.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true">
+				<reportElement key="subreport-6" x="13" y="184" width="330" height="20" uuid="87afaf31-aca0-4e36-87da-6c24051f4a25"/>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{sReportSourcePath} + "Summary_Receipt_register_subreport7_shift2.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true">
+				<reportElement key="subreport-7" x="17" y="321" width="330" height="20" uuid="d8761525-954e-451b-9b6b-71c5281050fe"/>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{sReportSourcePath} + "Summary_Receipt_register_subreport6_shift2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="106">
+			<subreport>
+				<reportElement x="17" y="47" width="330" height="26" uuid="bd86e082-657a-48a1-8fab-5a3168b22276"/>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Summary_Receipt_register_subreport9_shift2.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="178" y="3" width="369" height="30" uuid="679c0750-0fd7-4f91-ac4f-f93ffdaf7f4f"/>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="18"/>
+				</textElement>
+				<text><![CDATA[ Summary of Prior 2001 Bill Collection]]></text>
+			</staticText>
+		</band>
+		<band height="106">
+			<staticText>
+				<reportElement x="188" y="5" width="369" height="30" uuid="a8c2bc3d-f803-4c5d-adde-622e1ba1d1ca"/>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="18"/>
+				</textElement>
+				<text><![CDATA[ Summary of Water Bill Collection]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="25" y="49" width="330" height="26" uuid="d02efb10-ff74-4855-917e-4174dacb9606"/>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Summary_Receipt_register_subreport10_shift2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="106">
+			<staticText>
+				<reportElement x="188" y="4" width="369" height="30" uuid="de47ee1c-b681-4c19-97fc-c759480a2117"/>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="18"/>
+				</textElement>
+				<text><![CDATA[ Summary of Supplimentary Bill Collection]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="27" y="50" width="330" height="26" uuid="f81797e0-c66e-4fe3-98d3-77e1eca99db7"/>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Summary_Receipt_register_subreport11_shift2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="106">
+			<staticText>
+				<reportElement x="188" y="5" width="369" height="30" uuid="04cae297-dcd9-4359-b86f-1f657f29846c"/>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="18"/>
+				</textElement>
+				<text><![CDATA[ Summary of Plumber Collection]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="27" y="45" width="330" height="26" uuid="511243db-09cc-4e27-9414-ce4f99195f30"/>
+				<subreportParameter name="p_date">
+					<subreportParameterExpression><![CDATA[$P{p_date}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_ward">
+					<subreportParameterExpression><![CDATA[$P{p_ward}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Summary_Receipt_register_subreport12_shift2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="50" splitType="Stretch"/>
+	</pageFooter>
+	<lastPageFooter>
+		<band height="50" splitType="Stretch"/>
+	</lastPageFooter>
+	<summary>
+		<band height="50" splitType="Stretch"/>
+	</summary>
+</jasperReport>

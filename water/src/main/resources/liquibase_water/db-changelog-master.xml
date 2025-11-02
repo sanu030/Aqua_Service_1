@@ -1,0 +1,30 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+	<!-- <include file="src/main/resources/db/oracle/V20170317170551__water_ddl.sql"/> 
+		<include file="src/main/resources/db/oracle/V20170331190947__CR_TB_WT_EXCEPTION_MGAP.sql"/> 
+		<include file="src/main/resources/db/oracle/V20170419114615__AL_TB_WT_DEMAND_NOTICE.sql"/> 
+		<include file="src/main/resources/db/oracle/V20170426124714__AL_TB_WT_EXCEPTION_MGAP_MGAP_REMARK.sql"/> 
+		<include file="src/main/resources/db/oracle/V20170426125444__AL_TB_LOI_MAS.sql"/> 
+		<include file="src/main/resources/db/mysql/Table/V20170515160405__MySql_AL_TB_LOI_MAS_15052017.sql"/> 
+		<include file="src/main/resources/db/mysql/Table/V20170515160336__MySql_AL_TB_LOI_DET_15052017.sql"/> 
+		<include file="src/main/resources/db/mysql/Table/V20170518163841__AL_TB_CSMR_INFO_17052017.sql"/> 
+		<include file="src/main/resources/db/mysql/Table/V20170518163841__AL_TB_CSMR_INFO_17052017.sql"/> -->
+
+	<!-- <include
+		file="src/main/resources/db/mysql/Table/V20170824172646__AL_TB_CSMR_INFO_03082017.sql" />
+	<include
+		file="src/main/resources/db/mysql/Table/V20170824172726__AL_TB_CSMRRCMD_MAS_03082017.sql" />
+	<include
+		file="src/main/resources/db/mysql/Table/V20170824172927__AL_TB_MRDATA_03082017.sql" />
+	<include
+		file="src/main/resources/db/mysql/Table/V20170824173143__AL_TB_WT_BILL_MAS_03082017.sql" />
+	<include
+		file="src/main/resources/db/mysql/Table/V20170824173049__AL_TB_WT_BILL_DET_03082017.sql" /> -->
+		
+	<include file="src/main/resources/db/mysql/Table/V20180920200108_AL_TB_WT_BILL_DET.sql" />
+	<include file="src/main/resources/db/mysql/Table/V20181004004110__AL_tb_csmr_info_03102018.sql"/>
+
+</databaseChangeLog>

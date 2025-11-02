@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Pending_Bills_Reason_SingleBinder_subreport1" pageWidth="100" pageHeight="20" columnWidth="100" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="9c916226-ba27-4b76-a831-a08572cf9129">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="cycle_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fy_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="ward_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="user_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[".\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="binder_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fq_id" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select count(1) as live_count
+from (select LOC_NAME_ENG,a.cs_id,a.CS_CCN,a.cs_date,a.CS_CCNSTATUS,a.CS_COD_DWZID2 binder_no,a.CS_COD_DWZID3 folio_no,
+(select cpd_desc from tb_comparam_det where cpd_id=a.FQ_ID) FQ_ID,curdate() ct,a.CUT_STATUS
+from (select z.* from tb_wt_csmr_info z,abm_cycle_master w where LOC_ID=$P{ward_id} and z.FQ_ID=w.cycle_quarter and cycle_id=$P{cycle_id}
+and CS_COD_DWZID2=(case when COALESCE($P{binder_id},0)=0 then COALESCE(CS_COD_DWZID2,0) else COALESCE($P{binder_id},0) end)) a
+left join  (select x.* from tb_wt_bill_mas x,tb_wt_csmr_info y,abm_cycle_master w where bm_year=$P{fy_id} and BM_CYCLE_ID =$P{cycle_id}  and LOC_ID=$P{ward_id}
+and x.cs_id=y.cs_id and y.FQ_ID=w.cycle_quarter and BM_CYCLE_ID=w.cycle_id
+and CS_COD_DWZID2=(case when COALESCE($P{binder_id},0)=0 then COALESCE(CS_COD_DWZID2,0) else COALESCE($P{binder_id},0) end)) b
+on a.CS_ID = b.CS_ID join tb_location_mas c on a.loc_id=c.LOC_ID where b.bm_idno is null and cs_date<=(
+select DATE_SUB((select FA_FROMDATE from tb_financialyear where FA_YEARID=$P{fy_id}),
+INTERVAL -(cycle_mon_order+1) MONTH) cltn from abm_cycle_master where CYCLE_ID=$P{cycle_id})) z
+where CS_CCNSTATUS not like '%CX%'
+group by LOC_NAME_ENG]]>
+	</queryString>
+	<field name="live_count" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="90b3f2a8-dd4f-4998-87e3-d254a60c0224"/>
+				<textFieldExpression><![CDATA[$F{live_count}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

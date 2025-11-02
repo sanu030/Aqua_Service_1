@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Disconnection_Subreport" pageWidth="595" pageHeight="842" columnWidth="570" leftMargin="5" rightMargin="20" topMargin="20" bottomMargin="20" uuid="38a8586e-27e0-4c62-91df-d92445e2c406">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="CS_CCN" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select
+cs_ccn CCN_NUMBER,
+concat_ws(' ',CS_NAME,CS_MNAME,CS_LNAME) CS_NAME,
+concat_ws(' ',COALESCE(cmd.CS_ADDRESS_LINE1,''),COALESCE(cmd.CS_ADDRESS_LINE2,''),COALESCE(cmd.CS_ADDRESS_LINE3,''),COALESCE(cmd.CS_ADDRESS_LINE4,''),COALESCE(CMD.CS_PINCODE)) address,
+IF(CS_PHONE_NO!=0, CS_PHONE_NO,CS_ALT_MOBILE_NO) MOBILE_NO,
+CS_EMAILID EMAIL_ID,
+current_date() cdate,
+l.LOC_NAME_ENG loc_name,
+l.LOC_ADDRESS,
+CS_COD_DWZID2 BINDER_NO,
+CS_COD_DWZID3 FOLIO_NO,
+ab.BM_NO Bill_Number,
+date(BM_DUEDATE) Bill_due_date,
+(select CYCLE_DISPLAYAS from abm_cycle_master cy where cy.CYCLE_ID =BM_CYCLE_ID) period,
+SUM(BM_TOTAL_OUTSTANDING) OUTSTANDING
+from tb_wt_csmr_info cm , TB_WT_CSMR_ADD CMD, tb_location_mas l,  TB_WT_BILL_MAS ab
+where
+CM.CS_ID=CMD.CS_ID AND
+L.LOC_ID=CM.LOC_ID AND
+cm.cs_id=ab.cs_id AND BM_PAID_FLAG <> 'Y'
+AND BM_BILL_APPROVED = 'Y'
+AND (BM_BILL_DISPUTE <> 'Y' OR BM_BILL_STAT ='DR')
+AND (BM_BILL_STAT IS NULL OR BM_BILL_STAT = 'DR')
+and cm.cs_ccn=$P{CS_CCN} and
+cm.ISDELETED='N' and ab.ISDELETED='N'
+
+group by
+cs_ccn,
+concat_ws(' ',CS_NAME,CS_MNAME,CS_LNAME),
+concat_ws(' ',COALESCE(cmd.CS_ADDRESS_LINE1,''),COALESCE(cmd.CS_ADDRESS_LINE2,''),COALESCE(cmd.CS_ADDRESS_LINE3,''),COALESCE(cmd.CS_ADDRESS_LINE4,''),COALESCE(CMD.CS_PINCODE)),
+IF(CS_PHONE_NO!=0, CS_PHONE_NO,CS_ALT_MOBILE_NO),
+CS_EMAILID,
+l.LOC_NAME_ENG,
+l.LOC_ADDRESS,
+CS_COD_DWZID2,
+CS_COD_DWZID3,
+ab.BM_NO,
+date(BM_DUEDATE),BM_CYCLE_ID]]>
+	</queryString>
+	<field name="CCN_NUMBER" class="java.lang.String"/>
+	<field name="CS_NAME" class="java.lang.String"/>
+	<field name="address" class="java.lang.String"/>
+	<field name="MOBILE_NO" class="java.lang.Long"/>
+	<field name="EMAIL_ID" class="java.lang.String"/>
+	<field name="cdate" class="java.sql.Date"/>
+	<field name="loc_name" class="java.lang.String"/>
+	<field name="LOC_ADDRESS" class="java.lang.String">
+		<fieldDescription><![CDATA[Address]]></fieldDescription>
+	</field>
+	<field name="BINDER_NO" class="java.lang.Long"/>
+	<field name="FOLIO_NO" class="java.lang.Long"/>
+	<field name="Bill_Number" class="java.lang.String"/>
+	<field name="Bill_due_date" class="java.sql.Date"/>
+	<field name="period" class="java.lang.String"/>
+	<field name="OUTSTANDING" class="java.math.BigDecimal"/>
+	<variable name="total_count" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{OUTSTANDING}]]></variableExpression>
+		<initialValueExpression><![CDATA[new BigDecimal(0)]]></initialValueExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="1" splitType="Stretch">
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement x="-5" y="-19" width="100" height="20" uuid="9e4ba80b-0b58-438e-9f99-d5051420114b"/>
+				<textElement verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$V{total_count}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

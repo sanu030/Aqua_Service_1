@@ -1,0 +1,84 @@
+$(document).ready(function() {
+	
+	
+	
+	$('#csFromdt').datepicker({
+		dateFormat : 'dd/mm/yy',
+		changeMonth : true,
+		changeYear : true
+	});
+
+	$("#csFromdt").keyup(function(e) {
+
+		if (e.keyCode != 8) {
+			if ($(this).val().length == 2) {
+				$(this).val($(this).val() + "/");
+			} else if ($(this).val().length == 5) {
+				$(this).val($(this).val() + "/");
+			}
+		}
+	});
+
+	$('#csTodt').datepicker({
+		dateFormat : 'dd/mm/yy',
+		changeMonth : true,
+		changeYear : true
+	});
+
+	$("#csTodt").keyup(function(e) {
+		if (e.keyCode != 8) {
+			if ($(this).val().length == 2) {
+				$(this).val($(this).val() + "/");
+			} else if ($(this).val().length == 5) {
+				$(this).val($(this).val() + "/");
+			}
+		}
+	});
+
+});
+function searchForm(obj) {
+	
+	var errorList = [];
+	var frmDate = $("#csFromdt").val();
+	var toDate = $("#csTodt").val();
+	var locId = $("#locationId").val();
+		
+	if (frmDate == 0) {
+		errorList.push(getLocalMessage("Water.validation.frmDate"));
+	}
+	if (toDate == 0) { 
+		errorList.push(getLocalMessage("Water.validation.toDate"));
+	}
+	
+	if(locId==0)
+	{
+		errorList.push(getLocalMessage("Water.validation.Ward"));
+	}
+
+	if ((compareDate(frmDate)) > compareDate(toDate)) {
+		errorList.push(getLocalMessage("Water.validation.Date"));
+	}
+	
+	if(locId==-1)
+	{
+		locId=0;
+	}
+	
+	if (errorList.length > 0) {
+		$("#errorDiv").show();
+		displayErrorsOnPage(errorList);
+	} else {
+		$("#errorDiv").hide();
+		window.open("DebitRegisterReport.html?getDebitRegisterReport&frmDate=" + frmDate
+				+ "&toDate=" + toDate + "&locId=" + locId , "_blank");
+		
+	}
+
+}
+
+function compareDate(date) {
+	
+	var parts = date.split("/");
+	return new Date(parts[2], parts[1] - 1, parts[0]);
+
+}

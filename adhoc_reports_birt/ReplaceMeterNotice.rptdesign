@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.8.0.v201805221921</property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">144</property>
+    <parameters>
+        <scalar-parameter name="appId" id="51">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="New BIRT JDBC Data Source(3)" id="4">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://192.168.100.16:3306/aqua_16</property>
+            <property name="odaUser">dev</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">RGV2IzEyMzQ1</encrypted-property>
+            <property name="odaJndiName">java:/MySqlDS</property>
+            <property name="OdaConnProfileName">New BIRT JDBC Data Source(3)</property>
+            <property name="OdaConnProfileStorePath">Aqua_16.cps</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set" id="52">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">LOC_NAME_ENG</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">LOC_NAME_ENG</text-property>
+                    <text-property name="heading">LOC_NAME_ENG</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CS_CCN</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CS_CCN</text-property>
+                    <text-property name="heading">CS_CCN</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CS_CASE_N</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CS_CASE_N</text-property>
+                    <text-property name="heading">CS_CASE_N</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">APPLICATION_ID</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">APPLICATION_ID</text-property>
+                    <text-property name="heading">APPLICATION_ID</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">UPDATED_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">UPDATED_DATE</text-property>
+                    <text-property name="heading">UPDATED_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Name</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Name</text-property>
+                    <text-property name="heading">Name</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">ADDRESS</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">ADDRESS</text-property>
+                    <text-property name="heading">ADDRESS</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">B_F</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">B_F</text-property>
+                    <text-property name="heading">B_F</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">METER_SIZE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">METER_SIZE</text-property>
+                    <text-property name="heading">METER_SIZE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">mm_mtrno</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">mm_mtrno</text-property>
+                    <text-property name="heading">mm_mtrno</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">METER_MAKE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">METER_MAKE</text-property>
+                    <text-property name="heading">METER_MAKE</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">appId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">LOC_NAME_ENG</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">CS_CCN</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">CS_CASE_N</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">APPLICATION_ID</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">UPDATED_DATE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">Name</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">ADDRESS</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">B_F</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">METER_SIZE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">mm_mtrno</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">METER_MAKE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">LOC_NAME_ENG</property>
+                    <property name="nativeName">LOC_NAME_ENG</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">CS_CCN</property>
+                    <property name="nativeName">CS_CCN</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">CS_CASE_N</property>
+                    <property name="nativeName">CS_CASE_N</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">APPLICATION_ID</property>
+                    <property name="nativeName">APPLICATION_ID</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">UPDATED_DATE</property>
+                    <property name="nativeName">UPDATED_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">Name</property>
+                    <property name="nativeName">Name</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">ADDRESS</property>
+                    <property name="nativeName">ADDRESS</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">B_F</property>
+                    <property name="nativeName">B_F</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">METER_SIZE</property>
+                    <property name="nativeName">METER_SIZE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">mm_mtrno</property>
+                    <property name="nativeName">mm_mtrno</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">METER_MAKE</property>
+                    <property name="nativeName">METER_MAKE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select d.LOC_NAME_ENG,b.CS_CCN,b.CS_CASE_N,a.APPLICATION_ID,date_format(a.UPDATED_DATE,'%d/%m/%Y') UPDATED_DATE,
+CONCAT(IF(b.CS_NAME IS NULL,'',b.CS_NAME),' ',IF(b.CS_MNAME IS NULL,'',b.CS_MNAME),' ',IF(b.CS_LNAME IS NULL,'',b.CS_LNAME)) Name,
+CONCAT(IF(c.CS_ADDRESS_LINE1 IS NULL,'',c.CS_ADDRESS_LINE1),',',IF(c.CS_ADDRESS_LINE2 IS NULL,'',c.CS_ADDRESS_LINE2),',',
+IF(c.CS_ADDRESS_LINE3 IS NULL,'',c.CS_ADDRESS_LINE3),',',IF(c.CS_ADDRESS_LINE4 IS NULL,'',c.CS_ADDRESS_LINE4)) ADDRESS,
+concat(CS_COD_DWZID2,'/',CS_COD_DWZID3) B_F,
+(SELECT CPD_DESC FROM TB_WT_METER_MAS A,TB_COMPARAM_DET B WHERE METER_ID = b.CS_METER_ID AND MM_METER_SIZE_ID=CPD_ID) METER_SIZE,
+(select mm_mtrno from tb_wt_meter_mas where meter_id=b.CS_METER_ID) mm_mtrno,
+(SELECT CPD_DESC FROM TB_WT_METER_MAS A,TB_COMPARAM_DET B WHERE METER_ID = b.CS_METER_ID AND MM_MTRMAKE=CPD_ID) METER_MAKE
+from tb_wt_rts_application a,TB_WT_CSMR_INFO b,TB_WT_CSMR_ADD c,TB_LOCATION_MAS d
+where a.CS_CCN = b.CS_CCN
+and b.CS_ID = c.CS_ID
+and d.LOC_ID = b.LOC_ID
+and a.ISDELETED = 'N'
+and b.ISDELETED = 'N'
+and b.cs_ccn is not null
+and a.APPLICATION_ID = ?;]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_NAME_ENG</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>1000</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LOC_NAME_ENG</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LOC_NAME_ENG</design:label>
+            <design:formattingHints>
+              <design:displaySize>1000</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CS_CCN</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>40</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CS_CCN</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CS_CCN</design:label>
+            <design:formattingHints>
+              <design:displaySize>40</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CS_CASE_N</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>50</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CS_CASE_N</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CS_CASE_N</design:label>
+            <design:formattingHints>
+              <design:displaySize>50</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>APPLICATION_ID</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-5</design:nativeDataTypeCode>
+            <design:precision>16</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>APPLICATION_ID</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>APPLICATION_ID</design:label>
+            <design:formattingHints>
+              <design:displaySize>16</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>UPDATED_DATE</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>93</design:nativeDataTypeCode>
+            <design:precision>19</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>UPDATED_DATE</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>UPDATED_DATE</design:label>
+            <design:formattingHints>
+              <design:displaySize>19</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>Name</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>196607</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>Name</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>Name</design:label>
+            <design:formattingHints>
+              <design:displaySize>196607</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>ADDRESS</design:name>
+              <design:position>7</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>403</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>ADDRESS</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>ADDRESS</design:label>
+            <design:formattingHints>
+              <design:displaySize>403</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>B_F</design:name>
+              <design:position>8</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>41</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>B_F</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>B_F</design:label>
+            <design:formattingHints>
+              <design:displaySize>41</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>METER_SIZE</design:name>
+              <design:position>9</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>400</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>METER_SIZE</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>METER_SIZE</design:label>
+            <design:formattingHints>
+              <design:displaySize>400</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>mm_mtrno</design:name>
+              <design:position>10</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>40</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>mm_mtrno</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>mm_mtrno</design:label>
+            <design:formattingHints>
+              <design:displaySize>40</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>METER_MAKE</design:name>
+              <design:position>11</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>400</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>METER_MAKE</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>METER_MAKE</design:label>
+            <design:formattingHints>
+              <design:displaySize>400</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2"/>
+    </page-setup>
+    <body>
+        <grid id="5">
+            <property name="dataSet">Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">LOC_NAME_ENG</property>
+                    <text-property name="displayName">LOC_NAME_ENG</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LOC_NAME_ENG"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CS_CCN</property>
+                    <text-property name="displayName">CS_CCN</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CS_CCN"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CS_CASE_N</property>
+                    <text-property name="displayName">CS_CASE_N</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CS_CASE_N"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">APPLICATION_ID</property>
+                    <text-property name="displayName">APPLICATION_ID</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["APPLICATION_ID"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">UPDATED_DATE</property>
+                    <text-property name="displayName">UPDATED_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["UPDATED_DATE"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">Name</property>
+                    <text-property name="displayName">Name</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Name"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">ADDRESS</property>
+                    <text-property name="displayName">ADDRESS</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ADDRESS"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">B_F</property>
+                    <text-property name="displayName">B_F</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["B_F"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">METER_SIZE</property>
+                    <text-property name="displayName">METER_SIZE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["METER_SIZE"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">mm_mtrno</property>
+                    <text-property name="displayName">mm_mtrno</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["mm_mtrno"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">METER_MAKE</property>
+                    <text-property name="displayName">METER_MAKE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["METER_MAKE"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <column id="6"/>
+            <column id="7"/>
+            <column id="8"/>
+            <row id="9">
+                <cell id="10">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <grid id="29">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">medium</property>
+                        <column id="30"/>
+                        <column id="31"/>
+                        <column id="32"/>
+                        <row id="33">
+                            <cell id="34">
+                                <property name="colSpan">3</property>
+                                <property name="rowSpan">1</property>
+                                <text id="49">
+                                    <property name="fontSize">12pt</property>
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <property name="contentType">auto</property>
+                                    <text-property name="content"><![CDATA[BRIHANMUMBAI MAHANAGARPALIKA]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                        <row id="37">
+                            <cell id="38">
+                                <property name="colSpan">3</property>
+                                <property name="rowSpan">1</property>
+                                <text id="50">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <property name="contentType">auto</property>
+                                    <text-property name="content"><![CDATA[Hydraulic Engineer’s Department]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                        <row id="41">
+                            <cell id="42">
+                                <property name="colSpan">3</property>
+                                <property name="rowSpan">1</property>
+                                <text id="55">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Assistant Engineer Water Work, <VALUE-OF>row["LOC_NAME_ENG"]</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                        <row id="45">
+                            <cell id="46">
+                                <property name="colSpan">3</property>
+                                <property name="rowSpan">1</property>
+                                <text id="56">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[NO. AEWW/<VALUE-OF>row["CS_CASE_N"]</VALUE-OF>, DT. <VALUE-OF>Formatter.format(row["UPDATED_DATE"],"dd/MM/yyyy")</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+            </row>
+            <row id="13">
+                <cell id="14">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="65"/>
+                </cell>
+            </row>
+            <row id="17">
+                <cell id="18">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <grid id="66">
+                        <column id="67"/>
+                        <column id="68"/>
+                        <column id="69"/>
+                        <row id="70">
+                            <cell id="71">
+                                <text id="72">
+                                    <property name="fontFamily">serif</property>
+                                    <property name="fontWeight">bold</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[To,]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="35">
+                                <property name="colSpan">2</property>
+                                <property name="rowSpan">3</property>
+                            </cell>
+                        </row>
+                        <row id="73">
+                            <cell id="74">
+                                <text id="22740">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[<VALUE-OF>row["Name"]</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                        <row id="22736">
+                            <cell id="22737">
+                                <text id="22741">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[<VALUE-OF>row["ADDRESS"]</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+            </row>
+            <row id="61">
+                <cell id="62">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="22754"/>
+                </cell>
+            </row>
+            <row id="22742">
+                <cell id="22743">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <grid id="22755">
+                        <column id="22756"/>
+                        <column id="22757">
+                            <property name="width">2in</property>
+                        </column>
+                        <column id="22758"/>
+                        <row id="22759">
+                            <cell id="22760"/>
+                            <cell id="22761">
+                                <property name="borderBottomColor">#000000</property>
+                                <property name="borderBottomStyle">solid</property>
+                                <property name="borderBottomWidth">1px</property>
+                                <property name="borderLeftColor">#000000</property>
+                                <property name="borderLeftStyle">solid</property>
+                                <property name="borderLeftWidth">1px</property>
+                                <property name="borderRightColor">#000000</property>
+                                <property name="borderRightStyle">solid</property>
+                                <property name="borderRightWidth">1px</property>
+                                <property name="borderTopColor">#000000</property>
+                                <property name="borderTopStyle">solid</property>
+                                <property name="borderTopWidth">1px</property>
+                                <text id="22771">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Subject:-]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="22762">
+                                <property name="borderBottomColor">#000000</property>
+                                <property name="borderBottomStyle">solid</property>
+                                <property name="borderBottomWidth">1px</property>
+                                <property name="borderLeftColor">#000000</property>
+                                <property name="borderLeftStyle">solid</property>
+                                <property name="borderLeftWidth">1px</property>
+                                <property name="borderRightColor">#000000</property>
+                                <property name="borderRightStyle">solid</property>
+                                <property name="borderRightWidth">1px</property>
+                                <property name="borderTopColor">#000000</property>
+                                <property name="borderTopStyle">solid</property>
+                                <property name="borderTopWidth">1px</property>
+                                <text id="22774">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Water Connecton Granted to <VALUE-OF>row["Name"]</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                        <row id="22763">
+                            <cell id="22764"/>
+                            <cell id="22765">
+                                <property name="borderBottomColor">#000000</property>
+                                <property name="borderBottomStyle">solid</property>
+                                <property name="borderBottomWidth">1px</property>
+                                <property name="borderLeftColor">#000000</property>
+                                <property name="borderLeftStyle">solid</property>
+                                <property name="borderLeftWidth">1px</property>
+                                <property name="borderRightColor">#000000</property>
+                                <property name="borderRightStyle">solid</property>
+                                <property name="borderRightWidth">1px</property>
+                                <property name="borderTopColor">#000000</property>
+                                <property name="borderTopStyle">solid</property>
+                                <property name="borderTopWidth">1px</property>
+                                <text id="22772">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Reffernce:-]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="22766">
+                                <property name="borderBottomColor">#000000</property>
+                                <property name="borderBottomStyle">solid</property>
+                                <property name="borderBottomWidth">1px</property>
+                                <property name="borderLeftColor">#000000</property>
+                                <property name="borderLeftStyle">solid</property>
+                                <property name="borderLeftWidth">1px</property>
+                                <property name="borderRightColor">#000000</property>
+                                <property name="borderRightStyle">solid</property>
+                                <property name="borderRightWidth">1px</property>
+                                <property name="borderTopColor">#000000</property>
+                                <property name="borderTopStyle">solid</property>
+                                <property name="borderTopWidth">1px</property>
+                                <text id="22775">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Water Connection Code No.-<VALUE-OF>row["CS_CCN"]</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                        <row id="22767">
+                            <cell id="22768"/>
+                            <cell id="22769">
+                                <property name="borderBottomColor">#000000</property>
+                                <property name="borderBottomStyle">solid</property>
+                                <property name="borderBottomWidth">1px</property>
+                                <property name="borderLeftColor">#000000</property>
+                                <property name="borderLeftStyle">solid</property>
+                                <property name="borderLeftWidth">1px</property>
+                                <property name="borderRightColor">#000000</property>
+                                <property name="borderRightStyle">solid</property>
+                                <property name="borderRightWidth">1px</property>
+                                <property name="borderTopColor">#000000</property>
+                                <property name="borderTopStyle">solid</property>
+                                <property name="borderTopWidth">1px</property>
+                                <text id="22773">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[MRB Binder/ Folio No.]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="22770">
+                                <property name="borderBottomColor">#000000</property>
+                                <property name="borderBottomStyle">solid</property>
+                                <property name="borderBottomWidth">1px</property>
+                                <property name="borderLeftColor">#000000</property>
+                                <property name="borderLeftStyle">solid</property>
+                                <property name="borderLeftWidth">1px</property>
+                                <property name="borderRightColor">#000000</property>
+                                <property name="borderRightStyle">solid</property>
+                                <property name="borderRightWidth">1px</property>
+                                <property name="borderTopColor">#000000</property>
+                                <property name="borderTopStyle">solid</property>
+                                <property name="borderTopWidth">1px</property>
+                                <text id="22776">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[<VALUE-OF>row["B_F"]</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+            </row>
+            <row id="22746">
+                <cell id="22747">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <label id="22785"/>
+                </cell>
+            </row>
+            <row id="22750">
+                <cell id="22751">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                </cell>
+            </row>
+            <row id="22777">
+                <cell id="22778">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="22786">
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[Sir / Madam,]]></text-property>
+                    </text>
+                </cell>
+            </row>
+            <row id="22781">
+                <cell id="22782">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="22795">
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;This is to inform you that the premises as mentined above is fed by <VALUE-OF>row["METER_SIZE"]</VALUE-OF> mm metered water connection no. <VALUE-OF>row["CS_CCN"]</VALUE-OF> Meter no. <VALUE-OF>row["mm_mtrno"]</VALUE-OF> make <VALUE-OF>row["METER_MAKE"]</VALUE-OF> it is observed that the meter chamber premises is found, STOP/BURRIED/D.D./DAMAGED/NOT TRACEBLE/ GLASS FROSTED / KEY, it is responsibility of connection holder to keep the pipe line and water meter in visible condition.  The said Meter is required to be replace immediately.]]></text-property>
+                    </text>
+                </cell>
+            </row>
+            <row id="22787">
+                <cell id="22788">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="22796">
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;You are therefore informed to exposed meter /pipeline / chamber within 48 hours, after receipt of this letter, failing which action will be intiated as per MM Act and Water Charges Rules in force.]]></text-property>
+                    </text>
+                </cell>
+            </row>
+            <row id="22791">
+                <cell id="22792">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="22809">
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Please aslo note that, as per  Water Charges Rule No. 3.1(D) effective from 04.04.2015, the additional 25% on regular consumption will be charges for keeping non working private meter for more than 6 months on Non-Slum Connection and for 12 months on Slum connection and also action as per  Water Charges rules No. 4.8 will be intiated to cut off the water connection.]]></text-property>
+                    </text>
+                </cell>
+            </row>
+            <row id="22797">
+                <cell id="22798">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <text id="22810">
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;You are therefore directed to carry out the work accordingly.]]></text-property>
+                    </text>
+                    <label id="22812"/>
+                </cell>
+            </row>
+            <row id="22801">
+                <cell id="22802">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                    <grid id="22698">
+                        <column id="22699"/>
+                        <column id="22700"/>
+                        <row id="22701">
+                            <cell id="22702"/>
+                            <cell id="22703">
+                                <property name="colSpan">1</property>
+                                <property name="rowSpan">3</property>
+                                <text id="22715">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">right</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Yours faithfully,]]></text-property>
+                                </text>
+                                <text id="22713"/>
+                                <text id="22716"/>
+                                <text id="22717">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">right</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Assistant Engineer ]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                        <row id="22704">
+                            <cell id="22705"/>
+                        </row>
+                        <row id="22707">
+                            <cell id="22708"/>
+                        </row>
+                        <row id="22710">
+                            <cell id="22711"/>
+                            <cell id="22712">
+                                <text id="22811">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">right</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[( Water Works) <VALUE-OF>row["LOC_NAME_ENG"]</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+            </row>
+            <row id="22805">
+                <cell id="22806">
+                    <property name="colSpan">3</property>
+                    <property name="rowSpan">1</property>
+                </cell>
+            </row>
+        </grid>
+    </body>
+</report>

@@ -1,0 +1,23 @@
+function searchForm(obj) {
+	  
+	   
+	   var locId = $("#locationId").val();
+		
+		if(locId==0)
+		{
+			errorList.push(getLocalMessage("Water.validation.Ward"));
+		}
+
+		
+		if(locId==-1)
+		{
+			locId=0;
+		}
+
+	   
+	 var requestData ="";
+	 var URL = "AllWardsCategoryOutstanding.html?GetAllWardsCategoryOutstanding&locId=" + locId;
+     var returnData = __doAjaxRequest(URL, 'POST', requestData, false);
+     window.open(returnData,'_blank' ); 
+		
+}

@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="REJECTION_LETTER_SLUM" pageWidth="700" pageHeight="842" columnWidth="640" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="09976189-dd5e-47ff-8667-16975fec6d99">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="223"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="IDN_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+ANY_VALUE(idn_no) idn_no,
+ANY_VALUE(idn_cons_name) idn_cons_name,
+ANY_VALUE(loc_name) loc_name,
+ANY_VALUE(LOC_ADDRESS) LOC_ADDRESS,
+ANY_VALUE(address) address,
+ANY_VALUE(PLUMBER_NAME) PLUMBER_NAME,
+ANY_VALUE(PLUMBER_ADDRESS) PLUMBER_ADDRESS,
+ANY_VALUE(rej_form_no) rej_form_no,
+ANY_VALUE(rej_form_id) rej_form_id,
+ANY_VALUE(createddatetime) createddatetime,
+ANY_VALUE(details) details
+
+FROM (select
+i.APM_APPLICATION_ID idn_no,
+concat_ws(' ',i.APM_FNAME,i.APM_MNAME,i.APM_LNAME) idn_cons_name,
+l.LOC_NAME_ENG loc_name,
+l.LOC_ADDRESS,
+concat(a.APA_AREANM,', ',a.APA_CITY_NAME,', ',a.APA_ROADNM,', ',a.APA_BLDGNM,', ',a.APA_PINCODE) as address,
+PM.PLUM_FNAME PLUMBER_NAME,
+PM.PLUM_ADD PLUMBER_ADDRESS,
+rl.rej_form_no,
+rl.rej_form_id,
+date_format(date(i.LMODDATE), '%d-%m-%Y') createddatetime,
+case when rl.rej_form_no = 1 then 'Applicant / Licensed Plumber appointed by the applicant has failed to show/ point out hutments/ structures of members of proposed Nul Committee, on site w.r.t. the location plan  submitted along with application.'
+when rl.rej_form_no = 2 then 'Application is not found duly signed by the applicant and all the proposed members of Nul Committee.'
+when rl.rej_form_no = 3 then 'Application is found not duly signed by the Licensed Plumber appointed by the applicant.'
+when rl.rej_form_no = 4 then concat('Out of ',rl.val1,' numbers of proposed members,  ',rl.val2,' of proposed members are not eligible in the light of prevailing policy. As such total eligible proposed members are reduced to ',rl.val3,' which is less than minimum 5 numbers as required.')
+when rl.rej_form_no = 5 then 'Application form is not submitted online through M.C.G.M. Portal.'
+when rl.rej_form_no = 6 then 'There is inadequate pressure in water main in vicinity of the structures under reference. Further, applicant is not ready to accept ‘stand post water connection’ at a convenient place where there is adequate pressure in water main, at present.'
+when rl.rej_form_no = 7 then 'There is no water main network in the vicinity of the structures under reference. Further, applicant is not ready to accept ‘stand post water connection’ at a convenient place where there is water main network, at present.'
+when rl.rej_form_no = 8 then 'Honorable Courts order has prohibited granting of water connection to the structurs under reference.'
+when rl.rej_form_no = 9 then 'As per remarks of AE (Maintainance)/EE (Roads) / EE (SWD) / EE (Bridges) / EE (SWD) / EE (P and D) / EE (P and R) / District Collector / Tahsildar / Maritime Board / Forest Department.'
+when rl.rej_form_no = 10 then 'Feasibility of addition of any row/space for stating any other unforeseen reason for rejection of proposal.'
+when rl.rej_form_no = 11 then RL.VAL_DETAILS end details
+from tb_cfc_application_mst i ,tb_cfc_application_address a,tb_location_mas l,tb_wt_plum_mas PM,tb_wt_SLUM_REJECTION_LETTER rl
+where
+a.APM_APPLICATION_ID = i.APM_APPLICATION_ID and
+i.IDN_LOC_ID = l.LOC_ID AND
+i.IDN_PLUMBER_ID = PM.PLUM_ID and
+rl.IDN_ID = i.APM_APPLICATION_ID and
+i.isdeleted = 'N'
+and rl.isavl = 'Y'
+and i.APM_APPLICATION_ID = $P{IDN_ID}  and date(rl.CREATEDDATETIME) = (select max(date(CREATEDDATETIME)) from tb_wt_SLUM_REJECTION_LETTER where IDN_ID=$P{IDN_ID}  and isavl='Y')
+
+UNION ALL
+
+
+select
+i.APM_APPLICATION_ID idn_no,
+concat_ws(' ',i.APM_FNAME,i.APM_MNAME,i.APM_LNAME) idn_cons_name,
+l.LOC_NAME_ENG loc_name,
+l.LOC_ADDRESS,
+concat(a.APA_AREANM,', ',a.APA_CITY_NAME,', ',a.APA_ROADNM,', ',a.APA_BLDGNM,', ',a.APA_PINCODE) as address,
+NULL PLUMBER_NAME,
+NULL PLUMBER_ADDRESS,
+rl.rej_form_no,
+rl.rej_form_id,
+date_format(date(i.LMODDATE), '%d-%m-%Y') createddatetime,
+case when rl.rej_form_no = 1 then 'Applicant / Licensed Plumber appointed by the applicant has failed to show/ point out hutments/ structures of members of proposed Nul Committee, on site w.r.t. the location plan  submitted along with application.'
+when rl.rej_form_no = 2 then 'Application is not found duly signed by the applicant and all the proposed members of Nul Committee.'
+when rl.rej_form_no = 3 then 'Application is found not duly signed by the Licensed Plumber appointed by the applicant.'
+when rl.rej_form_no = 4 then concat('Out of ',rl.val1,' numbers of proposed members,  ',rl.val2,' of proposed members are not eligible in the light of prevailing policy. As such total eligible proposed members are reduced to ',rl.val3,' which is less than minimum 5 numbers as required.')
+when rl.rej_form_no = 5 then 'Application form is not submitted online through M.C.G.M. Portal.'
+when rl.rej_form_no = 6 then 'There is inadequate pressure in water main in vicinity of the structures under reference. Further, applicant is not ready to accept ‘stand post water connection’ at a convenient place where there is adequate pressure in water main, at present.'
+when rl.rej_form_no = 7 then 'There is no water main network in the vicinity of the structures under reference. Further, applicant is not ready to accept ‘stand post water connection’ at a convenient place where there is water main network, at present.'
+when rl.rej_form_no = 8 then 'Honorable Courts order has prohibited granting of water connection to the structurs under reference.'
+when rl.rej_form_no = 9 then 'As per remarks of AE (Maintainance)/EE (Roads) / EE (SWD) / EE (Bridges) / EE (SWD) / EE (P and D) / EE (P and R) / District Collector / Tahsildar / Maritime Board / Forest Department.'
+when rl.rej_form_no = 10 then 'Feasibility of addition of any row/space for stating any other unforeseen reason for rejection of proposal.'
+when rl.rej_form_no = 11 then RL.VAL_DETAILS
+when rl.rej_form_no = 12 then RL.VAL_DETAILS
+when rl.rej_form_no = 13 then RL.VAL_DETAILS
+when rl.rej_form_no = 14 then RL.VAL_DETAILS end details
+from tb_cfc_application_mst i ,tb_cfc_application_address a,tb_location_mas l,tb_wt_SLUM_REJECTION_LETTER rl
+where
+a.APM_APPLICATION_ID = i.APM_APPLICATION_ID and
+i.IDN_LOC_ID = l.LOC_ID AND
+rl.IDN_ID = i.APM_APPLICATION_ID and
+i.isdeleted = 'N'
+and rl.isavl = 'Y'
+and i.APM_APPLICATION_ID = $P{IDN_ID}  and date(rl.CREATEDDATETIME) = (select max(date(CREATEDDATETIME)) from tb_wt_SLUM_REJECTION_LETTER where IDN_ID=$P{IDN_ID}  and isavl='Y')) TBL1
+
+GROUP BY
+rej_form_no]]>
+	</queryString>
+	<field name="idn_no" class="java.lang.Long"/>
+	<field name="idn_cons_name" class="java.lang.String"/>
+	<field name="loc_name" class="java.lang.String"/>
+	<field name="LOC_ADDRESS" class="java.lang.String"/>
+	<field name="address" class="java.lang.String"/>
+	<field name="PLUMBER_NAME" class="java.lang.String"/>
+	<field name="PLUMBER_ADDRESS" class="java.lang.String"/>
+	<field name="rej_form_no" class="java.lang.Long"/>
+	<field name="rej_form_id" class="java.lang.Long"/>
+	<field name="createddatetime" class="java.lang.String"/>
+	<field name="details" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="396" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-1" x="143" y="1" width="334" height="16" uuid="117c63c2-4a2f-4c21-b679-1880fb63e562"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Brihanmumbai Municipal Corporation (BMC)"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-2" x="169" y="16" width="289" height="16" uuid="4f6308ca-cd92-4d59-a1c8-ad134fd20ac7"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["HYDRAULIC ENGINEER’S DEPARTMENT"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-3" x="175" y="43" width="281" height="16" uuid="ab6e84d1-182c-4da6-833e-d1e5f623a36e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["REJECTION LETTER"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-6" x="420" y="73" width="219" height="58" uuid="a1021f79-1959-4587-943d-a80976b4fda9"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA["Office of Assistant Engineer Water Works "+$F{LOC_ADDRESS}+""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-7" x="4" y="142" width="32" height="17" uuid="f0973c64-2c3e-4a4b-9072-8dcb48de587a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["To,"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-8" x="3" y="160" width="531" height="17" uuid="77c10e8f-a75b-4319-bd6a-f47aed21ee75"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{idn_cons_name}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-9" x="3" y="178" width="531" height="30" uuid="743af4da-d78f-45a0-8513-b9f64e7a2cb6"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-10" x="102" y="208" width="538" height="28" uuid="a60f2cfb-5778-453a-9b40-60b5899ab119"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Subject:-Application for water connection for the structures, situated at "+$F{address}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField-12" x="161" y="256" width="479" height="36" uuid="c094239c-45d3-4c2f-8787-66ad3da54984"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["2. Letter by this office with copy to the Licensed Plumber sent under no                          dated                    with the request for compliance of balance requirements."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-13" x="3" y="296" width="200" height="15" uuid="0173fb15-43bf-400a-a846-1741e9acbb24"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA["Dear Sir / Madam / Gentlemen,"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField-14" x="2" y="312" width="637" height="54" uuid="5fdb0f81-0e8a-4257-a0c0-e20736bcc54a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["This has reference to the above referred application for water connection and also letter by this office sent to you along with copy to the appointed Licensed Plumber, requesting therein to comply with balance requirements as per prevailing guidelines/ policy. It is unfortunately observed that you have not complied with requirements within stipulated period as mentioned in above letter. "]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField-15" x="2" y="367" width="637" height="29" uuid="e3c9ac14-6291-4cba-9ece-d16deb99a797"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["As such it is regretted to state that your above cited application for water connection cannot be considered in light of present policy guidelines. The reasons for rejection of application are mentioned below:"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-33" x="303" y="-798" width="146" height="15" uuid="9a1f0f01-62de-4470-b193-1ed76eec3c87"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Your’s Faithfully,"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-34" x="303" y="-757" width="233" height="19" uuid="cd005711-8f0d-4d6a-80da-e811be79f83d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Assitant Engineer (Water works) "+$F{loc_name}+""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-35" x="306" y="-686" width="146" height="15" uuid="c5ffd808-5c58-40d6-83cc-6c7c05d89fa9"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Your’s Faithfully,"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-36" x="-8" y="-725" width="346" height="14" uuid="ae5390f7-b6ee-4075-bf1a-7d94cca8ae72"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[""+$F{PLUMBER_NAME}+$F{PLUMBER_ADDRESS}+""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-37" x="-8" y="-712" width="237" height="14" uuid="e9819c66-ef51-4e98-98c6-e9db69a4072d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA["For information and doing needful please."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-38" x="306" y="-639" width="222" height="19" uuid="0982cbd8-371f-4a70-b86d-3ae241932cef"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Assitant Engineer (Water works) "+$F{loc_name}+""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-39" x="-8" y="-738" width="237" height="14" uuid="8eac7638-6205-4aef-8cf7-b8af728a2994"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA["Copy to License plumber"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-40" x="103" y="236" width="428" height="18" uuid="f2c9a76f-7567-48cc-b6aa-7bd30de28917"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Reference:- 1. Your application vide IDN no. "+$F{idn_no}+"  received on "+$F{createddatetime}+""]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement key="line-1" x="0" y="63" width="640" height="1" uuid="5b1e6326-0324-450c-9317-c25b0cb53170"/>
+			</line>
+			<textField>
+				<reportElement x="478" y="256" width="72" height="14" uuid="9d68cac4-40da-4b33-82d7-bf30313cdf64"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{idn_no}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="574" y="256" width="55" height="14" uuid="1fde2c1b-bc5a-4b10-aa8e-87a0994dba05"/>
+				<textFieldExpression><![CDATA[$F{createddatetime}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="43" y="2" width="596" height="18" uuid="6bda9722-b9b1-4f6f-8cf4-3d6698880887"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{details}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField" x="3" y="2" width="35" height="18" uuid="d58071e2-0c34-49d0-b05b-8884c1641e33"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<lastPageFooter>
+		<band height="126" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-41" x="2" y="99" width="173" height="14" uuid="20bbfa9d-556b-45b7-8316-edc3f901d6f1"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{PLUMBER_NAME}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-42" x="2" y="112" width="237" height="14" uuid="87fa91c6-9368-4868-88cb-20cb9dea0e27"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA["For information and doing needful please."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-43" x="2" y="86" width="237" height="14" uuid="3e25b406-32b1-4b47-adc4-431616067e6e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA["Copy to License plumber"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-44" x="417" y="8" width="146" height="15" uuid="daf5b51c-3bf9-4cc4-9f00-e5de1ccee1ad"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Your’s Faithfully,"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-45" x="417" y="47" width="222" height="19" uuid="9127487e-b46c-4fd9-abfe-4e0f3a8f4f43"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Assitant Engineer (Water works) "+$F{loc_name}+""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-41" x="178" y="99" width="173" height="14" uuid="1504160a-4494-4f51-9529-b0015e8eb612"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{PLUMBER_ADDRESS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</lastPageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

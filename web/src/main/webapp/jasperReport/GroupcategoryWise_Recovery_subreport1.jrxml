@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GroupCodeWise_Recovery_subreport1" pageWidth="535" pageHeight="802" columnWidth="535" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="22af730e-c528-4e82-85f9-7e3d06704fb3">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="From_Date" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="To_Date" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="loc_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select -- loc_id loc_id2,
+
+sum(challan_amount) AMOUNT from
+
+(select case when length(coalesce(b.APM_APPLICATION_ID,0))>1 then
+
+(select IDN_LOC_ID from tb_cfc_application_mst where APM_APPLICATION_ID=b.APM_APPLICATION_ID)
+
+when length(coalesce(b.APM_APPLICATION_ID,0))<=1 then
+
+(select LOC_ID from tb_wt_csmr_info where cs_id=b.ADDITIONAL_REF_NO) end loc_id,RD_amount challan_amount
+
+from tb_receipt_mode a,tb_receipt_mas b
+
+where supp_bill_id is not null and a.RM_RCPTID = b.RM_RCPTID and RD_SR_CHK_DIS is null
+
+and coalesce(b.receipt_del_flag,'N')='N'
+
+and b.rm_date between $P{From_Date} and $P{To_Date} ) z
+
+where loc_id=(case when COALESCE($P{loc_id},0)=0 then COALESCE(loc_id,0) else COALESCE($P{loc_id},0) end)
+
+-- group by loc_id]]>
+	</queryString>
+	<field name="AMOUNT" class="java.math.BigDecimal"/>
+	<variable name="IDN_collection" class="java.lang.String">
+		<variableExpression><![CDATA[$F{AMOUNT}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="0" y="2" width="100" height="18" uuid="af6607b4-ea35-4922-addf-978f0647e023"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{AMOUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

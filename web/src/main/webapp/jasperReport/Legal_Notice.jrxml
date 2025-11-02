@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Legal_Notice" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="62c3a41e-6f89-4f08-8c3c-e08acc391e36">
+	<property name="ireport.zoom" value="1.996500000000003"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="703"/>
+	<parameter name="chequeno" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="micrcode" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="chequedate" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select distinct y.RD_CHEQUEDDNO,y.RD_CHEQUEDDDATE,y.ccn_list,ROUND(chk_amount, 2) chk_amount,date_format(CREATED_DATE, "%d-%m-%Y") CREATED_DATE,remark,cs_ccn,CS_NAME,ccn_ADDRESS,LOC_NAME_ENG,LOC_ADDRESS,
+ROUND(Dishonoured_Cheque_expenditure, 2) Dishonoured_Cheque_expenditure,ROUND(Administrative_Charges, 2) Administrative_Charges,(select date_format(APPROVED_DATE, "%d-%m-%Y") from tb_wt_legal_notice where
+CHEQUE_NO= $P{chequeno}
+and MICR_CODE= $P{micrcode}
+and CHEQUE_DATE=$P{chequedate}
+and FLAG='A') APPROVED_DATE from
+(select RD_CHEQUEDDNO,date_format(RD_CHEQUEDDDATE, "%d-%m-%Y") RD_CHEQUEDDDATE,
+group_concat("No.",serial_number,' ' ,cs_ccn order by serial_number asc) ccn_list,
+sum(RD_AMOUNT) chk_amount
+from
+(select @a:=@a+1 serial_number,RD_CHEQUEDDNO,cs_ccn,SUM(RD_AMOUNT) RD_AMOUNT,RD_CHEQUEDDDATE
+from (SELECT @a:= 0) AS a,tb_receipt_mode b
+join tb_wt_csmr_info x on x.cs_id = RD_CCN_ID
+where RD_SR_CHK_DIS ='Y'
+and RD_DISHONOR_REMARK = (select CPD_ID from tb_comparam_det where CPD_VALUE='IF' and cpm_id=(
+select cpm_id from tb_comparam_mas where CPM_PREFIX='CHR'))
+and RD_CHEQUEDDNO = $P{chequeno}
+and RD_INS_MICR_CODE = $P{micrcode}
+and RD_CHEQUEDDDATE= $P{chequedate}
+GROUP BY RD_CHEQUEDDNO,RD_CHEQUEDDDATE,cs_ccn
+) v
+group by RD_CHEQUEDDNO,RD_CHEQUEDDDATE
+) y
+join
+(select v.RD_CHEQUEDDNO,v.CREATED_DATE,v.remark,v.cs_ccn,CS_NAME,ccn_ADDRESS,LOC_NAME_ENG,LOC_ADDRESS,
+w.Dishonoured_Cheque_expenditure,x.Administrative_Charges from
+(select RD_CHEQUEDDNO,b.CREATED_DATE,
+(select CPD_DESC from tb_comparam_det where CPD_ID= RD_DISHONOR_REMARK) as remark,x.cs_id,cs_ccn,
+concat(CS_NAME,'',CS_MNAME,'',CS_LNAME) CS_NAME,
+CONCAT(IF(x1.CS_ADDRESS_LINE1 IS NULL,'',x1.CS_ADDRESS_LINE1),',',IF(x1.CS_ADDRESS_LINE2 IS NULL,'',x1.CS_ADDRESS_LINE2),',',
+IF(x1.CS_ADDRESS_LINE3 IS NULL,'',x1.CS_ADDRESS_LINE3),',',IF(x1.CS_ADDRESS_LINE4 IS NULL,'',x1.CS_ADDRESS_LINE4)) ccn_ADDRESS,
+c.LOC_NAME_ENG,c.LOC_ADDRESS,BM_ID
+from tb_receipt_mode b
+join tb_bill_mas a on b.RD_CCN_ID = a.CM_REFNO
+join tb_wt_csmr_info x on x.cs_id = RD_CCN_ID
+join TB_WT_CSMR_ADD x1 ON x.CS_ID = x1.CS_ID
+join tb_location_mas c on x.loc_id=c.loc_id
+where RD_SR_CHK_DIS ='Y'
+and RD_DISHONOR_REMARK = (select CPD_ID from tb_comparam_det where CPD_VALUE='IF' and cpm_id=(
+select cpm_id from tb_comparam_mas where CPM_PREFIX='CHR'))
+and RD_CHEQUEDDNO = $P{chequeno}
+and RD_INS_MICR_CODE =  $P{micrcode}
+and RD_CHEQUEDDDATE= $P{chequedate}
+order by cs_id
+) v
+left join (select BM_ID,TBD_AMOUNT Dishonoured_Cheque_expenditure from tb_bill_det  where tax_id = 34) w on v.BM_ID = w.BM_ID
+left join (select BM_ID,TBD_AMOUNT Administrative_Charges from tb_bill_det  where tax_id = 37) x on v.BM_ID = x.BM_ID
+where (Dishonoured_Cheque_expenditure is not null and Administrative_Charges is not null)
+) z on y.RD_CHEQUEDDNO = z.RD_CHEQUEDDNO;]]>
+	</queryString>
+	<field name="RD_CHEQUEDDNO" class="java.lang.Long">
+		<fieldDescription><![CDATA[Chequed DD Number]]></fieldDescription>
+	</field>
+	<field name="RD_CHEQUEDDDATE" class="java.lang.String">
+		<fieldDescription><![CDATA[CHEQUED DD DATE]]></fieldDescription>
+	</field>
+	<field name="ccn_list" class="java.lang.String"/>
+	<field name="chk_amount" class="java.math.BigDecimal"/>
+	<field name="CREATED_DATE" class="java.lang.String">
+		<fieldDescription><![CDATA[Last Modification Date]]></fieldDescription>
+	</field>
+	<field name="remark" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="cs_ccn" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="CS_NAME" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="ccn_ADDRESS" class="java.lang.String"/>
+	<field name="LOC_NAME_ENG" class="java.lang.String">
+		<fieldDescription><![CDATA[LOCATION NAME IN ENGLISH]]></fieldDescription>
+	</field>
+	<field name="LOC_ADDRESS" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Dishonoured_Cheque_expenditure" class="java.math.BigDecimal"/>
+	<field name="Administrative_Charges" class="java.math.BigDecimal"/>
+	<field name="APPROVED_DATE" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="variable1" class="java.lang.Float" calculation="Sum">
+		<variableExpression><![CDATA[new Float($F{Administrative_Charges}.floatValue() + $F{Dishonoured_Cheque_expenditure}.floatValue())]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="33">
+			<staticText>
+				<reportElement x="0" y="11" width="555" height="20" uuid="b8e2a3eb-cb26-473b-8386-99cc6d12e6de"/>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[BRIHANMUMBAI MUNICIPAL CORPORATION (BMC)]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="584" splitType="Stretch">
+			<textField>
+				<reportElement x="370" y="28" width="172" height="101" uuid="e4cbf017-2923-420a-afbd-8c1e78278850"/>
+				<textFieldExpression><![CDATA[$F{LOC_ADDRESS}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="18" y="134" width="17" height="14" uuid="d61e7547-7951-479f-9b24-44d8b3ca5efc"/>
+				<text><![CDATA[To,]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="18" y="161" width="180" height="64" uuid="7020bade-7c81-4380-9e4d-4b8f759dec0c"/>
+				<textFieldExpression><![CDATA[$F{ccn_ADDRESS}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="18" y="247" width="525" height="68" uuid="4b873832-19c3-4d0c-89c8-2545f5a1db7e"/>
+				<textElement textAlignment="Justified"/>
+				<text><![CDATA[Sir/Madam,
+	With reference to provisions under sec 138 of Negotiable Instruments Act, 1881 when the cheque is dishonoured for insufficiency of funds or for any of the prescribed reasons, the one who is at default can be punished with imprisonment for a term which may extend to two years or with fine which may extend to twice the amount of the cheque or both.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="424" y="519" width="118" height="16" uuid="210e9ab0-fd97-43b9-82d0-8238e6b2a191"/>
+				<text><![CDATA[Yours Faithfully,
+        ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="424" y="548" width="118" height="16" uuid="7bab1e24-19c1-4f60-bcc6-88a1dc418587"/>
+				<textFieldExpression><![CDATA[$F{LOC_NAME_ENG}+","]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="424" y="563" width="118" height="14" uuid="7692b883-9ea6-4f50-a6b1-6527eb476109"/>
+				<textFieldExpression><![CDATA["Date : "+ $F{APPROVED_DATE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="18" y="226" width="525" height="20" uuid="77104502-afea-4ada-9401-411f0775625a"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["Ref. :-  Dishonoured Cheque No."  +$F{RD_CHEQUEDDNO} +" "+ "Rs."+$F{chk_amount}+"/- "+"Dated "+$F{RD_CHEQUEDDDATE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="18" y="312" width="525" height="208" uuid="6389e657-fd25-43b5-9c57-a6607930b75d"/>
+				<textElement textAlignment="Justified" markup="html"/>
+				<textFieldExpression><![CDATA["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This is to inform you that the Cheque No. "+$F{RD_CHEQUEDDNO}+" "+"Dated : "+$F{RD_CHEQUEDDDATE}+" for the payment of B.M.C.water charges amounting to Rs. "+$F{chk_amount}+"/- in r/o CCN "+$F{ccn_list}+" etc has been dishonoured with remarks as " +$F{remark}+"."+"<br/>"+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You are hereby requested to make payment of the equivalent cash or demand draft with total cheque dishonour charges of Rs."+$F{Dishonoured_Cheque_expenditure}+" /- & total administrative charges of Rs."+$F{Administrative_Charges}+" /- (Total payable Amount:"+$V{variable1}+") immediately."+"<br/>"+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Non-compliance with the above requisitions may compel the undersigned to initiate the statutory action without further notice."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="424" y="534" width="118" height="15" uuid="8a12a2a4-6ffa-4dbb-a267-ae9a7e54e639"/>
+				<text><![CDATA[Assistant Legal Officer,]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="18" y="148" width="284" height="20" uuid="34e342cf-a5cc-4a41-8e78-ebeb8939ee11"/>
+				<textFieldExpression><![CDATA[$F{CS_NAME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

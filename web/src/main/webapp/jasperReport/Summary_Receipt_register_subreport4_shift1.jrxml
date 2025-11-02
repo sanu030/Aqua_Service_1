@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Summary_Receipt_register_subreport4_shift1" pageWidth="651" pageHeight="802" columnWidth="651" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0f7f28c7-5224-4a5b-a46b-275a6ffea9d3">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="p_date" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_ward" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT sum(RD_AMOUNT),0 f1,NOS_WORDS_SMK(sum(RD_AMOUNT)) amt
+  FROM (select RD_MODESID,RD_AMOUNT
+              from tb_receipt_mas ar,
+                   tb_receipt_mode am,
+                   tb_location_mas l
+         where ar.FIELD_ID =$P{p_ward}
+           and coalesce(am.isdeleted,'N')='N'
+           and ar.FIELD_ID = l.loc_id
+           and ar.RM_RCPTID=am.RM_RCPTID
+		   and coalesce(ar.RECEIPT_DEL_FLAG,'N')<>'Y'
+and coalesce(RD_CHEQUE_STATUS,'C')<>'I'
+           and ar.RM_DATE between $P{p_date} and $P{p_date}
+           and date_format(ar.CREATED_DATE,'%H')<15
+           and CPD_FEEMODE<>4263
+        union all
+         select distinct RD_MODESID,RD_AMOUNT
+              from tb_wt_oldbill_receipt    ar,
+              tb_wt_oldbill_receipt_mode    am,
+               tb_location_mas    l
+         where ar.CREATEDAT  = $P{p_ward}
+           and ar.CREATEDAT = l.loc_id
+           and ar.RECEIPT_ID=am.RECEIPT_ID
+           and coalesce(ar.ISDELETED,'N')='N'
+           and ar.RECEIPT_DATE between $P{p_date} and $P{p_date}
+           and date_format(ar.CREATEDDATETIME,'%H')<15
+           and CPD_FEEMODE<>4263
+           ) z]]>
+	</queryString>
+	<field name="sum(RD_AMOUNT)" class="java.math.BigDecimal"/>
+	<field name="f1" class="java.lang.Long"/>
+	<field name="amt" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="54" splitType="Stretch">
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" x="221" y="2" width="419" height="27" forecolor="#000000" backcolor="#FFFFFF" uuid="d1725b52-5e3c-4b8b-a12c-90ab558093d9"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{sum(RD_AMOUNT)})==null?$F{f1}:$F{sum(RD_AMOUNT)}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText" positionType="Float" x="17" y="2" width="180" height="27" forecolor="#000000" backcolor="#FFFFFF" uuid="79287e5a-0956-42ac-995d-005a0672afb3"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Total Amount (Cheque + Cash+ Card)]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="false">
+				<reportElement key="textField" x="221" y="35" width="422" height="17" forecolor="#000000" backcolor="#FFFFFF" uuid="a9c735a1-a55a-47f1-8789-50ca6406227d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{amt}== null)?" ":"   [ "+$F{amt}+" ] "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText" positionType="Float" x="17" y="35" width="180" height="17" forecolor="#000000" backcolor="#FFFFFF" uuid="2e896798-d9c8-485e-ac39-8f5f8dcfeeba"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Total Amount in Words]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-1" x="212" y="2" width="6" height="27" uuid="6930ed26-607e-4286-aefe-ed2c2580dfce"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="212" y="35" width="6" height="17" uuid="5fbddda4-3bed-486b-b324-a41d8e8f14b5"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

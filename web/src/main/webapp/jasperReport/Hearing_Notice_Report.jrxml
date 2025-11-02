@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report7" pageWidth="700" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="660" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="07956d51-1012-4d5d-891b-06bd45f308e1">
+	<property name="ireport.zoom" value="3.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="680"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="objRefId" class="java.lang.String"/>
+	<field name="bmBilldt" class="java.util.Date"/>
+	<field name="bmCycleId" class="java.lang.String"/>
+	<field name="apmAddress" class="java.lang.String"/>
+	<field name="binderNumber" class="java.lang.Long"/>
+	<field name="folioNumber" class="java.lang.Long"/>
+	<field name="wardName" class="java.lang.String"/>
+	<field name="srDate" class="java.util.Date"/>
+	<field name="aapaleDate" class="java.util.Date"/>
+	<field name="hearingDate1" class="java.util.Date"/>
+	<field name="hearingDate12" class="java.util.Date"/>
+	<field name="hearingDate13" class="java.util.Date"/>
+	<field name="objectionNo" class="java.lang.String"/>
+	<field name="srNo" class="java.lang.String"/>
+	<field name="chePatra" class="java.lang.String"/>
+	<field name="csmrName" class="java.lang.String"/>
+	<field name="hearingTime3" class="java.util.Date"/>
+	<field name="hearingTime4" class="java.util.Date"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="457" splitType="Stretch">
+			<staticText>
+				<reportElement x="24" y="309" width="608" height="20" uuid="38c80ec8-84fc-4073-b653-b3c9c90a9c56"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[yewþkeÀ efo.                  jespeer                Jeepelee ³ee keÀe³ee&ue³eele IesC³eele ³esCeej Deens. ³eemleJe, DeeHeCe efo.                    jespeer ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="289" width="598" height="20" uuid="1c15a67f-d342-4d28-be87-01bb208e1058"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[ ®es                   ³ee ¬eÀceebJeÀe®es Je efo.                  les                    ³ee keÀeueeJeOeerleerue Jeeoe®es efvejekeÀjCe keÀjC³eekeÀefjlee peue efJeJeeo meefceleer]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="24" y="269" width="608" height="20" uuid="60685ee3-a32d-430c-84ac-10224f02257b"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[GHejeskeÌle efJe<e³eeyeeyele DeeHeu³ee meboefYe&le He$eevegmeej DeeHeCeeme keÀUefJeC³eele ³esles keÀer, DeeHeCeeme osC³eele Deeuesu³ee peuepees[Ceer ke´À.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="233" y="2" width="212" height="27" uuid="f97555f5-0589-4c1b-a0dd-81570935c287"/>
+				<textElement textAlignment="Center">
+					<font fontName="AkrutiDevNewPriya" size="21" isBold="true" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[ye=nvcegbyeF& ceneveiejHeeefuekeÀe ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="240" y="29" width="193" height="20" uuid="03203485-7d3a-45b8-81e5-8e1da2910970"/>
+				<textElement textAlignment="Center">
+					<font fontName="AkrutiDevNewPriya" size="16" isUnderline="true" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[peue DeefYe³eblee ³eeb®es keÀe³ee&ue³e ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="144" y="49" width="395" height="32" uuid="11b8c35f-c72c-4474-a1f8-1f3b851da11b"/>
+				<textElement textAlignment="Center">
+					<font fontName="AkrutiDevNewPriya" size="15" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[ke´À.me.De.pe.keÀe.                         /  Sme.Deej. efo.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="81" width="42" height="30" uuid="075e01fa-0f08-4132-9bb0-1613f50549a1"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[He´efle, ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="166" width="240" height="21" uuid="ae710056-e172-4f6a-ae58-1696a3462b2b"/>
+				<textElement textAlignment="Center">
+					<font fontName="AkrutiDevNewPriya" size="15" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[efJe<e³e ë  peueos³ekesÀ peeoe DeekeÀejC³eele Deeu³eeyeeyele. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="227" y="166" width="95" height="21" uuid="ca8327af-4874-4432-956b-9d4cda2613f8"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[  peue pees[Ceer ke´ÀceebkeÀ ë $F{objRefId}]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="393" y="166" width="110" height="21" uuid="e78830aa-f578-4f7c-b743-b2eff7e58437"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[  (peueceeHekeÀ HegefmlekeÀe :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-41" y="204" width="396" height="21" uuid="dd711071-0e6d-41c8-ab4a-f6796ebbf3da"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[                   meboYe& ë  DeeHeues efo.                    jespeer®es He$e.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="239" width="89" height="21" uuid="46c308d5-20f2-4f6c-ba4c-05912f1882af"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[ceneso³e/ ceneso³ee, ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="484" y="394" width="30" height="28" uuid="fab2ead3-5751-4719-ba72-2ab56a96e1a3"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" isUnderline="false" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[efJeYeeie ]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="284" y="50" width="89" height="16" uuid="58b632e2-dff0-49ee-ae84-4433609716f0"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{srNo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+				<reportElement x="433" y="50" width="100" height="16" uuid="850e4822-11f3-4cad-8801-8b28daf96a89"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{srDate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="323" y="168" width="100" height="21" uuid="9bd0d337-1ac5-4cb6-916b-5307d1295bf4"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{objRefId}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="492" y="167" width="25" height="18" uuid="46c200ae-9f94-4527-ab3a-29c75f0b8bfe"/>
+				<textElement textAlignment="Right">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{binderNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="517" y="167" width="10" height="18" uuid="cce71293-0845-4a57-b1d2-faecb7be3b69"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="526" y="167" width="34" height="18" uuid="83dfda3c-44fd-40e5-a32b-96e0b4663781"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{folioNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="22" y="131" width="269" height="35" uuid="3f6097f8-3ebc-4458-b9e6-ad5219c694cc"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{apmAddress}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+				<reportElement x="81" y="205" width="96" height="19" uuid="1d13ae6e-6072-4cb5-ab38-501eb664f605"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{aapaleDate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="484" y="271" width="101" height="25" uuid="412c5802-b582-4f4d-a2b7-475bcf2fb038"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{objRefId}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="24" y="290" width="77" height="17" uuid="e19592ac-c7f3-4181-8c27-9de09a4761c0"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bmCycleId}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="149" y="291" width="98" height="15" uuid="a7bb2325-29a3-4cf9-a58f-578581868724"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bmBilldt}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+				<reportElement x="439" y="311" width="90" height="20" uuid="d5a393f3-fa88-4115-b87f-384f0ef6cc24"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hearingDate13}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+				<reportElement x="63" y="311" width="89" height="20" uuid="7cea1606-bdda-40c7-8767-e5b40d1a5234"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hearingDate1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="210" y="205" width="84" height="18" uuid="d1a20587-b6a8-456d-9d23-fc723e15dd16"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{chePatra}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+				<reportElement x="230" y="291" width="82" height="15" uuid="58c2d481-0270-4181-a8d2-d8e5410b23a4"/>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hearingDate12}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="373" y="395" width="103" height="18" uuid="34793e7a-ed9c-4296-aaca-55ddfa88e426"/>
+				<textElement textAlignment="Right">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{wardName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="291" y="374" width="318" height="20" uuid="5206afed-50c1-477a-82f8-a68c9d86e427"/>
+				<textElement textAlignment="Center">
+					<font fontName="AkrutiDevNewPriya" size="15" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[peueceeHekeÀ He³e&Jes#ekeÀ / He´.De.(peueceeHekesÀ) /mene³³ekeÀ DeefYe³eblee (peuekeÀeces) ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="555" y="167" width="23" height="20" uuid="89128764-637a-4f34-bb28-17c024022439"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="11"/>
+				</textElement>
+				<text><![CDATA[ )]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="23" y="110" width="268" height="20" uuid="c9a3dfb7-9f5a-44ad-ae73-205f32306a15"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{csmrName}]]></textFieldExpression>
+			</textField>
+			<textField pattern="h.mm a" isBlankWhenNull="true">
+				<reportElement x="532" y="310" width="86" height="20" uuid="89fcd375-80af-4586-9a69-0c546143423d"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hearingTime3}]]></textFieldExpression>
+			</textField>
+			<textField pattern="h.mm a" isBlankWhenNull="true">
+				<reportElement x="148" y="311" width="72" height="18" uuid="156d6412-9606-4134-84f6-a51e90863450"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hearingTime4}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="24" y="328" width="608" height="20" uuid="c5de70ca-171a-4452-9614-58fef22875fa"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[Jeepelee GHeefmLele jneJes. meoj He$e He´eHle nesTve osKeerue yewþkeÀerme DeeHeCe DevegHeefmLele jeefnu³eeme DeeHeu³ee peue os³ekeÀeb®³ee efJeJeeoeyeeyele peue efJeJeeo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="348" width="609" height="20" uuid="be5539ca-b42a-476f-beeb-2db1736ba170"/>
+				<textElement>
+					<font fontName="AkrutiDevNewPriya" size="15" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[meefceleer keÀecekeÀepe HetCe& keÀjsue Je meefceleerves Iesleuesuee efveCe&³e DeeHeCeebme yebOevekeÀejkeÀ jeefnue, ³ee®eer ke=ÀHe³ee veeWo I³eeJeer.]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,1975 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.8.0.v201806261756</property>
+    <list-property name="propertyBindings">
+        <structure>
+            <property name="name">queryText</property>
+            <property name="id">173</property>
+        </structure>
+        <structure>
+            <property name="name">queryTimeOut</property>
+            <property name="id">173</property>
+        </structure>
+        <structure>
+            <property name="name">rowFetchSize</property>
+            <property name="id">173</property>
+        </structure>
+    </list-property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="fkid" id="242">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">883</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="New BIRT JDBC Data Source(3)" id="157">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://192.168.100.16:3306/aqua_16</property>
+            <property name="odaUser">dev</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">RGV2IzEyMzQ1</encrypted-property>
+            <property name="odaJndiName">java:/MySqlDS</property>
+            <property name="OdaConnProfileName">New BIRT JDBC Data Source(3)</property>
+            <property name="OdaConnProfileStorePath">Aqua_16.cps</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="270A_DS" id="173">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">CCN_NO</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CCN_NO</text-property>
+                    <text-property name="heading">CCN_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">LOC_NAME</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">LOC_NAME</text-property>
+                    <text-property name="heading">LOC_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CS_NAME</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CS_NAME</text-property>
+                    <text-property name="heading">CS_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">ADDRESS</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">ADDRESS</text-property>
+                    <text-property name="heading">ADDRESS</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">TT1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">TT1</text-property>
+                    <text-property name="heading">TT1</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">OCNO</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">OCNO</text-property>
+                    <text-property name="heading">OCNO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">OCDATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">OCDATE</text-property>
+                    <text-property name="heading">OCDATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DOM_SUCT_TOTAL</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DOM_SUCT_TOTAL</text-property>
+                    <text-property name="heading">DOM_SUCT_TOTAL</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DOM_OH_TOTAL</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DOM_OH_TOTAL</text-property>
+                    <text-property name="heading">DOM_OH_TOTAL</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">FLUSH_SUCT_TOTAL</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">FLUSH_SUCT_TOTAL</text-property>
+                    <text-property name="heading">FLUSH_SUCT_TOTAL</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">FLUSH_OH_TOTAL</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">FLUSH_OH_TOTAL</text-property>
+                    <text-property name="heading">FLUSH_OH_TOTAL</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CALCU_TYPE_FKID</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CALCU_TYPE_FKID</text-property>
+                    <text-property name="heading">CALCU_TYPE_FKID</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PLUM_NAME</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">PLUM_NAME</text-property>
+                    <text-property name="heading">PLUM_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">SAC_NO</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">SAC_NO</text-property>
+                    <text-property name="heading">SAC_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Nature_of_Occupancy</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Nature_of_Occupancy</text-property>
+                    <text-property name="heading">Nature_of_Occupancy</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Size_of_connection</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Size_of_connection</text-property>
+                    <text-property name="heading">Size_of_connection</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">TRM_GROUP1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">TRM_GROUP1</text-property>
+                    <text-property name="heading">TRM_GROUP1</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CS_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CS_DATE</text-property>
+                    <text-property name="heading">CS_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PCA</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">PCA</text-property>
+                    <text-property name="heading">PCA</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">fkid</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">CCN_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">LOC_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">CS_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">ADDRESS</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">TT1</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">OCNO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">OCDATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">DOM_SUCT_TOTAL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">DOM_OH_TOTAL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">FLUSH_SUCT_TOTAL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">FLUSH_OH_TOTAL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">CALCU_TYPE_FKID</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">PLUM_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">SAC_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">Nature_of_Occupancy</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">Size_of_connection</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">TRM_GROUP1</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">CS_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">19</property>
+                        <property name="name">PCA</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">CCN_NO</property>
+                    <property name="nativeName">CS_CCN</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">LOC_NAME</property>
+                    <property name="nativeName">LOC_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">CS_NAME</property>
+                    <property name="nativeName">CS_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">ADDRESS</property>
+                    <property name="nativeName">ADDRESS</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">TT1</property>
+                    <property name="nativeName">TT1</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">OCNO</property>
+                    <property name="nativeName">OCNO</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">OCDATE</property>
+                    <property name="nativeName">OCDATE</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">DOM_SUCT_TOTAL</property>
+                    <property name="nativeName">DOM_SUCT_TOTAL</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">DOM_OH_TOTAL</property>
+                    <property name="nativeName">DOM_OH_TOTAL</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">FLUSH_SUCT_TOTAL</property>
+                    <property name="nativeName">FLUSH_SUCT_TOTAL</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">FLUSH_OH_TOTAL</property>
+                    <property name="nativeName">FLUSH_OH_TOTAL</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">CALCU_TYPE_FKID</property>
+                    <property name="nativeName">CALCU_TYPE_FKID</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">PLUM_NAME</property>
+                    <property name="nativeName">PLUM_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">SAC_NO</property>
+                    <property name="nativeName">PM_PROP_NO</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">15</property>
+                    <property name="name">Nature_of_Occupancy</property>
+                    <property name="nativeName">Nature_of_Occupancy</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">16</property>
+                    <property name="name">Size_of_connection</property>
+                    <property name="nativeName">Size_of_connection</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">17</property>
+                    <property name="name">TRM_GROUP1</property>
+                    <property name="nativeName">TRM_GROUP1</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">18</property>
+                    <property name="name">CS_DATE</property>
+                    <property name="nativeName">CS_DATE</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">19</property>
+                    <property name="name">PCA</property>
+                    <property name="nativeName">PCA</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[ SELECT * FROM (
+SELECT DISTINCT 
+    CM.cs_ccn AS CCN_NO,
+    AL.LOC_NAME AS LOC_NAME,
+    CONCAT(COALESCE(CM.cs_name, ''), ' ', COALESCE(CM.cs_mname, ''), ' ', COALESCE(CM.cs_lname, '')) AS CS_NAME,
+    CONCAT(
+        IFNULL(x1.CS_ADDRESS_LINE1, ''), ',',
+        IFNULL(x1.CS_ADDRESS_LINE2, ''), ',',
+        IFNULL(x1.CS_ADDRESS_LINE3, ''), ',',
+        IFNULL(x1.CS_ADDRESS_LINE4, '')
+    ) AS ADDRESS,
+    
+COALESCE(
+        CASE WHEN pd.cond_no = 'TT1' THEN
+            CONCAT(pd.TO_TAKE_MM_101, ' mm dia. water connection with ', pd.TO_TAKE_MM_102, ' mm dia. pipe in Municipal limit, ',
+                   pd.TO_TAKE_MM_103, ' mm dia. pipe in Private limit, and ', pd.TO_TAKE_MM_104, 
+                   ' mm size . AMR Meter under section ', pd.TO_TAKE_SECTION101, 
+                   ' of M.M.C. Act. Charged as per W.C. Rule ', pd.TO_TAKE_MM_RULE101, 
+                   ' for ', pd.TO_TAKE_MM_FOR101, ' purpose. P-form no. ', PRC.CASEFILENO, 
+                   ' Dated.', pd.ISSUE_DT)
+        END,
+        
+        CASE WHEN pd.cond_no = 'TT2' THEN
+            CONCAT(pd.TO_TAKE_MM_201, ' mm dia. water connection with ', pd.TO_TAKE_MM_202, ' mm dia. pipe in Municipal limit, ',
+                   pd.TO_TAKE_MM_203, ' mm dia. pipe in Private limit, and ', pd.TO_TAKE_MM_204, 
+                   ' mm size . AMR Meter under section ', pd.TO_TAKE_SECTION201, 
+                   ' of M.M.C. Act. Charged as per W.C. Rule ', pd.TO_TAKE_MM_RULE201, 
+                   ' for ', pd.TO_TAKE_MM_FOR201, ' purpose. P-form no. ', PRC.CASEFILENO, 
+                   ' Dated.', pd.ISSUE_DT)
+        END,
+        
+        CASE WHEN pd.cond_no = 'TT3' THEN
+            CONCAT(pd.TO_TAKE_MM_301, ' mm dia. water connection with ', pd.TO_TAKE_MM_302, ' mm dia. pipe in Municipal limit, ',
+                   pd.TO_TAKE_MM_303, ' mm dia. pipe in Private limit, and ', pd.TO_TAKE_MM_304, 
+                   ' mm size . AMR Meter under section ', pd.TO_TAKE_SECTION301, 
+                   ' of M.M.C. Act. Charged as per W.C. Rule ', pd.TO_TAKE_MM_RULE301, 
+                   ' for ', pd.TO_TAKE_MM_FOR301, ' purpose. P-form no. ', PRC.CASEFILENO, 
+                   ' Dated.', pd.ISSUE_DT)
+        END,
+        
+        CASE WHEN pd.cond_no = 'TT4' THEN
+            CONCAT(pd.TO_TAKE_MM_401, ' mm dia. water connection with ', pd.TO_TAKE_MM_402, ' mm dia. pipe in Municipal limit, ',
+                   pd.TO_TAKE_MM_403, ' mm dia. pipe in Private limit, and ', pd.TO_TAKE_MM_404, 
+                   ' mm size . AMR Meter under section ', pd.TO_TAKE_SECTION401, 
+                   ' of M.M.C. Act. Charged as per W.C. Rule ', pd.TO_TAKE_MM_RULE401, 
+                   ' for ', pd.TO_TAKE_MM_FOR401, ' purpose. P-form no. ', PRC.CASEFILENO, 
+                   ' Dated.', pd.ISSUE_DT)
+        END
+    ) AS TT1,
+
+    OCNO, OCDATE, DOM_SUCT_TOTAL, DOM_OH_TOTAL, FLUSH_SUCT_TOTAL, FLUSH_OH_TOTAL, st.CALCU_TYPE_FKID,
+    (SELECT CONCAT_WS(' ', PLUM_FNAME, PLUM_MNAME, PLUM_LNAME) FROM tb_wt_plum_mas pl WHERE plum_id = CM.PLUM_ID) AS PLUM_NAME,
+    PM_PROP_NO AS SAC_NO,
+    (SELECT cpd_desc FROM tb_comparam_det WHERE cpd_id = cm.GROUP_CATEGORY) AS Nature_of_Occupancy,
+    (SELECT cpd_desc FROM tb_comparam_det WHERE cpd_id = CS_CCNSIZE) AS Size_of_connection,
+    (SELECT cod_desc FROM tb_comparent_det WHERE cod_id = CS_TRM_GROUP1) AS TRM_GROUP1,
+    CM.CS_DATE,
+    (SELECT PORTION_1 FROM tb_wt_pform5 WHERE CALCU_TYPE_FKID = PD.CALCU_TYPE_FKID AND COND_NO IN ('CP', 'PCA')) AS PCA
+
+FROM tb_wt_pform5 PD
+JOIN tb_wt_storages_tank ST ON PD.IDNNO = ST.IDNNO AND PD.CALCU_TYPE_FKID = ST.CALCU_TYPE_FKID
+JOIN TB_WT_CSMR_INFO CM ON PD.IDNNO = CM.APM_APPLICATION_ID
+JOIN tb_wt_csmr_add x1 ON CM.CS_ID = x1.CS_ID
+JOIN tb_wt_location AL ON AL.LOC_ID = CM.LOC_ID
+JOIN tb_wt_proc1 PRC ON PRC.IDNNO = PD.IDNNO
+
+WHERE ST.CALCU_TYPE_FKID = ? ) AS A WHERE A.TT1 IS NOT NULL 
+
+            
+]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CS_CCN</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>40</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CCN_NO</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CCN_NO</design:label>
+            <design:formattingHints>
+              <design:displaySize>40</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_NAME</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>50</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LOC_NAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LOC_NAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>50</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CS_NAME</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>196607</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CS_NAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CS_NAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>196607</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>ADDRESS</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>403</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>ADDRESS</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>ADDRESS</design:label>
+            <design:formattingHints>
+              <design:displaySize>403</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>TT1</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>682</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>TT1</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>TT1</design:label>
+            <design:formattingHints>
+              <design:displaySize>682</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>PCA</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>50</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>PCA</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>PCA</design:label>
+            <design:formattingHints>
+              <design:displaySize>50</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>OCNO</design:name>
+              <design:position>7</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>50</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>OCNO</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>OCNO</design:label>
+            <design:formattingHints>
+              <design:displaySize>50</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>OCDATE</design:name>
+              <design:position>8</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>93</design:nativeDataTypeCode>
+            <design:precision>19</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>OCDATE</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>OCDATE</design:label>
+            <design:formattingHints>
+              <design:displaySize>19</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>DOM_SUCT_TOTAL</design:name>
+              <design:position>9</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>8</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>DOM_SUCT_TOTAL</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>DOM_SUCT_TOTAL</design:label>
+            <design:formattingHints>
+              <design:displaySize>8</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>DOM_OH_TOTAL</design:name>
+              <design:position>10</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>8</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>DOM_OH_TOTAL</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>DOM_OH_TOTAL</design:label>
+            <design:formattingHints>
+              <design:displaySize>8</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>FLUSH_SUCT_TOTAL</design:name>
+              <design:position>11</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>8</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>FLUSH_SUCT_TOTAL</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>FLUSH_SUCT_TOTAL</design:label>
+            <design:formattingHints>
+              <design:displaySize>8</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>FLUSH_OH_TOTAL</design:name>
+              <design:position>12</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>8</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>FLUSH_OH_TOTAL</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>FLUSH_OH_TOTAL</design:label>
+            <design:formattingHints>
+              <design:displaySize>8</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CALCU_TYPE_FKID</design:name>
+              <design:position>13</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>8</design:nativeDataTypeCode>
+            <design:precision>22</design:precision>
+            <design:scale>31</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CALCU_TYPE_FKID</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CALCU_TYPE_FKID</design:label>
+            <design:formattingHints>
+              <design:displaySize>22</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="orientation">landscape</property>
+            <property name="topMargin">0.25in</property>
+            <property name="columnSpacing">10pt</property>
+            <property name="backgroundAttachment">fixed</property>
+            <property name="backgroundImage">mcgm1.png</property>
+            <property name="backgroundPositionX">center</property>
+            <property name="backgroundPositionY">center</property>
+            <property name="backgroundRepeat">no-repeat</property>
+            <property name="display">inline</property>
+            <property name="height">320mm</property>
+            <property name="width">260mm</property>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <grid id="4">
+            <property name="fontFamily">"Verdana"</property>
+            <property name="borderBottomColor">#000000</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1px</property>
+            <property name="borderLeftColor">#000000</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1px</property>
+            <property name="borderRightColor">#000000</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1px</property>
+            <property name="borderTopColor">#000000</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1px</property>
+            <property name="marginLeft">0.2in</property>
+            <property name="width">9.208333333333334in</property>
+            <property name="dataSet">270A_DS</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">CCN_NO</property>
+                    <text-property name="displayName">CCN_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CCN_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">LOC_NAME</property>
+                    <text-property name="displayName">WARD</text-property>
+                    <expression name="expression" type="javascript">"A A &amp; C."+"" +dataSetRow["LOC_NAME"]</expression>
+                    <property name="dataType">string</property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">CS_NAME</property>
+                    <text-property name="displayName">CS_NAME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CS_NAME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">ADDRESS</property>
+                    <text-property name="displayName">ADDRESS</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ADDRESS"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">TT1</property>
+                    <text-property name="displayName">TT1</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TT1"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">PCA</property>
+                    <text-property name="displayName">PCA</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PCA"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">OCNO</property>
+                    <text-property name="displayName">OCNO</text-property>
+                    <expression name="expression" type="javascript">"1) Full Occupation Certificate vide no."+" "+dataSetRow["OCNO"]+" "+"dtd."</expression>
+                    <property name="dataType">string</property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">OCDATE</property>
+                    <text-property name="displayName">OCDATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["OCDATE"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">DOM_SUCT_TOTAL</property>
+                    <text-property name="displayName">DOM_SUCT_TOTAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DOM_SUCT_TOTAL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DOM_OH_TOTAL</property>
+                    <text-property name="displayName">DOM_OH_TOTAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DOM_OH_TOTAL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">FLUSH_SUCT_TOTAL</property>
+                    <text-property name="displayName">FLUSH_SUCT_TOTAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["FLUSH_SUCT_TOTAL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">FLUSH_OH_TOTAL</property>
+                    <text-property name="displayName">FLUSH_OH_TOTAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["FLUSH_OH_TOTAL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CALCU_TYPE_FKID</property>
+                    <text-property name="displayName">CALCU_TYPE_FKID</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CALCU_TYPE_FKID"]</expression>
+                    <property name="dataType">float</property>
+                </structure>
+                <structure>
+                    <property name="name">PLUM_NAME</property>
+                    <text-property name="displayName">PLUM_NAME</text-property>
+                    <expression name="expression" type="javascript">"L.P.:"+""+dataSetRow["PLUM_NAME"]</expression>
+                    <property name="dataType">string</property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">SAC_NO</property>
+                    <text-property name="displayName">SAC_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SAC_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">Nature_of_Occupancy</property>
+                    <text-property name="displayName">Nature_of_Occupancy</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Nature_of_Occupancy"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">Size_of_connection</property>
+                    <text-property name="displayName">Size_of_connection</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Size_of_connection"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">TRM_GROUP1</property>
+                    <text-property name="displayName">TRM_GROUP1</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TRM_GROUP1"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">EE.(BP)</property>
+                    <text-property name="displayName">EEBP</text-property>
+                    <expression name="expression" type="javascript">"E.E.(B.P),"+""+dataSetRow["LOC_NAME"]</expression>
+                    <property name="dataType">string</property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">LOC_NAME_1</property>
+                    <text-property name="displayName">LOC_NAME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LOC_NAME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">waterworks</property>
+                    <text-property name="displayName">WaterWorks</text-property>
+                    <expression name="expression" type="javascript">"Water Works,"+""+dataSetRow["LOC_NAME"]</expression>
+                    <property name="dataType">string</property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">ffff</property>
+                    <text-property name="displayName">WARD</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LOC_NAME"]</expression>
+                    <property name="dataType">string</property>
+                    <property name="allowExport">true</property>
+                </structure>
+                <structure>
+                    <property name="name">CS_DATE</property>
+                    <text-property name="displayName">CS_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CS_DATE"]</expression>
+                    <property name="dataType">date-time</property>
+                    <property name="allowExport">true</property>
+                </structure>
+            </list-property>
+            <column id="465">
+                <property name="width">0.1in</property>
+            </column>
+            <column id="5">
+                <property name="width">9.208333333333334in</property>
+            </column>
+            <column id="525">
+                <property name="width">0.1in</property>
+            </column>
+            <row id="6">
+                <cell id="436"/>
+                <cell id="7">
+                    <label id="427"/>
+                </cell>
+                <cell id="496"/>
+            </row>
+            <row id="424">
+                <cell id="437"/>
+                <cell id="425">
+                    <label id="426"/>
+                </cell>
+                <cell id="497"/>
+            </row>
+            <row id="8">
+                <cell id="438"/>
+                <cell id="9">
+                    <grid id="408">
+                        <column id="431">
+                            <property name="textAlign">right</property>
+                            <property name="width">0.4in</property>
+                        </column>
+                        <column id="409">
+                            <property name="textAlign">center</property>
+                            <property name="width">1.5in</property>
+                        </column>
+                        <column id="410"/>
+                        <column id="435">
+                            <property name="width">2in</property>
+                        </column>
+                        <row id="526">
+                            <cell id="527">
+                                <property name="paddingTop">1pt</property>
+                            </cell>
+                            <cell id="528">
+                                <property name="colSpan">1</property>
+                                <property name="rowSpan">4</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingBottom">10pt</property>
+                                <image id="423">
+                                    <property name="height">1.2in</property>
+                                    <property name="width">1.2in</property>
+                                    <property name="source">embed</property>
+                                    <property name="imageName">mcgm_logo.jpg</property>
+                                </image>
+                            </cell>
+                            <cell id="529">
+                                <property name="colSpan">1</property>
+                                <property name="rowSpan">4</property>
+                                <property name="paddingTop">30pt</property>
+                                <label id="420">
+                                    <property name="fontSize">13pt</property>
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <text-property name="text">270 - A</text-property>
+                                </label>
+                                <label id="421">
+                                    <property name="fontSize">13pt</property>
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <text-property name="text">Brihanmumbai Municipal Corporation (BMC)</text-property>
+                                </label>
+                                <label id="422">
+                                    <property name="fontSize">13pt</property>
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <text-property name="text">Hydraulic Engineer's Department</text-property>
+                                </label>
+                            </cell>
+                            <cell id="530"/>
+                        </row>
+                        <row id="411">
+                            <cell id="428"/>
+                            <cell id="432"/>
+                        </row>
+                        <row id="414">
+                            <cell id="429"/>
+                            <cell id="433"/>
+                        </row>
+                        <row id="417">
+                            <cell id="430"/>
+                            <cell id="434"/>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="498"/>
+            </row>
+            <row id="372">
+                <cell id="439"/>
+                <cell id="373"/>
+                <cell id="499"/>
+            </row>
+            <row id="10">
+                <cell id="440"/>
+                <cell id="11"/>
+                <cell id="500"/>
+            </row>
+            <row id="12">
+                <cell id="441"/>
+                <cell id="13"/>
+                <cell id="501"/>
+            </row>
+            <row id="14">
+                <cell id="442"/>
+                <cell id="15">
+                    <label id="159"/>
+                </cell>
+                <cell id="502"/>
+            </row>
+            <row id="16">
+                <cell id="443"/>
+                <cell id="17">
+                    <text id="207">
+                        <property name="fontStyle">italic</property>
+                        <property name="contentType">plain</property>
+                        <text-property name="content"><![CDATA[Certificate from the provision of adequate water supply on a newly constructed premises before  issue  of  Building  Completion  Certificate  as  required  under  section  270 A  of MUMBAI  MUNICIPAL  CORPORATION  ACT.]]></text-property>
+                    </text>
+                </cell>
+                <cell id="503"/>
+            </row>
+            <row id="18">
+                <cell id="444"/>
+                <cell id="19">
+                    <label id="160"/>
+                </cell>
+                <cell id="504"/>
+            </row>
+            <row id="20">
+                <cell id="445"/>
+                <cell id="21">
+                    <text id="208">
+                        <property name="contentType">plain</property>
+                        <text-property name="content"><![CDATA[Certified that adequate water supply has been provided at the following premises within the limit of Greater Mumbai, as required under the Mumbai Municipal Corporation Act.]]></text-property>
+                    </text>
+                </cell>
+                <cell id="505"/>
+            </row>
+            <row id="22">
+                <cell id="446"/>
+                <cell id="23">
+                    <grid id="197">
+                        <column id="198"/>
+                        <column id="199"/>
+                        <row id="200">
+                            <cell id="201">
+                                <text id="38">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Premises: ]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="202">
+                                <data id="291">
+                                    <property name="resultSetColumn">ADDRESS</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="506"/>
+            </row>
+            <row id="28">
+                <cell id="447"/>
+                <cell id="29">
+                    <grid id="39">
+                        <column id="40"/>
+                        <column id="41"/>
+                        <row id="42">
+                            <cell id="43">
+                                <text id="46">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Ward:]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="44">
+                                <data id="323">
+                                    <property name="resultSetColumn">ffff</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="507"/>
+            </row>
+            <row id="30">
+                <cell id="448"/>
+                <cell id="31">
+                    <grid id="51">
+                        <column id="52"/>
+                        <column id="53"/>
+                        <row id="54">
+                            <cell id="55">
+                                <text id="57">
+                                    <property name="contentType">auto</property>
+                                    <text-property name="content"><![CDATA[SAC No:]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="56">
+                                <data id="290">
+                                    <property name="resultSetColumn">SAC_NO</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="508"/>
+            </row>
+            <row id="61">
+                <cell id="449"/>
+                <cell id="62">
+                    <grid id="191">
+                        <column id="192"/>
+                        <column id="193"/>
+                        <row id="194">
+                            <cell id="195">
+                                <text id="65">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Name of the Owner:]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="196">
+                                <data id="282">
+                                    <property name="resultSetColumn">CS_NAME</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="509"/>
+            </row>
+            <row id="74">
+                <cell id="450"/>
+                <cell id="75">
+                    <grid id="185">
+                        <property name="dataSet">270A_DS</property>
+                        <list-property name="boundDataColumns">
+                            <structure>
+                                <property name="name">CCN_NO</property>
+                                <text-property name="displayName">CCN_NO</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["CCN_NO"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">LOC_NAME</property>
+                                <text-property name="displayName">LOC_NAME</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["LOC_NAME"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">CS_NAME</property>
+                                <text-property name="displayName">CS_NAME</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["CS_NAME"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">ADDRESS</property>
+                                <text-property name="displayName">ADDRESS</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["ADDRESS"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">TT1</property>
+                                <text-property name="displayName">TT1</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["TT1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">PCA</property>
+                                <text-property name="displayName">PCA</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["PCA"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">OCNO</property>
+                                <text-property name="displayName">OCNO</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["OCNO"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">OCDATE</property>
+                                <text-property name="displayName">OCDATE</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["OCDATE"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">DOM_SUCT_TOTAL</property>
+                                <text-property name="displayName">DOM_SUCT_TOTAL</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["DOM_SUCT_TOTAL"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">DOM_OH_TOTAL</property>
+                                <text-property name="displayName">DOM_OH_TOTAL</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["DOM_OH_TOTAL"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">FLUSH_SUCT_TOTAL</property>
+                                <text-property name="displayName">FLUSH_SUCT_TOTAL</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["FLUSH_SUCT_TOTAL"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">FLUSH_OH_TOTAL</property>
+                                <text-property name="displayName">FLUSH_OH_TOTAL</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["FLUSH_OH_TOTAL"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">CALCU_TYPE_FKID</property>
+                                <text-property name="displayName">CALCU_TYPE_FKID</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["CALCU_TYPE_FKID"]</expression>
+                                <property name="dataType">float</property>
+                            </structure>
+                            <structure>
+                                <property name="name">PLUM_NAME</property>
+                                <text-property name="displayName">PLUM_NAME</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["PLUM_NAME"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">SAC_NO</property>
+                                <text-property name="displayName">SAC_NO</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["SAC_NO"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">Nature_of_Occupancy</property>
+                                <text-property name="displayName">Nature_of_Occupancy</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["Nature_of_Occupancy"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">Size_of_connection</property>
+                                <text-property name="displayName">Size_of_connection</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["Size_of_connection"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">TRM_GROUP1</property>
+                                <text-property name="displayName">TRM_GROUP1</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["TRM_GROUP1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                        </list-property>
+                        <column id="186"/>
+                        <column id="187"/>
+                        <row id="188">
+                            <cell id="189">
+                                <text id="67">
+                                    <property name="contentType">plain</property>
+                                    <text-property name="content"><![CDATA[Description of the premises:]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="190">
+                                <data id="320">
+                                    <property name="resultSetColumn">PCA</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="510"/>
+            </row>
+            <row id="70">
+                <cell id="451"/>
+                <cell id="71">
+                    <grid id="178">
+                        <column id="179"/>
+                        <column id="180"/>
+                        <row id="181">
+                            <cell id="182">
+                                <text id="76">
+                                    <property name="contentType">plain</property>
+                                    <text-property name="content"><![CDATA[Nature of the Occupancy:]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="183">
+                                <data id="307">
+                                    <property name="resultSetColumn">TRM_GROUP1</property>
+                                </data>
+                            </cell>
+                        </row>
+                        <row id="540">
+                            <cell id="541">
+                                <text id="543">
+                                    <property name="contentType">auto</property>
+                                    <text-property name="content"><![CDATA[CCN : ]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="542">
+                                <data id="544">
+                                    <property name="resultSetColumn">CCN_NO</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="511"/>
+            </row>
+            <row id="369">
+                <cell id="452"/>
+                <cell id="370">
+                    <grid id="362">
+                        <column id="363"/>
+                        <column id="364"/>
+                        <row id="365">
+                            <cell id="366">
+                                <label id="368">
+                                    <text-property name="text">Date of Connection:</text-property>
+                                </label>
+                            </cell>
+                            <cell id="367">
+                                <data id="371">
+                                    <structure name="dateTimeFormat">
+                                        <property name="category">Custom</property>
+                                        <property name="pattern">dd/MM/yyyy</property>
+                                    </structure>
+                                    <property name="resultSetColumn">CS_DATE</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="512"/>
+            </row>
+            <row id="82">
+                <cell id="453"/>
+                <cell id="83">
+                    <grid id="349">
+                        <column id="350"/>
+                        <column id="351"/>
+                        <row id="352">
+                            <cell id="353">
+                                <text id="77">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Remarks:]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="354">
+                                <grid id="355">
+                                    <property name="width">4.395833333333333in</property>
+                                    <column id="356">
+                                        <property name="width">4.395833333333333in</property>
+                                    </column>
+                                    <row id="358">
+                                        <cell id="359">
+                                            <data id="347">
+                                                <property name="resultSetColumn">OCNO</property>
+                                            </data>
+                                            <data id="348">
+                                                <structure name="dateTimeFormat">
+                                                    <property name="category">Custom</property>
+                                                    <property name="pattern">dd/MM/yyyy</property>
+                                                </structure>
+                                                <property name="resultSetColumn">OCDATE</property>
+                                            </data>
+                                        </cell>
+                                    </row>
+                                </grid>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="513"/>
+            </row>
+            <row id="86">
+                <cell id="454"/>
+                <cell id="87">
+                    <grid id="217">
+                        <column id="218"/>
+                        <column id="219"/>
+                        <row id="220">
+                            <cell id="221">
+                                <text id="223">
+                                    <property name="contentType">plain</property>
+                                    <text-property name="content"><![CDATA[Size of the connection: ]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="222">
+                                <data id="306">
+                                    <property name="resultSetColumn">TT1</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="514"/>
+            </row>
+            <row id="125">
+                <cell id="455"/>
+                <cell id="126">
+                    <grid id="226">
+                        <column id="227">
+                            <property name="textAlign">left</property>
+                            <property name="width">0.5in</property>
+                        </column>
+                        <column id="228"/>
+                        <row id="229">
+                            <cell id="230">
+                                <text id="127">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[Date:]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="231">
+                                <text id="232">
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[<VALUE-OF>Formatter.format(new Date(),'dd/MM/YYYY')</VALUE-OF>]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="515"/>
+            </row>
+            <row id="121">
+                <cell id="456"/>
+                <cell id="122">
+                    <grid id="243">
+                        <column id="244">
+                            <property name="width">7in</property>
+                        </column>
+                        <column id="245"/>
+                        <row id="246">
+                            <cell id="247"/>
+                            <cell id="248">
+                                <label id="241">
+                                    <property name="textAlign">left</property>
+                                    <text-property name="text">Assistant Engineer </text-property>
+                                </label>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="516"/>
+            </row>
+            <row id="128">
+                <cell id="457"/>
+                <cell id="129">
+                    <grid id="233">
+                        <column id="234">
+                            <property name="width">7in</property>
+                        </column>
+                        <column id="235"/>
+                        <row id="236">
+                            <cell id="237"/>
+                            <cell id="238">
+                                <data id="325">
+                                    <property name="resultSetColumn">waterworks</property>
+                                </data>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="517"/>
+            </row>
+            <row id="146">
+                <cell id="458"/>
+                <cell id="147">
+                    <label id="171">
+                        <text-property name="text">Copy to:</text-property>
+                    </label>
+                </cell>
+                <cell id="518"/>
+            </row>
+            <row id="144">
+                <cell id="459"/>
+                <cell id="145">
+                    <grid id="256">
+                        <property name="width">9.135416666666666in</property>
+                        <property name="dataSet">270A_DS</property>
+                        <list-property name="boundDataColumns">
+                            <structure>
+                                <property name="name">CCN_NO</property>
+                                <text-property name="displayName">CCN_NO</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["CCN_NO"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">LOC_NAME</property>
+                                <text-property name="displayName">LOC_NAME</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["LOC_NAME"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">CS_NAME</property>
+                                <text-property name="displayName">CS_NAME</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["CS_NAME"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">ADDRESS</property>
+                                <text-property name="displayName">ADDRESS</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["ADDRESS"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">TT1</property>
+                                <text-property name="displayName">TT1</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["TT1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">PCA</property>
+                                <text-property name="displayName">PCA</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["PCA"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">OCNO</property>
+                                <text-property name="displayName">OCNO</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["OCNO"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">OCDATE</property>
+                                <text-property name="displayName">OCDATE</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["OCDATE"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">DOM_SUCT_TOTAL</property>
+                                <text-property name="displayName">DOM_SUCT_TOTAL</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["DOM_SUCT_TOTAL"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">DOM_OH_TOTAL</property>
+                                <text-property name="displayName">DOM_OH_TOTAL</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["DOM_OH_TOTAL"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">FLUSH_SUCT_TOTAL</property>
+                                <text-property name="displayName">FLUSH_SUCT_TOTAL</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["FLUSH_SUCT_TOTAL"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">FLUSH_OH_TOTAL</property>
+                                <text-property name="displayName">FLUSH_OH_TOTAL</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["FLUSH_OH_TOTAL"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">CALCU_TYPE_FKID</property>
+                                <text-property name="displayName">CALCU_TYPE_FKID</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["CALCU_TYPE_FKID"]</expression>
+                                <property name="dataType">float</property>
+                            </structure>
+                            <structure>
+                                <property name="name">PLUM_NAME</property>
+                                <text-property name="displayName">PLUM_NAME</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["PLUM_NAME"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">SAC_NO</property>
+                                <text-property name="displayName">SAC_NO</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["SAC_NO"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">Nature_of_Occupancy</property>
+                                <text-property name="displayName">Nature_of_Occupancy</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["Nature_of_Occupancy"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">Size_of_connection</property>
+                                <text-property name="displayName">Size_of_connection</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["Size_of_connection"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">TRM_GROUP1</property>
+                                <text-property name="displayName">TRM_GROUP1</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["TRM_GROUP1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                        </list-property>
+                        <column id="257">
+                            <property name="width">7.666666666666667in</property>
+                        </column>
+                        <column id="258"/>
+                        <row id="259">
+                            <cell id="260">
+                                <data id="322">
+                                    <property name="resultSetColumn">CS_NAME</property>
+                                </data>
+                            </cell>
+                            <cell id="261"/>
+                        </row>
+                    </grid>
+                </cell>
+                <cell id="519"/>
+            </row>
+            <row id="138">
+                <cell id="460"/>
+                <cell id="139">
+                    <data id="308">
+                        <property name="resultSetColumn">PLUM_NAME</property>
+                    </data>
+                </cell>
+                <cell id="520"/>
+            </row>
+            <row id="136">
+                <cell id="461"/>
+                <cell id="137">
+                    <text id="153">
+                        <property name="contentType">html</property>
+                        <text-property name="content"><![CDATA[Architect:]]></text-property>
+                    </text>
+                </cell>
+                <cell id="521"/>
+            </row>
+            <row id="134">
+                <cell id="462"/>
+                <cell id="135">
+                    <data id="295">
+                        <property name="resultSetColumn">EE.(BP)</property>
+                    </data>
+                </cell>
+                <cell id="522"/>
+            </row>
+            <row id="265">
+                <cell id="463"/>
+                <cell id="266"/>
+                <cell id="523"/>
+            </row>
+            <row id="338">
+                <cell id="464"/>
+                <cell id="339"/>
+                <cell id="524"/>
+            </row>
+        </grid>
+    </body>
+    <list-property name="images">
+        <structure>
+            <property name="name">mcgm_logo.jpg</property>
+            <property name="data">
+                /9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwg
+                JC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIy
+                MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADwAPADASIAAhEBAxEB/8QA
+                HwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIh
+                MUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVW
+                V1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXG
+                x8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQF
+                BgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAV
+                YnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOE
+                hYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq
+                8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD32iiigAooooAKKKKACiikJAGScCi9gFoz9KoXGpxQLuZlRfV+
+                Kw316W6cw2kclyQfvMNqhuwNctfGU6Ste77FxpylqkdM9zCjbWcbsZwBmqM2t28DASskeThd7dawzZX9
+                3MWmu2gTA3xLg5P19Knj0axQiR4mkl6FpGzXL9br1P4cbepXLTW7v6Es3iiCIkK0kjg4KpH0/Ooj4ikn
+                Uf6LMUPILIKtpDFGDsiRc9SFGaftHTt6GsW8Q0r1PuRXNSX2fxMttW1MkeVpBZT0yeaF1XVQ37zSCoHX
+                B5rVxxigcDFCjLn5nN/gTzwv8P5lBfEMsEeDa3G0f3Yx8v8AKnxeKYZOHaWJs4AeMc1b2j6fSmvDFIoD
+                xo2Om5c01LELap96K56T+z+JYh1y3mYpGySMvUK3Iq+t1C7BQ43EZAIrm5tGs5ZBIsRRx0aNsGofsF7b
+                TK8F48keeIWx1+taRxleC9+N/Ri5Kb2l951+c9MUVyseuz2Mipe27xZPzFBlc/h/jW1b6rFcDehDx46o
+                f6V10MZSq6J2fZkypyirtGhRSKwYAg5Bpa6k77GYUUUUAFFFFABS96SgdaACiiigAooooAKKKztQ1KG3
+                tXbd2P5VE5xpxcpbDSbdkWrm5W3TJPzHp7e/0rAvtYuZysOnhbhnbBYD5V+tUka61Z2+0Dy7RgAgB+Zu
+                +QfpWpbW0VpD5UCeWp6hT1rzKtariF7nux79X6eRq4xhvq/wM6DSGm8xtQmaUuwOwZCjH86s6hqFnomn
+                tc3JKQqQoCrksx6ADuasXV3b2Nu091NHDCvV3YACuP8AE+qLqmiMY1W0tQ4lhvbpipLL08tByTn1xUQh
+                GCtE6cLRniasVP4b69Pu8/vZ2FpP9ptY5/KeLeudki4ZfqKzdY8SWOhti7Ep4BxHGW4PHJ6DmovCF1c3
+                3h+K7vJbmSeRjvaddvI/ujA4p3i2xvNR8NXdnYwxyyzDBVjg468e+cVdrvQmFGnHF+xq/Dez1t+LX/Dl
+                DUPFGq2stmiaKsC3kgihku5wRkjPKryOKi1LXb/Snitru/tYZ3+YQ2lo88hXoCc9qyNetNel8LWupajd
+                xq1kUl+yxw7WTBxyxPJxVnWXW+8ZaU63UumLdWhzeRvguDz5fPyjoD+NDtbQ9mnhsO+Wyjpz3td6x1+1
+                fp2TJrK48Rana6lcvqUloloS0BfT1QyqATkg9PSnaVf6hNotnf33imG2lvVLRpJax8kdgSeat21hqljF
+                rMMl5JdWL2x+zGVw7lipz0/Ko9P8MWmr+CNHs9QhZJYYlbd/EvcjnpRbQxnUoJNy5VHmjtFPTlfdd7XC
+                /wBb1jTE09Yr3TNUN3N5WFTYQexO0npVuXxHfWOp2enX+lq1zebjELSXIO3rweaztY0awtfFXhxLKwjh
+                Zpy8rxpgMqjofxqzb6Tqdv42l1W9uvtGn21u7wFyAYsnJUemPWhN7ImccK4Rk4rWLeqs27tJe67F+28W
+                6PPPLA87208L+XJHcRMm1vr0/OtoMjIHDKyHowIINcHo99c6f4J1DVooI7qW8umnljmXhos4/HIGR9aZ
+                aNHqmvLL4dkudL06G182eZUJjB/u7GwMD1HvQlqZ1ctg5SdO6jG6b3V1a+1mtXZaO537IroVIGDWZc6O
+                qqXsHNvMW3Z6gn3rH0nxRfTWH22+smaxEjKLyBeCgOAzJ1APqMiuntLu2vrdbi0njnhbo8bBhUTp05r3
+                lqcFSjXwzd9vvX9eT1Ktlqt1Zu8N8ggVcESHJQ5/z+tb8F7HKuWdR754b6VmTwR3MBhmXfH/AHW5xWRN
+                HcaSVNoHlgByY2GT+Y9KIV6tDfWP5GSUZ7aM7Sis2w1KKWL5mx6Z7e31rRBBGQcg161OpGpFTjszJpp2
+                YtFFFWIKB1ooHWgAooooAKKKztS1OK0hLBx6EjtUVJqEXKXQaTbsiLUtSWKI4YY7Lnlz7Csq2gkvJEvL
+                uMIwXAizkY96SOzkurxby5wdvEaMPuitJmCjJHtxXkSm8Q+eekVsjVv2Xux36sZMsht5FgKrJtIjJHAP
+                bj0rmo9X1CFU0wrBf66cmURtiOEdMufy4FJ4g1rU5rK8Gg25lS2H+k3AOCvqI/7xx37VztxLZSyaXdeE
+                baVr+2j3z7M4KdSJCfvMSMetat3PVweXuVO9RLX8HbTmfRO+3Xf1XWrcaneTQNeJc6pZkPJeTOUtonXn
+                yo06E59a0Lq7tNe0Kz8Rm9W2m08bJMW4mRWOM/Ie+elJY6JF4iF1fWGsSWttfuXvLHyld1k6MNx5UV0m
+                k+GdO0VpxaI/lzqoeJzleO+PWhaHViMVRoxUW3zx6W8rST0svKya08zkPD19ZTeL7eWHUZiPs+yY3cjI
+                1zIx42pyBjHavRyCDz1qE2lsSpNtDlTlT5YyD7VMSScmpPHxuJhiJqUU1ZW1t+iQjKrgq6q6nqrDIP4V
+                WvdNstRtvs13axSwZBCMvAI9PT8KtVDcXVvarmeZI8jIBPJ/CjZXZyQlNO8N12KNh4e0vTLkz2VqIZCM
+                Eqzc/rWpUVvcwXcXm20yyx5xuU9/SpaN1dFVKk6kuao235hgEgkA46cdKiubeO6tpYJM7JVKNg4OCMGp
+                aKCE2ndFO20u0tdJXS0QmzWMxBHO7CnP59awtP0XUP8AhFbnRbxjFIu+GGdHzujP3ScdvUV1NFWp9Doj
+                iqkU13al811/zPN9Qu9WexsvB7WD2tzMFR54JBtaIZyQB0BHrWlcW8dv4lstL8NKtvdxR7rtwpMWwAbR
+                IueSfXrzXRS6RDHqN1q8EW7Ung8pGd8rx047fhXPRvdeE9GJkYXniDVJcqo5y/T67VzU2aPWpYqNZKNK
+                Orv7vRylu3dv3YpddL6jn8S6tda6dItYdOt7yCM+cZ5C0bP2CY559DzW1o2tTXcz6fqVv9k1SJQzxBsq
+                69NynuPbtXKQS6BpdrcaRqNvc3k/mB7y+ii3KkpPJ3/w47VZ1eW60q50qW6kW48m5UWd+pX97E/DRyY7
+                gYIPQ0h1cJSqfu4Q5XbR66u17ryfZ6pNPodTcWbQ3H2i0XDM2+QHo1a1jfgqCTlW5IH8BqPpx6etUrmN
+                rXddW6sxHLxqM7h7CojKWHlzwWj3X6o8WMlUXLLfo/0Z0oIIyOQaWsrStShuIcK2QOM56H3rVr16dSNS
+                KlHYyaadmFA60UDrViCiikJAGTQBDc3K26c8se39fpXJsj6tfeeHJs4zgIh+83oauaxf+dcrZRAubgYJ
+                BxtUVZtrZLOBYI8bV4yO/vXkYio61bkXwx/F/wBbm0XyQv1f5Ev4fhXO6hqsOpawfDsF8ttJjdcTBgDj
+                /nmv+0f0FX9VvZ42t7KyKi+uj8m4f6tB96Qj0Hb1rgYLiI6z9mtYY5dRspWtNPtZk6nq88h/iJxmn1PQ
+                y7B+0Uqj6K6/zflf5bvprq2kya34hXRY47zTdKslYKsSMjXDDrk44H863rHTNF8J2MpFx9lgkb5nuJuM
+                9B1702z1O+0xRb+IbuKe5nnWO0aFcGRSBklewBzzW1LbW9zjz4IpdpyPMQNg/jTeupOKry0p6qm10d1L
+                re9lfXvscTo2lW97rltd6aJZY7a4eW51F18sTHtGq/xD3rvKOwHQAYAHailfSxy4rFSxEk30Vl/w4UUU
+                UjlA5x8oyewrhdd1GCXWpJzOqwW6eUwYdG6n/PtXdHGOc474Nec63ZrJqt/E0PmRPKGIVtpB7EHt6fjW
+                GKa9lyvqzfDfGafhUxRai4guFk8+MswD5DH73Hvg4rZXW5bbVbq11GB4IA4+zXGz906kd2/vZzxXErYW
+                k91Dpr5jjH7yGPzGV42AyW3DknNdF9tuNJ0eMXF/LmPZGZThsknAOG471z0cTCkuV3b6fob1qMpS5lY6
+                oXELYxNHk9BuFSVzcgmu0S1lW2mkYlVlkQI6f7QKj/JroIIzFbxxsxZkUKWPVsd666dWNRc0TjnBwdmS
+                UUUVoSFRNbxvKsjqrMpypYZ2n29Kloo6gcwdGhs9G1u21C++zWV3cecJl4KKcZDE+9c9YaXpV94jSwh1
+                GXVtJtbMndI4ZIXPGAw4HFeiyRRzRtHLGskbdUcZB/CuY8X6WF0IGztQtrHOkl1b2yhPMiH3unWm+x7e
+                BxspT9nKTTlpfSy0Sv3v8y3YXkul38WlXswmtpx/oF4SP3gH/LNz/eHY963wcHIryu/1DS0L6XoFxIml
+                3ciNJPKrNHZsOQVJ5BP5V3mh6lLOZNPvGBvrZQXIHEqH7sq+zfzqk9HYzzHBShFVbWb3VrfO3Ts1312Y
+                bf7GupZwG+zztzgDCH+ma6awuVmhUbsnGcn+L6VmzRJNC0cgyrDBFUtCmltnazmJDQsQhPVlJ/pWVGr7
+                Crb7Mvz7HnN+0jd7r8jqqB1pAwYZByD3pR1r2TEKo6nOkVtznj5z9B1q8a5fXpRMy2kWPMumGQxx8vrX
+                Ni63sqTfXp6l04800iDSIzczS6pJ9+UkRD+6laNzcQ2dtJcXEixwxKWdm7AU+ONYkVFAAUAce1R3VpBf
+                WzW9zGJImIJU98EEfqK82lTcI8t/+H6lOcZ1Ly2/Q881Ga8bWItRj1BbHVjGZXSRv3awk/u4mHUsep+t
+                WLXVLTxe8FvOJNL1qBy0Vxbpncw64bH6Vs614VuL7XBq+nX62V20XlSsYg+R0yv9044qs/h7UtLvYjoa
+                wGFbX7PJLcOcxktuZwO5P9K1dr6H0McVhp0lytKdtOnL5O6s12Wul9nvraRoMdpdyahc3b6hfOoT7RMo
+                yo9FHRfwrbqpplkNO06C1EjS+WgBdurHuTVuld2sfP16sqlRuUr9F6dNOnoFFFIzKoyzBVHJJ6CgxF59
+                KM847iuZlvp9aeR7C9jitojhWVj85JAGcYOOuKboeqyG/wDJklM1tckfZZvM3qxOcFT3UgZwcFSMUoNy
+                1UXbv0/z/ArkdrnUVyfifTrKS+FxMricx7N0blTgZKj2ye/vVrxL4gOnRC0tc/bJmCRPtBTd3H1x+FYW
+                k/aINbe4v3NytrHJuhL71VmOBkkZP8WPSonKPwy7/l/WvQ2pQavI07HwdptzBb3UrXiTQsWjkjmKkEqA
+                cn+LrjNU9a8LWvnE3lzPc2EjKpt5Wz5bDkOD9fXvS6JYXkGqW7WlxcvbmUs6srBFjznHPGAOAB3p3iXT
+                bm51uaYzTwI0QERjUkOBg8noCPmHPqKyfI6PNFbaXtr6/eUud1bPr0uaF7bS6daQi33tOyny0kYFhjBB
+                3d66NAVRVPUDBrg9cnWSW0WAsIzarFGJScb9xzkjPODWz4f1t3b+zboNLcxtt8yMZRV52hj68H9KqHLG
+                T5dvwJqxbim9WjpepAHU9BSkEHBBBrk/EmqXDXz6daxZjhUNcuZPLAyNwy3ZAMsxHPGBVaG9n0dIbxLy
+                K5tXYK3zEK6kBgyliSeDmt5Jxu2tFu/P8zFRvsdpRTUljmQPFIsiMAVZehB9KdQSFVtQsk1Gwms5JJI0
+                lXaWibDD6GrNFBUZOMlKO6OO1PStRtNJk0bRdMslsJItrSyzAMCerEHqapXWsRWd3psGnJJqN9p0QjuJ
+                LZcoYgMOpPr3A9RXWa1pA1qzW1a7mgjLZkERx5i/3SfSprDSrHTLYW9naxwx9wo+97n1NDtc9SGOpqkn
+                UXNK701V76NyfW66K3mWLeUT28cyghJFDrnrg9M+9UNWjMapqESBpoeOTj5f8mtJVC9BihlV0ZHGUYFW
+                B7g1NSPtION/Q8yE+SV0WNKuPOj4Aw3zcHOD6VpDrXLaHJ9iuJrNtqlHyqp/drqFIYAjoRmu7B1va0k3
+                uOrHlm0hlwxSByBk4xiuStFivdZnnLFzbDy1GeAa39am8i280nCorE/lWJoEbDTFnk/1kzM7fngfyrnx
+                UuetGHbX/IqFlCUvkalFFFZmIUYHoKKKACiiigAqrqUixadOzg4K7fuFuTwMgdqfd3cFlAZrh9qDgcZJ
+                PoB3rmda8UWzxJb2d3MfPTdiGJxIQCMgHHBxnjvT0UW2VCLk7I5OPxANMt7uVM2UFyWWBvJ3MX27TtA6
+                KCOM+ua5HStWfSy7eS87YBjRpMIrfxEjrn6Vp+IrqYwQw3QAlaR3AIAY56sQDlc9gaztE0o6zqQtBJ5f
+                7t3LYz91Sa5ld2pxPusowVGWCnVrp2bu/SP4m9F4stLgpcX8UouIwUSJFBhCkYOB13fU1paL4j0SzF3i
+                TbbGBhIXQgr/AHVRR3/l+NcH9luSuRby9P8AnmRVvUNMGn2mnzeczm8g80qVxtwSMe/SiMWnzW0XTp2N
+                cRkGCqTShNpyfr8u53Fv4x03UNRs4I727htlVGSKOE7nkPRC2cKPWptW8Y22l6jKn2u7mgMrJcWvlZMc
+                gOBhum3PYV55o4C61Y4H/LxH0/3hWprjPJ4l1MkgsbuQcL1+Y9q+gyDLKGYxqUql1ZaNPU+R4pof2NKl
+                Kk3Jyve/l2sdNq3iTS7q3sPNMexEyxiDBt56oU6HNU4fFdpCvn20EsNygZY4kULCRxjzOpY+49KqwWmh
+                WOn7dY+2nUXO428IH7pT03Z6EjnFN2+GLyGSGEX1pdOSYpJnBiX0DH0PrXtU+HcApuU1OUVp5eulrr0P
+                lXmmIatHlUnr5/5FK/1X+0rciWFI5mkLSFCSsnpkGtK01nztIs7Vw92tqVWePaA6KCSNuevHHHUVg3dn
+                cWFy1vdRNFMn3kYfr7j3qzpE1wklxDHEH8wKy4wGO0g8Z7/0zWud5XQw+Vt4e/LF3te6131d3Zb7/gLL
+                cZVq41Ks9Xp9x7RoM0M2g2ZgbciJ5Z+UqAR1x7Vo1x2ia81tc/Z7mdzayu7xiWM+Yg7Z9j6V1sM8dwm+
+                Jwy4zx2r4eNuWy/q257dRNSdySiiimQFFFFABRRRQBkagUs9VtboId048gnsTXVWjE26gjBU7cfSue1a
+                ESadI45eL51H0rR0SczxLKTkyRq5GeAe9PBtxxEl31Np+9BS+RR8SyNFBOwAbcyIAx45qW1jMVpEjfeC
+                DP1qt4lDXAVImUq0yHrwcA1fHSs564id91b/ADHLSlFebCiiirMAooooAKKKKadndAcL4pmuf7ZVVine
+                STasUSyELsHUrjofX1rE8Rz6ro+nvHHeQfaBIVuUjHEXGQUPfAyDmu18R6e58rU7SZILm1BO9lyCD/Uc
+                /nXM2Wn6j4uguJNSlsY/m8nZbx7X2NgB8Z6k45+tc/1eMpt2vJ7X7f16ndh6vI4ya91br/P1OD8OaKmt
+                6m9tJdeSChkaVl3En3rvtB8I2/h/UodVXV4JtgZfJ2EE5GKxvhlC9t4/NtKpUxxyowYc8cV61NqFnc2X
+                2mzkRold0yq9XHGPzrvwlGLheS1ufTZ1mNalVVCi/wB3KK0VrWd/L9RYktUESC0ty20EZQZI9a4PXvDV
+                r4jvId2oQ2i2sZRVCZ3ZYnPFYHiDWb6D4mRSiV/9FlWJEVjjaMAj8e9etwz21o95JcOgtrePc3HCAE5r
+                pUo1eaLWzPMqU6+W+zrQldzV15eWt779jxjUfDcPh3WtG8m9F0LidT8q424YVd0qVYfiBqUpiWRke7ZN
+                38LDcQf071t/ESSObxH4ZmhwY5CGUgYyC64rlhqUWk+NNRuZ7YXMRup0ePOCVYkHB9cZr1uHIXliYRV9
+                Njy+KcTUrYfB1qstXzXfz8iW38H6/rNrFqUEYuIruIXCSlsk55Kn39K1dJ8F6jpstzcapZA27afM2SAQ
+                rbOFPofesiVtZsLeL+ytQvZtL2/uJY2O1F/usB90j0pLWfxTqbtBDd3jKwO93dgirjJLHpjFfTTeKnB2
+                qRUPmmv8mfHJ0I1LqDuGpXEl14L8PmV97x+dF5p5YqpAAJNc+CQD15GOvStvWNVtpLCz0exXda2O4eeR
+                jz3blmA7CsQAkhVGSTgDuT7e9d+EglRfOrJtv5Nv9DjxEnKreL10++x1XhqbVb+yuLee/ChGUW5YZ39v
+                mPYD1610Wky6oPEUenzeaFtnxKin5W4PVjyQB/L3rOGkXPhO3S/tks7lIiIpftKZaSU4LDA6bTg5rqNE
+                tr29vE1m7ulZpY8+Wq8ZI569ua/JcZTpPFSnTgou7em1v+D5H2tKU40kpO+n4nS0UUVLMgooooAKKKKA
+                GyDdE4GOVPX6VT8OTrNa2+052PtOO/c1ezjn0rJ8OsY7y6jZQiLc7hn3zUxT9vC3n+j/AENo60pL0J9Z
+                bZ9kAA+aZR/46avDp+NUdaQt9kI/hmUn/vk1eHSso83t538hz/hR+YtFFFbmAUUUUAFFFKOopq19QMvU
+                NVtII5YpsEFSvI3KfwHJ/CvPEgXTLuJ7uC3ubrzWcSPmODLLlHVj0YAg49APep7ia9tpLyG5EcEzBhHI
+                luzmABiQ3G7B9TgZFMtv+QSpja4vFuLktJKEz5atHsDuB07cdq5/aVHJJLVPS2nr5fgdKp8qfZoyr3Sv
+                FWmeIrm9sILwzOB/pMeJGYMo5yB1PJqGH/hNreDyIrbU0h3F9ggONx6npVvxo89p4l+xpcSqLextlOxy
+                BuC4zjtXP/bbv/n8uP8Av63+NfZYbheWIpRrKq1fXb/gmr42+rWoTw8ZuKSu99NujLE+j+Jru8a7m07U
+                XuGbcZPJbOavyN44lSWN7fVCkoxIvkthh6Hiss3F9tLfa7ghQCT5rcA9O9M+23f/AD93H/f1v8a1XB76
+                V/w/4I5eIDdubCx021/4BrW+neKL/V9MN/Y38kdvKioZISAiBhx06VNr2g6tJ4h1N4tKu/Le6kZSIyQQ
+                T1BHasvTrq5fVLJXuZmBuIwQ0hOfmFN16/vYvEeqJHeXCqLuXAEhwPmNYVFPhufNFqo6nfS1jSknxh7l
+                lSVLtre/3GnY23ivTIpY7G21GBZfvhIzg/UEYp7r4xmgeGddVljddrKyHBHpwOlY+nQ+INVjmkspL2aO
+                Bd0jK7EL7fU+lUf7T1D/AJ/rofWU1hLimbfPLDx16m8OAp6044rbp2/E1v8AhHta/wCgVef9+TU1v4X1
+                uaeAR6bdrJ5qkNjyyuD1BPcVh/2nqH/P9c/9/TXQeBb+7k8b6ak93K6O7KA7k8lTiqnxbXrxdHkUebS6
+                b0uZVOAPqsHiHWvyK9rb21N7UpJb/VktjEYdWaIjaFwssh6SsDwOnI6122nX1vbWtvYnas0aBTtH7tj/
+                ALJ7iuNjQpb3VgvmiW1dXQBCRKFJLMmepJOTz2qvPqUsemrLElrJIgLtLAxJdSuFUkjC57Drkivk/bOE
+                5X+Jd+vY5Y0lKK10PUqKit9/2aLzAQ+xcg9QcdDUtdD0epyBRRRQAUUUUAI33TVLTI86heuOcOu72q9j
+                PHrWfpjK1/eIM8yLn9altKrTtvd/+ks3p/w5/L8xviRTbNHLGo2RSpkE+oxWljFVvEcKT2t0r8KoDE+m
+                BS2L+ZYW7Zz8gGfpxSn/ALxO/X/hhPWkvJsoat4l0zRZIo7y42tICQqqWbH0FZkPj3Trq+gt7a1u3jlk
+                EfnsoVVY9P17VL4m0q6fULDW7D7L9osgY3FwBtZD6k+9YWk+Ho764ghk8RwzGOb7bPY2wBAk3ZyG9Acc
+                dq+kweEwU8MqlS7dtdXo9eiXpq31PMqVK6qWjt/XX7z0KignJye9FfPHaFBOASeABk0UyXPlN0AKkEk4
+                wCMZoV+gHKawI5btrqFlKgYc+RuaROoVc9ea2LISDwzGbm1gtZJFI8u3XCDecA/XBB/OuZZmur6fy7GW
+                9sl3BptzKCVH8PzDaB1PY+/So9Cubq+mjjsbjUG8nEwEskbIAc7SdwBx1Ax6Vjh5uEnKpd3106anRVjH
+                RROS8X3keoeKtQlh5SJxbhh32ALmrfhTQdM1iKeW/vJYvLbaI4wBnI4JJPrWjeaJoerPiHNncYdhdWyH
+                7NI2eQ459xlT71yF9Yz6dePbXKBZV7jlWB7qehB9a/Tctx1HG4VYehNxlFJeZ8ri8PUw9b21WN1I7zxN
+                pOlpokk8V2wkt7VIVRI1xIVPU47mvOv611Ol+E5tRsEuxf2iRvgiNpDnryDx8pAqbxdokGl2avZzW4tD
+                dMYoUYlgpUYJ49Qe/et8FWhQqfV1Pmbf3GWJg6y9q1y2RzWmf8hay/6+I/8A0IVF4i/5GbVf+vuX/wBC
+                NS6Z/wAhay/6+I//AEIVeu9EutY8Ua4LZQfJmmmIz1Ac8fWvA4yi5Sopef6H3Hh3VhSeInN2Vl+Z6R8M
+                dPmtPCe+WYxGV/OCqAcoRwf515L4isnsPEV/A64xMzL7qTkH8jXt3hG9tLXwhpa3AZJ1tVQ5jOR146V5
+                r4z0e71TxDrWpwLttbZFZeDlgABxx25/KvlcTTtQgor+rH0mT4uUcxrSq6KV9em6S/M4itHQL5tM8Rab
+                eKEPlXCE7+m0nB/Q1UtLS4v7qO1tI/MnlOEHbPuew9zXa2XhvR9KXbqaf2hclfnYqwtoT6ZH3iDwSSBz
+                XDTVmpHu5tmGHw9KVKpduSei/rQ9Eltjd6LdWscFtcPCXWJLjIRypyCSORwe1c9pUQk1CK5vAssW9XVj
+                Eq+W3OdwHGB2JpuqxX4mEk97fQLOu7ZbSKEJUcAADOMdearM6RXVqrWJhtZFV/tMRYLnBzuHdSOg6cGt
+                cRU55c0Ftrqt9nv/AME/N6S5dH18z0POec5zzRUNoipbRqj+ZHtG1weGHqPapq1krNnKFFFFEdwMvWde
+                stCSB7wv++bZGkalmc9Tj8OaZpHibTNdmkhsXmMka7nWWJkxz2yOazvF1ysRspxrlpppgk8wCaMs0hIw
+                PcD1q/oI1aQTXOqPpsokA8iay/iHfcT17Yr1XhqKwSqvWT63a69nGz7uz0MFOTquPQ2cZPFZfh6NZLi5
+                kzuV7o8e2M1ozP5cEjkkbVJyPpVTQEHlW0o2/OxJx3PIz+leKryrxS6a/kjsi7U5PvY1dXQNGBtB3qyk
+                H6VhaC7fZGhaQP5LFBjtiuqukL27hcbsZBNclah7TX5IsfuruPzF9mHX+tbYxOFaM3s9Ag7wcfmWNbtN
+                NutMkOqg/ZIMSyHcRgD1x1HtXJaTd6QniGN/DVjeGHBin8uALCc8hmJ5HYZHGK74hWGGUMp6hhkH6ivP
+                fEq36JP/AGp4mjtcvmGzslxux90FQQeRXuZTJTjKi29dErtrX+6k/XdHBiEk1O35fmzsdH1GW/t3F0lt
+                FdxtiSGCbzQg/hJOO4rRrF8MWdpBodtJb6etk08ayyRDOQxHcnmtqvKxcIQrSUFZf166fN+p0QbcVcK5
+                PxJqN3Jqa6XaWwmATMqqQHYngDntXWElQSO1cJe3bWnjGa4XZtVlExZwNg/vc9+2K460rQSls3/w50UI
+                3lfsbGg36wCTT3glj+ZpCXG1YmJ5jYdsdux7VfTULOS5mjhkhiuUXYWYBc46YP8AEOv0rF8V6hcrZWs1
+                qsbW7Hcr8HIYc89Bj1NczNaxQGFbe4IZ3ET7iCfLP3mxjPArKdV07U1r/wAD5FRp+0vJux01lok32a7u
+                AIoJAT5McgG1j/e3ehPp2rndQsxqnhmcMYpLvTlNxAtuv/LMcPGM8453An3xXS3emy6rp1itybmPap4B
+                /dgIMq5Hbd+hrL0syvqd41rZTxwS2JiaR+PLYggZz2Jx9MV3YSrLCYulOira6vuvMiovbUJxmzgrbV9T
+                tkEVrfTRR5yqR4xn16d66Gy0LxFr1zaQaqbxbOYvid1BMbKpPTjANctcW89lcNBOjRzRnBVhz9fcHseh
+                ro4fHOoRxKrW1qzBQCdrc/8Aj1fqGJpznFSwsVr1/wAj46jOMZONdvToUZLN7HW9KjktTbsWh3AqRvbe
+                AT/Ku28Ewm58UeK4AcGSR13Yzj941cVNrFxrfiDT57hY12TRKqRggAbx6mtrRvF1n4U8W+IJbpJZfOuH
+                VVjHTDknOa+Z4ik6Tw7q6O0v0Ps+Fqcq9HFxw6u2o2+89e0vTI9Os/IEjSkjDM3esHVdKSx0LxLcRzM/
+                2i2lGw9Fwh6fnXNt8WdFdyzabffN1Icf41BcfErStQ0250q2sL/zbxXijBAb5mBHY5xXzjxFFrli/Q9a
+                OV5jGXNODSbV9u9+5z/h2yfTvDX24SQRT35IPnrjECkAqOM/MSAcdhXZXOhzS6XZXC7LmUsnnQxKNhBH
+                JDdgODz2rCvoJLXS9BtLi2lZYLQxSBRuzL1IX1x1JFbenaYNOtLqWzkm3vbiVkD7UVXBDcHgsAp5+lcP
+                slKpKFRXUbfK5z4/FVK1Z1VL4m/u6fgaj6xY2s8KTyxlUz5k0eDHD25OeM1DrOp281sbaNRLESpMiZK9
+                fujHVvb3riUggu4fNvHEp+YGSXlo+MZHqSME46Z7V1HgmW4XTN80pktEQ75ZWz5bgcBWP3gRzntxWMJu
+                rel3OKdL2dpbjvD+oyWmoQaPd27xM8Z2A4OHU+vbjtXW15/NKbnxhZXY+SFZXMTBslicYz7HpXfjpTot
+                crindImumpJvqhaztU1iHSEikuEldJZREPKQsQT0yBWjWH4mGqR6b5+j3UNvco4YrLgLMP7nPGf8K7sL
+                TjUqxjLZv0/Gzsc8m1FtGDfo0/imfU9ITTdXLQi1mtZpQpiZc9Prnmug8L6XdaRoy2t2EEpdpNkbZWPc
+                c7F9h0rlIdLhu5beLxF4cuBeTEIL62I5PXJA4HA685r0ONQkaov3UAUZ9uK9bM5qnRhh4u6+/bbW7Xfo
+                n3OegnKTk/6v5Gbr8rR6Y6o+xpf3Y98mtjRYfIQRED93Go46fWsO8ZbrX7W2Ch1twZJDngccfWuqtFxA
+                pPVvmrwcJDnryktlp/X9dDvm7QUfmTnkY9q5jxBBLDEs0JOYWBwRww75rp6p31uZ42BGY2XDAdcV24ui
+                qtNrqTCfJK5mQzLcwB1KkMOSpyAa5Xxa0elva3FnBBHqV3MsBv5Uz5SdOvatjTXNrdy6fKY4ud0KKMEj
+                6Ve1DTrbVLGazul3QzAK4HcZqcsxSp1VOautmvz9e9uosTS3S67HN6Dqk8PiebQ7nVxqn7jzY5FXJRu4
+                ZhxjHSuuBBGRXn8tpqNpaTmzW28NaXasVJLjzLnb05966/Q9VGtaPbX4gaESrkK3txwe9d+aYdNKtTtb
+                RO1t7eWiva9le3c5qMn8DNE5xwcH1rkNdVLHxJHczLIljcYNxImBjHGD+Jrr6gu7OG9gaGZFZG65Hf1r
+                xXFNWZ1Qm4u5gJNot41voyL5doQY4F3lWLYOR/u4z171Vbw5ptvHkYmkZXFqI2I3rjnce7dfyqC88NX9
+                tdW62twsdtG/mh4o+jDplcc/rWZBcyI82mz3wtBa3JG05Mlz/GCGHCrk5/CuVzs26kdf0/U3UE1+7kdB
+                Pq76na/2ck8VnK6ZDKBJvQDlQD0Pbn8Ks+GZ0hiuxKqnzIVht1f7twEUjI9RnjHtXP2+lDXrjyWkHnwJ
+                mPyxsWHI/wBYSeZGI4GOBVKRDHqM8AMt7HaRbo3iTYVlU42Z6hm6CtqeLdoVJR20Xz/4A/Yq7inbY1bl
+                dF121QX8DWsyjakZHzpz/A/8OO6npxmsLUvh5dwEyWN7FcwnG0yLs7f3vuk+wrRsdQkubq1s71Im8x8R
+                5yhQMSFy3VzuBDDrkV02q6vHpen2VlDfiyuEBjVHUOZiO4UduvzHHvXu5fm2KoQbpy07efp/kediMFTq
+                2VSJ5pa+Gtbt9UtHGlXUsaXEZeSNQyoAw6kVFq3hnXb7X9Qmi0q5SOS4dxJKAi4Lcck16LIdSOpS3a31
+                pOv2ZWgkkYbW+bBUjgHGCelSNPqE0uJHtI4NheTydh/UdcdaMyx1TMeX28bct7W8/v7Hdk2Ink8pvD2f
+                NbfXb7jhdL+Gmp3crC8mihSMjcsQ8xiPr0B+tdhpmjaD4edYC7x3kibWVXzKee7jgA8cCtLSr9NQ0m7s
+                nnmul2o6JEcyqD169eR1Ga53ULuSza703T0QTwsd0kyiUx9GbqMKcFRnnJPFedanRSlFffudmLzXGY73
+                aktOy0X9etzpNevLeewsZobZhJAXzEo5hVlKlm9AOv5Vm6dfnTdOWwuZkupWh+XJCokRzknuR16c1zyM
+                0l7CJo7i1lug7XDT8lCoxsY9SRnI6DBq9Now8P8A2cM8bTSL5aGVg6Sr6ZHMeM9emDjNcdTEzblUhHol
+                917fqc3sUrJvQ0hpGk3jhbhhBJGm+4jDE4Q4wVbt0Gfar0txptj5mktAJrM/8fKqSSu4ZVVHtx09q5HU
+                L27jiFqsqXP2+VUPlggoW4JJxyMDritq18MahcXEjXssckNwAZXYZ3YAHT6AcjHQVkqzkv3S1X9ag6cU
+                +ab0G6LHbah4kjlsVmbTrUb4Wlb+IZU4/qK7eqtjYQWFssEKKFUDouOatV0qMYxstzCpPnYE4GTxXFeL
+                71Jb60hmDzaPbzAaksAJdWIyoIHJBz2rotb1mz0a0D3UzI0p2RLGu52b2XvXKaFNqFpqU95pUn9r2N1K
+                q3QkOyeFunzewGa9nK6E4f7S1otr6Jt9nsn28zhr1E2qfff/AIYteB2WWfUGsrm8bSYXEVtBNnAzyevP
+                HSuxkkWGNpGHyqCTinng4HSsfW5JZmi06EjdMd0hz91P8ivOzHGe0lKso2vouvlr592dWGo2tD7yXw9A
+                9wZLt85nkyuP4V5rq0XaqqOwxWfpsAjX5AAqDZj6VojrV4Kj7Kkr7supLmk2FNZd6kZxkYp1Fdj10IOU
+                1uylVo51i3S27BlwcFl7irltOLiFZN2WIy3se9at7AJYmfnco7d/auUSKfSb/wAzk2cpzIv9w+tePiKf
+                1epzL4Zb/wCZtD95Hk6rb/IZ4h0q2mVdTmtpb2S0UmO1X7rntkd+a5yTU9S0PV7a4vb5Lq6ugEk06BSI
+                reMd+OAR/Su/3LKjeWwPuK5XU9CvLaST+w44rVr5j9t1CVtxhXHRQf8APNe7luLhUh7CtqrWV9rdfTvo
+                rt6HDXpyesN/6+/5nUW9zBdwrPbTJNA4+SRDkNUtcT4e1FdMt5UtmVfDunKyzXlwxZriYnlk/HNdnFKk
+                8EU0Z3RyoHQ+oPQ1w4zCzw9VrVq+j/Gz87dNzWnNTjdDjuwdpAbHBPQGvP8AU/DOq2Vk97cXNrPKku8t
+                GCMlhtLEdgB2r0GkZFdCjgMpGCD0Ncc/eS5jRNrY4rRNM0yy1bSZ7G/AWWGR5hLlsvwAqnOI+e3esjXI
+                0s/E0S3Fq03nzMIz5mwHfzkHOONoHXvXQ3XhSGykuL6C5EVssRAtzHuAPfJ6lfbtVP7Np9zci2YPPNDt
+                LKGdhC5GQM5wp74+lctepok4+lvx/Q6aNl7yl6iy6Lqe7T9Ss7SKPZwlufmMQViwYkdSWOOO1UPtJvLz
+                yryBY7hNsUy7cGUSPwR3AIDgg9xXVWtxc2FuUgh8wKdyqxOQfbPb2rH0zw/q95rbapquy02kGKNRuLkZ
+                2k/QkmoVOFRx5U1bW1nuV7VK97M0pPEOhwTNb27iRbfKoIkyqv2jJPRj2+hp0XiDSZSsd0yw3BbZLGV/
+                dxPjO3f0PHT1rMOja1byTtbtBLFv8za6lnfJ+ZsE9fYUj6RrV5GFl8lLaRuU2mOQrx83ByD7d66JVa/t
+                ORx0fX+vyMowpuN3LUy74R2l/wCXbIsjQ77aCOPKbOQ4LH+6q5Pqau2+iarLqN7f3tuhZov3gKkLPvAD
+                Yz0ICL19at6n4f1O1v49S0oR3c2d0scg2cldpYfUVoT6ldzaftu7ZkZyA/lBmZvyHArGVJQclN3v/XQt
+                VE3FrSxzdrBHqXiEwW9tsuY8CaQsHIUc5YjgDgLjrWpqukWGoa9ez32oARCy4t432sGXk/N0K9PlHrzV
+                VTp9ozRRLJC9yCMN5kaynrgscDNWrbwkt1d22oNdIYSvzW4j+XHopzxz1PelQqvWKjr5/wDBuOrb4ubT
+                pYy9K0C+vUN7ZTRIu5VjkmZiQE6EAfqD9K9BhEiwRrKytIFAYouAT7DtSoiRjCIqjGMKMCnV0xhCK03/
+                AK/rY5pSctwqO4uIrW3knmdUjjUszMccAUruEHPGe56Vxl9cP4h8Q3fhvVYJrS18k7I2YAzHPEiH25rv
+                wmGdWblNaLV+nkur/rQynKy06lTUdWPiG+04xW02lalExksvt8eIrkHqMgZHtW/4b0e+s9Q1TUdS+zrc
+                XrqRFbZ2IoGOvqe9YP2O9sfEOj6d4gnmurO2kzp9zEgOZOyyHrnFd8XVVBOFHSvSzGqqNKNCjblafnpz
+                bJuz83fZmFKDc3KW6/y/r5EN5dfY7aScj5UXJqtpFmZpjfSIwmnUAgtnC1A4bVdQ28/YY+MEY3nPfvXT
+                2tqIRuJBPbH8NfO4eLxFXma0j+ffsehK9OPL1f8AViyqqihVGAKUdaKB1r2TEKKKKACs3UrFJYH6eWyk
+                Mh6EVpUhAIwRkVE4KaswTtqcVBcSaZfpbXefKcfu5c5H49MVtkLJGVOCrrj6g0/U9Mjnt3jkjEkL9iOl
+                YVtJd6Q32SfMttnEU7dvRf515DhLDStL4enl6/odDtVV18X5mHeeGbXRrb7RPPeXmmWztNDpo6byc845
+                Iz61BFq2uaRf2v2gtPdai/myWCx5NvEBxsHY4zx7V3ilZUDY4Yd+4rC1TRJIhfXmjJHHqmoMqSXEr/cX
+                oSM57dq+iwuYqu/Z4izv1dvx7a6t7uyR506PKrw0t/X9dCc+J9M/sOTV1mZraNzGw2ENvzjbj1rUtpxc
+                2sU4RkEihgrjBGfUV5x9hjn1L+wob+O1sdIja4klmi/4+Zx1Y5xkdK3bDxxaW+hWV3rc4juLguqhFJL7
+                TgsB6VGLy1cieHTbb262avHZW2Tb7Cp4i75Z/wBNb/odcQGUqwBU8EEZBqC0sbSwjdLS3jhV3LvsH3mP
+                Un1qG51a1t9Lm1ASebbxKGYxkN16Djv7Vat5fPtopgMCRA4B9DzXjyo1Ix5pJpbf8A6bpklFFFZjCj3o
+                ooV3oAUdOlFFAFe9sbXUbcQXkKzRBw4VuzDofqKmRBGioowqjAHoKdVbUVuG0+ZLScQXToRC5AOXxwAD
+                1NaU4uckvxAs1yWv32pz+JrPQ9PuvsKyx+bLcbclueAvvx0961vDWrNrOixTzYF3GTDdIBjZKvDcduar
+                +I/Dh1nyLm1uTa6hbNmGcZyPb6V3YSNPDYtwxFla6vuk+jt1RhVvOleBk+NGWG60aXUhPcaUoaO9S3JB
+                8w8ByB26j6ml8M6VDq2jFLxbh7S2vTJp8kpKTKgPy89dtaOi6Hq8GqtqWsasbmbyTCsUYGzG7OTwK6Ft
+                qnzDkkDrXXVx6o0lQhJNq3vLbdt2XfW1+q6EU6XPL2sla/RitjBJ2jvz0rElvH1G+W1tshQP3kin7oqS
+                9mvrpvs1oHCH78u0YA9K1tM0lLWJYUUqvVmPVz714F54iSX2er7/APAPSilSXNLfsWLDTxHEgcEKFxg9
+                W9z71p0dBiivWp04048sTBtt3YUDrRQOtWIKKKKACiiigAqhf2SSozhQc/eB6fWr9FTOCmrME7anHtFe
+                2FyrRZktM5dCckZ6mrtrqFveEiFslfvA9R+Fbdxb+aNyfK47jv7VgXujSRs81pi2uGAHmDpXjyw1WhJu
+                Osf62NueNR+9o/63Gatoena3Ekd/biTYcqwO1h+Irn9T0+/0nW5tWs9OhvbRbEW8cXG6Mj271srq1xas
+                I7+1cL0EsfzBvrWpFNFMoaKQNn+6eR+HUV34TM5QXItVa3K79d+um3Qwq4TXmt80cBZWsts+iaBbXEsN
+                xdO2oXpQbcLjIWvQshRyQB29qYsESyeYI18zGN+Pmx6Z64pzruXHvVYzF/WpJpWfX1b/AKS9CKVNU1ZH
+                HPr93N49jtlunj02FTDMnQB1UsxP09al8MeLBq51O6unjtrK3KmJ5PkwrEgbvyH51TuvB2pSaXa2f2yO
+                SeS+ee6nztJRhj/gXHFQ3mh3v9keK0jtiY5poxbwKB/q0bt+Fe66WAr01C6vaMb6ae9Zv1ad/RHInXT5
+                vNv8NF8n+J3jXECFg8yKVXewLdF9fpUJvLSeZrWK7ga5Vd3lLIC3Tjj0riIjPreo6zqEdpeQw/2Wtun2
+                iIoXbvj8qdp2niyv/CVzbWkkTlXW4cIT0UY3Ht1Irz1ltKF3OeqXlvy81n+Rr7dtqy/q9joIfEdvZeH0
+                1LWJ7aP940bi2fzPmBxtAHJPcgVBFquzxDeSpe3F1BNYLeQWpUKqoowSuecnB4rDg0PVE0xGtrPzJ9O1
+                WW4hgkIDTKx6gngYrfWy1PUdU0TWprSCzlh81Lm2aQs2xhheRwfWuidDC03OTkmnzJ6r1Stq9bLUUak5
+                padv+CZ8Piu+3afqM2nRxaLfssccgctIjHjLDHAz2rl7uRYRfPNdXUniO0vzJBbEkCRARjC8jGM8+1b+
+                ieG0uLu90++lvRbWN35kduSRHIp5H4ZPY12psrU3X2o20P2gLtEuwbwv90N1xWs8ZhcFUtTj92l1e6Tv
+                e90/e76EqlUqq8nt3/rvsYmj6dNFrlxqluQljqEKzyxN94TnrXRUySSK3TfK6RJ6scVmy6nNOwWwhMil
+                yryNjC+4r5zE4tVZ3nva2m+n9bndRoO3u7Fy6voLIBp2wp6Y65+lUCt7qNzzmKyPbOGb0/WrFpo0k0nm
+                3j/apc8buQtb0NkoGZRuOcgf3awp0Ktf4tI/1v8A8A15o037ur/rYg0+yVFV2UYX7uB19z71pUUV60IR
+                grRMm23dhRRRViCgdaKB1oAKKWkxQAUUYoxQAUUYoxQAUjKGGGGRS4oxSaT0YFCSwJ4Qgg9cise70AK0
+                jwNLBI7hiyngn0rp8UjKGGGUEe4rnrYWnVVmi4zlHZnIxyarCSJxFcRoeCgwx+pp0Wu2zM4mjlg293U4
+                P6V00lnDIMFSPoaqS6UZsiR1kU9mXNcH1KvT/hyv66lKcH8UfuKUd3bTf6q4jfHPBx/OplIbO0g464NQ
+                SaFA+7/QhknPHHPrVR/DSIzSK92gJyQrDil+/i3eF79tP0/UaVJ9WvkafzH1o59+ayJPD7kDy769U553
+                NnIoj8PyAnzL69b02nGKm9X+T8ULkp/zfgarFVxvKjPTJqKW6toFzLPEi+pYVUi8OxNmRvtMpIxmQ9RV
+                qHQoE2qLMcnq3OPeq/fylpC3q/8AgDtSS3ZTm122QL5Kyz5OBsHA/GkaXUZz+7jWCN+rt1H071tR6SYf
+                9U8cfOfkTFXI7KGPopP1NWsJWqfFK3pp+txOcF8MfvObs/Dwc7rmSW5kLhsscAGtyPT8fKxAXHYVeVAo
+                wqgfQUuK66GDp0tVuTKpKW7GoiooVRgU6jFGK6kktEQFFGKMUwCijFGKACgdaMUvegD/2Q==
+</property>
+        </structure>
+    </list-property>
+</report>

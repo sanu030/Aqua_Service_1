@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report1" pageWidth="1000" pageHeight="842" columnWidth="960" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="025d8b45-a451-4c80-b2d7-0df63c3ef3b1">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="locId" class="java.lang.String"/>
+	<parameter name="fromDate" class="java.lang.String"/>
+	<parameter name="toDate" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+    inf.CS_CCN AS ConnectionNo,
+    inf.CS_COD_DWZID2 AS Binder,
+    inf.CS_COD_DWZID3 AS Folio,
+    current_date() cdate,
+   (select LOC_NAME from tb_wt_location al where al.loc_id=inf.loc_id) ward,
+    met.MM_MTRNO AS MeterNo,
+    CONCAT_WS(',',
+            adr.CS_ADDRESS_LINE1,
+            adr.CS_ADDRESS_LINE2,
+            adr.CS_ADDRESS_LINE3,
+            adr.CS_ADDRESS_LINE4) AS Address
+FROM
+    tb_wt_csmr_info inf,
+    TB_WT_METER_MAS met,
+    tb_wt_csmr_add adr
+WHERE
+    CS_CCNSTATUS NOT LIKE '%CX%'
+        AND SLUM_N_NSLUM = 3636
+        AND CS_METEREDCCN = 3651
+        AND inf.CS_METER_ID = met.METER_ID
+        AND inf.cs_id = adr.cs_id and
+        inf.Cs_Ccn  is not null and
+       inf.loc_id = $P{locId} and
+        inf.CREATED_DATE between $P{fromDate} and $P{toDate}
+order by inf.CS_COD_DWZID2,inf.CS_COD_DWZID3]]>
+	</queryString>
+	<field name="ConnectionNo" class="java.lang.String"/>
+	<field name="Binder" class="java.lang.Long"/>
+	<field name="Folio" class="java.lang.Long"/>
+	<field name="cdate" class="java.sql.Date"/>
+	<field name="ward" class="java.lang.String"/>
+	<field name="MeterNo" class="java.lang.String"/>
+	<field name="Address" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="50" splitType="Stretch">
+			<staticText>
+				<reportElement x="404" y="25" width="165" height="20" uuid="7f8e1611-7fd0-4f0a-b39e-78761316970b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Meter Connection QR Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="296" y="2" width="370" height="20" uuid="fa6c92dd-ceb1-4798-a545-8d0012c47bed"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Brihanmumbai Municipal Corporation (BMC)]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="30" y="24" width="156" height="20" uuid="9a4e7167-93ce-4ab4-8899-ed680ad1a802"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Ward:"+$F{ward}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="739" y="27" width="36" height="20" uuid="815af9ed-b6f0-472e-8d92-6f07ffb49c53"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date:"]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+				<reportElement x="777" y="27" width="100" height="20" uuid="5c04807d-d360-43c0-aada-b55553b55adc"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cdate}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="39" splitType="Stretch">
+			<line>
+				<reportElement x="838" y="0" width="1" height="39" uuid="2f518574-c3ea-4223-8477-de69eacddf00"/>
+			</line>
+			<line>
+				<reportElement x="0" y="1" width="960" height="1" uuid="6c44ca88-6334-44c7-9f10-530754d28ff7"/>
+			</line>
+			<staticText>
+				<reportElement x="111" y="9" width="87" height="20" uuid="c8560b5e-171a-450d-88ca-f927cb7be00f"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Connection No.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="859" y="4" width="100" height="20" uuid="b5ea7289-f73c-44d9-b4f9-e24a08d2dd43"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[QR Code]]></text>
+			</staticText>
+			<line>
+				<reportElement x="243" y="0" width="1" height="39" uuid="6837473f-7c76-4fe9-8da6-9f72710c21ac"/>
+			</line>
+			<line>
+				<reportElement x="61" y="0" width="1" height="39" uuid="0039bb02-8154-4459-abaa-027b6db64930"/>
+			</line>
+			<line>
+				<reportElement x="327" y="0" width="1" height="39" uuid="b555a65c-c3c4-4f3e-ba6f-ec8067f8a3ec"/>
+			</line>
+			<line>
+				<reportElement x="409" y="0" width="1" height="39" uuid="96c5db70-3c3a-491c-ba86-eec7e2aed67f"/>
+			</line>
+			<line>
+				<reportElement x="540" y="0" width="1" height="39" uuid="bac1f29b-9c97-41c8-9134-27761aab1c8d"/>
+			</line>
+			<staticText>
+				<reportElement x="249" y="8" width="75" height="20" uuid="d0e2ead8-be23-4bab-b11f-cdd7f54f93cc"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Binder]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="331" y="8" width="75" height="20" uuid="a5f5e443-a5ca-4456-a921-d4fb6c7cd90b"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Folio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="439" y="9" width="75" height="20" uuid="788ea91f-ed52-491d-b67d-1ab9f35b728a"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Meter No.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="648" y="8" width="75" height="20" uuid="edc2b9c3-3c50-48a2-bb77-ce85c33da339"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Full Address]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="7" width="59" height="20" uuid="1e407cd4-5428-4330-b29f-1825577d0f07"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Sr No.]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="58" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="1" width="960" height="1" uuid="2b0f331b-5c2b-4e2f-8493-0e0f887b007e"/>
+			</line>
+			<line>
+				<reportElement x="-1" y="50" width="961" height="1" uuid="de7c6156-1119-4739-ad8d-6c46cff31786"/>
+			</line>
+			<line>
+				<reportElement x="838" y="1" width="1" height="49" uuid="b25f05d0-d690-4573-8951-2b841c84044e"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="66" y="5" width="172" height="20" uuid="dea6a977-d53b-41eb-b246-1f431ca25c4e"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{ConnectionNo}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="887" y="3" width="45" height="43" uuid="9f4169a4-d2ac-4fd2-8030-fc460d79ac72"/>
+				<imageExpression><![CDATA[com.google.zxing.client.j2se.MatrixToImageWriter.toBufferedImage(
+    new com.google.zxing.qrcode.QRCodeWriter().encode(
+       $F{ConnectionNo},
+        com.google.zxing.BarcodeFormat.QR_CODE, 300, 300
+    )
+)]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="243" y="1" width="1" height="49" uuid="f002743d-5bca-4470-a975-beba0c5578fd"/>
+			</line>
+			<line>
+				<reportElement x="61" y="2" width="1" height="49" uuid="01465dd4-fea8-44ba-bd49-9e14107189b8"/>
+			</line>
+			<line>
+				<reportElement x="327" y="2" width="1" height="49" uuid="ffb9a1ca-7ea6-4a7c-8be9-8c46a89ec2ca"/>
+			</line>
+			<line>
+				<reportElement x="409" y="1" width="1" height="51" uuid="509a1aa8-1560-44f4-a690-351644552524"/>
+			</line>
+			<line>
+				<reportElement x="540" y="1" width="1" height="51" uuid="9725871c-6783-4e0c-9eda-d2c4a50fc9bf"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="250" y="6" width="74" height="20" uuid="b9a8b096-2bc0-42e8-b85d-9122316f0c80"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{Binder}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="332" y="5" width="74" height="20" uuid="74688926-8bb9-44b9-a00d-a261322c659e"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{Folio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="410" y="5" width="130" height="20" uuid="8748e739-be44-4407-9a1e-0c96d794ee57"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{MeterNo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="544" y="4" width="292" height="43" uuid="f8d65fc0-3493-44a6-b350-349415d7a727"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{Address}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="10" y="5" width="48" height="20" uuid="e16ffead-a647-4a8c-9074-f0a58ef7b98f"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

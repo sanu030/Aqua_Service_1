@@ -1,0 +1,1127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="comments">Copyright (c) 2008 &lt;&lt;Your Company Name here>></property>
+    <property name="createdBy">Eclipse BIRT Designer Version 4.6.0.v201606072122</property>
+    <text-property name="title">Online New Water Connection Application</text-property>
+    <list-property name="propertyBindings">
+        <structure>
+            <property name="name">queryText</property>
+            <property name="id">5</property>
+        </structure>
+        <structure>
+            <property name="name">queryTimeOut</property>
+            <property name="id">5</property>
+        </structure>
+        <structure>
+            <property name="name">rowFetchSize</property>
+            <property name="id">5</property>
+        </structure>
+    </list-property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="layoutPreference">fixed layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="New BIRT JDBC Data Source(3)" id="4">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://192.168.100.16:3306/aqua_16</property>
+            <property name="odaUser">dev</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">RGV2IzEyMzQ1</encrypted-property>
+            <property name="odaJndiName">java:/MySqlDS</property>
+            <property name="OdaConnProfileName">New BIRT JDBC Data Source(3)</property>
+            <property name="OdaConnProfileStorePath">Aqua_16.cps</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="main_ds" id="5">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">applications</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">applications</text-property>
+                    <text-property name="heading">applications</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">pform_issued</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">pform_issued</text-property>
+                    <text-property name="heading">pform_issued</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">citizen_applied</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">citizen_applied</text-property>
+                    <text-property name="heading">citizen_applied</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">citizen_rejected</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">citizen_rejected</text-property>
+                    <text-property name="heading">citizen_rejected</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Application_In_Process</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">Application_In_Process</text-property>
+                    <text-property name="heading">Application_In_Process</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">todays_date</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">todays_date</text-property>
+                    <text-property name="heading">todays_date</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">loginname</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">loginname</text-property>
+                    <text-property name="heading">loginname</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">applications</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">pform_issued</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">citizen_applied</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">citizen_rejected</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">Application_In_Process</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">todays_date</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">loginname</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">applications</property>
+                    <property name="nativeName">applications</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">pform_issued</property>
+                    <property name="nativeName">pform_issued</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">citizen_applied</property>
+                    <property name="nativeName">citizen_applied</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">citizen_rejected</property>
+                    <property name="nativeName">citizen_rejected</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">Application_In_Process</property>
+                    <property name="nativeName">Application_In_Process</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">todays_date</property>
+                    <property name="nativeName">todays_date</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">loginname</property>
+                    <property name="nativeName">loginname</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select 'New Water Application' applications,
+sum(case when (select count(1) from tb_wt_pform5 where idnno=a.APM_APPLICATION_ID and issue_dt is not null)>0 then 1 end) pform_issued,
+sum(case when (select count(1) from tb_workflow_action where DECISION='SUBMITTED'and APM_APPLICATION_ID=a.APM_APPLICATION_ID)>0 then 1 end) citizen_applied,
+sum(case when (select count(1) from tb_workflow_request where LAST_DECISION='REJECTED'and APM_APPLICATION_ID=a.APM_APPLICATION_ID)>0 then 1 end) citizen_rejected,
+sum(case when (select count(1) from tb_workflow_action where DECISION='SUBMITTED'and APM_APPLICATION_ID=a.APM_APPLICATION_ID)>0 then 1 end) -
+sum(case when (select count(1) from tb_workflow_request where LAST_DECISION='REJECTED'and APM_APPLICATION_ID=a.APM_APPLICATION_ID)>0 then 1 end) -
+sum(case when (select count(1) from tb_wt_pform5 where idnno=a.APM_APPLICATION_ID and issue_dt is not null)>0 then 1 end) Application_In_Process,/*
+sum(case when name in ('Water Process Approval','P-Form Issue Authority','Checklist Verification NEw','Checklist Verification','Challan Verification',
+'Upload Site Map','HCB Check List Verification','Process One','Process Three','Process Four','Process Five','Slum JEWW Scrutiny','Ms Remark') then 1 end) Application_In_Process,*/
+date_format(NOW(),'%d-%m-%Y') todays_date,
+(select EMPLOGINNAME from employee where empid=1) loginname
+from
+(select `b`.`taskId` AS `taskId`,
+group_concat((case when (`b`.`name` = 'applicationId') then `b`.`value` end),'' separator ',') AS `APM_APPLICATION_ID`,
+group_concat((case when (`b`.`name` = 'referenceId') then `b`.`value` end),'' separator ',') AS `REFERENCE_ID`,
+group_concat((case when (`b`.`name` = 'workflowId') then `b`.`value` end),'' separator ',') AS `workflowId` from `taskvariableimpl` `b`
+where ((`b`.`name` = 'applicationId') or (`b`.`name` = 'referenceId') or (`b`.`name` = 'workflowId'))
+group by `b`.`taskId`) a,task b,tb_cfc_application_mst c,tb_location_mas d
+where -- a.APM_APPLICATION_ID in (120012800008,120020400001,120012400003,120031200001,120040100002) and
+a.taskId=b.id and b.status='ready' and 
+c.IDN_LOC_ID=d.loc_id and
+a.APM_APPLICATION_ID=c.APM_APPLICATION_ID
+and sm_service_id in (2,7,22) -- and d.loc_id=10]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_NAME_ENG</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>1000</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LOC_NAME_ENG</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LOC_NAME_ENG</design:label>
+            <design:formattingHints>
+              <design:displaySize>1000</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>sm_service_name</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>200</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>sm_service_name</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>sm_service_name</design:label>
+            <design:formattingHints>
+              <design:displaySize>200</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>pform_issued</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>23</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>pform_issued</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>pform_issued</design:label>
+            <design:formattingHints>
+              <design:displaySize>24</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>citizen_applied</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>23</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>citizen_applied</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>citizen_applied</design:label>
+            <design:formattingHints>
+              <design:displaySize>24</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>Application_In_Process</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>23</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>Application_In_Process</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>Application_In_Process</design:label>
+            <design:formattingHints>
+              <design:displaySize>24</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>todays_date</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>10</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>todays_date</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>todays_date</design:label>
+            <design:formattingHints>
+              <design:displaySize>10</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>loginname</design:name>
+              <design:position>7</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>loginname</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>loginname</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="main_ds1_old" id="182">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">sm_service_name</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">sm_service_name</text-property>
+                    <text-property name="heading">sm_service_name</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">pform_issued</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">pform_issued</text-property>
+                    <text-property name="heading">pform_issued</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">citizen_applied</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">citizen_applied</text-property>
+                    <text-property name="heading">citizen_applied</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Application_In_Process</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">Application_In_Process</text-property>
+                    <text-property name="heading">Application_In_Process</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">todays_date</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">todays_date</text-property>
+                    <text-property name="heading">todays_date</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">sm_service_name</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">pform_issued</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">citizen_applied</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">Application_In_Process</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">todays_date</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">sm_service_name</property>
+                    <property name="nativeName">sm_service_name</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">pform_issued</property>
+                    <property name="nativeName">pform_issued</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">citizen_applied</property>
+                    <property name="nativeName">citizen_applied</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">Application_In_Process</property>
+                    <property name="nativeName">Application_In_Process</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">todays_date</property>
+                    <property name="nativeName">todays_date</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select 
+(select sm_service_name from tb_services_mst where SM_SERVICE_ID=c.SM_SERVICE_ID) sm_service_name,
+sum(case when (select count(1) from tb_wt_pform5 where idnno=a.APM_APPLICATION_ID and issue_dt is not null)>0 then 1 end) pform_issued,
+sum(case when (select count(1) from tb_workflow_action where DECISION='SUBMITTED'and APM_APPLICATION_ID=a.APM_APPLICATION_ID)>0 then 1 end) citizen_applied,
+sum(case when name in ('Water Process Approval','P-Form Issue Authority','Checklist Verification NEw','Checklist Verification','Challan Verification','Upload Site Map','HCB Check List Verification','Process One','Process Three','Process Four','Process Five','Slum JEWW Scrutiny','Ms Remark') then 1 end) Application_In_Process,
+date_format(NOW(),'%d-%m-%Y') todays_date
+/*(select EMPLOGINNAME from employee where empid=1) loginname*/
+from
+(select `b`.`taskId` AS `taskId`,
+group_concat((case when (`b`.`name` = 'applicationId') then `b`.`value` end),'' separator ',') AS `APM_APPLICATION_ID`,
+group_concat((case when (`b`.`name` = 'referenceId') then `b`.`value` end),'' separator ',') AS `REFERENCE_ID`,
+group_concat((case when (`b`.`name` = 'workflowId') then `b`.`value` end),'' separator ',') AS `workflowId` from `taskvariableimpl` `b`
+where ((`b`.`name` = 'applicationId') or (`b`.`name` = 'referenceId') or (`b`.`name` = 'workflowId'))
+group by `b`.`taskId`) a,task b,tb_cfc_application_mst c,tb_location_mas d
+where -- a.APM_APPLICATION_ID in (120012800008,120020400001,120012400003,120031200001,120040100002) and
+a.taskId=b.id and b.status='ready' and 
+c.IDN_LOC_ID=d.loc_id and a.APM_APPLICATION_ID=c.APM_APPLICATION_ID
+and sm_service_id in (2,7,22) -- and d.loc_id=10
+group by SM_SERVICE_ID
+]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_NAME_ENG</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>1000</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LOC_NAME_ENG</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LOC_NAME_ENG</design:label>
+            <design:formattingHints>
+              <design:displaySize>1000</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>sm_service_name</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>200</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>sm_service_name</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>sm_service_name</design:label>
+            <design:formattingHints>
+              <design:displaySize>200</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>pform_issued</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>23</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>pform_issued</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>pform_issued</design:label>
+            <design:formattingHints>
+              <design:displaySize>24</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>citizen_applied</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>23</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>citizen_applied</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>citizen_applied</design:label>
+            <design:formattingHints>
+              <design:displaySize>24</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>Application_In_Process</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>23</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>Application_In_Process</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>Application_In_Process</design:label>
+            <design:formattingHints>
+              <design:displaySize>24</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>todays_date</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>10</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>todays_date</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>todays_date</design:label>
+            <design:formattingHints>
+              <design:displaySize>10</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>loginname</design:name>
+              <design:position>7</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>loginname</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>loginname</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">a4</property>
+            <property name="orientation">portrait</property>
+            <property name="height">230mm</property>
+            <property name="width">240mm</property>
+            <property name="headerHeight">1.2in</property>
+            <page-header>
+                <grid id="96">
+                    <property name="dataSet">main_ds</property>
+                    <list-property name="boundDataColumns">
+                        <structure>
+                            <property name="name">applications</property>
+                            <text-property name="displayName">applications</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["applications"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">pform_issued</property>
+                            <text-property name="displayName">pform_issued</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["pform_issued"]</expression>
+                            <property name="dataType">decimal</property>
+                        </structure>
+                        <structure>
+                            <property name="name">citizen_applied</property>
+                            <text-property name="displayName">citizen_applied</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["citizen_applied"]</expression>
+                            <property name="dataType">decimal</property>
+                        </structure>
+                        <structure>
+                            <property name="name">citizen_rejected</property>
+                            <text-property name="displayName">citizen_rejected</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["citizen_rejected"]</expression>
+                            <property name="dataType">decimal</property>
+                        </structure>
+                        <structure>
+                            <property name="name">Application_In_Process</property>
+                            <text-property name="displayName">Application_In_Process</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["Application_In_Process"]</expression>
+                            <property name="dataType">decimal</property>
+                        </structure>
+                        <structure>
+                            <property name="name">todays_date</property>
+                            <text-property name="displayName">todays_date</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["todays_date"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">loginname</property>
+                            <text-property name="displayName">loginname</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["loginname"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">Column Binding</property>
+                            <expression name="expression" type="javascript">dataSetRow["todays_date"]</expression>
+                            <property name="dataType">string</property>
+                            <property name="allowExport">true</property>
+                        </structure>
+                    </list-property>
+                    <column id="97"/>
+                    <row id="98">
+                        <cell id="99">
+                            <label id="100">
+                                <property name="fontFamily">"@Arial Unicode MS"</property>
+                                <property name="fontSize">12pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">"Brihanmumbai Municipal Corporation (BMC)"</text-property>
+                            </label>
+                        </cell>
+                    </row>
+                    <row id="244">
+                        <cell id="245">
+                            <label id="246">
+                                <property name="fontFamily">"@Arial Unicode MS"</property>
+                                <property name="fontSize">11pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Hydraulic Engineers Department </text-property>
+                            </label>
+                        </cell>
+                    </row>
+                    <row id="101">
+                        <cell id="102">
+                            <label id="103">
+                                <property name="fontFamily">"@Arial Unicode MS"</property>
+                                <property name="fontSize">11pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Online New Water Connection Application Dashboard </text-property>
+                            </label>
+                        </cell>
+                    </row>
+                    <row id="247">
+                        <cell id="248">
+                            <property name="textAlign">center</property>
+                            <grid id="249">
+                                <property name="fontFamily">"@Arial Unicode MS"</property>
+                                <property name="width">4.135416666666667in</property>
+                                <column id="250">
+                                    <property name="width">1in</property>
+                                </column>
+                                <column id="251">
+                                    <property name="textAlign">center</property>
+                                    <property name="width">1in</property>
+                                </column>
+                                <column id="261">
+                                    <property name="width">1in</property>
+                                </column>
+                                <column id="252">
+                                    <property name="width">1.1354166666666667in</property>
+                                </column>
+                                <row id="253">
+                                    <cell id="254">
+                                        <label id="259">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">From Date:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="255">
+                                        <text id="257">
+                                            <property name="textAlign">right</property>
+                                            <property name="contentType">auto</property>
+                                            <text-property name="content"><![CDATA[15.01.2020  To]]></text-property>
+                                        </text>
+                                    </cell>
+                                    <cell id="260">
+                                        <label id="262">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">As On Date:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="256">
+                                        <data id="258">
+                                            <property name="textAlign">left</property>
+                                            <property name="resultSetColumn">Column Binding</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <grid id="145">
+                    <column id="146"/>
+                    <column id="147">
+                        <property name="fontFamily">"@Arial Unicode MS"</property>
+                        <property name="fontWeight">bold</property>
+                    </column>
+                    <column id="148"/>
+                    <row id="149">
+                        <cell id="150"/>
+                        <cell id="151">
+                            <grid id="152">
+                                <column id="153"/>
+                                <column id="154">
+                                    <property name="width">0.15in</property>
+                                </column>
+                                <column id="155"/>
+                                <row id="156">
+                                    <cell id="157">
+                                        <auto-text id="158">
+                                            <property name="textAlign">right</property>
+                                            <property name="type">page-number</property>
+                                        </auto-text>
+                                    </cell>
+                                    <cell id="159">
+                                        <text id="160">
+                                            <property name="contentType">plain</property>
+                                            <text-property name="content"><![CDATA[/]]></text-property>
+                                        </text>
+                                    </cell>
+                                    <cell id="161">
+                                        <auto-text id="162">
+                                            <property name="type">total-page</property>
+                                        </auto-text>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                        <cell id="163"/>
+                    </row>
+                </grid>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="183">
+            <property name="dataSet">main_ds</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">applications</property>
+                    <text-property name="displayName">applications</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["applications"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">pform_issued</property>
+                    <text-property name="displayName">pform_issued</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["pform_issued"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">citizen_applied</property>
+                    <text-property name="displayName">citizen_applied</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["citizen_applied"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">citizen_rejected</property>
+                    <text-property name="displayName">citizen_rejected</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["citizen_rejected"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">Application_In_Process</property>
+                    <text-property name="displayName">Application_In_Process</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Application_In_Process"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">todays_date</property>
+                    <text-property name="displayName">todays_date</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["todays_date"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">loginname</property>
+                    <text-property name="displayName">loginname</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["loginname"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <column id="232"/>
+            <column id="238">
+                <property name="width">1in</property>
+            </column>
+            <column id="224"/>
+            <column id="225"/>
+            <column id="226"/>
+            <column id="243"/>
+            <header>
+                <row id="184">
+                    <property name="fontFamily">"Verdana"</property>
+                    <property name="fontWeight">bold</property>
+                    <property name="verticalAlign">middle</property>
+                    <cell id="229">
+                        <property name="backgroundColor">#E2E2E2</property>
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="12">
+                            <text-property name="text">Service Name</text-property>
+                        </label>
+                    </cell>
+                    <cell id="235">
+                        <property name="backgroundColor">#E2E2E2</property>
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="239">
+                            <text-property name="text">Time under RTS</text-property>
+                        </label>
+                    </cell>
+                    <cell id="189">
+                        <property name="backgroundColor">#E2E2E2</property>
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="190">
+                            <text-property name="text">Applications Received (Number )</text-property>
+                        </label>
+                    </cell>
+                    <cell id="191">
+                        <property name="backgroundColor">#E2E2E2</property>
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="192">
+                            <text-property name="text">Applications Rejected (Number )</text-property>
+                        </label>
+                    </cell>
+                    <cell id="193">
+                        <property name="backgroundColor">#E2E2E2</property>
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="194">
+                            <text-property name="text">Application under process (Number )</text-property>
+                        </label>
+                    </cell>
+                    <cell id="241">
+                        <property name="backgroundColor">#E2E2E2</property>
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="188">
+                            <text-property name="text">Permission Form issued (Number )</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <detail>
+                <row id="199">
+                    <property name="fontFamily">"Verdana"</property>
+                    <property name="textAlign">center</property>
+                    <property name="verticalAlign">middle</property>
+                    <cell id="230">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="234">
+                            <text-property name="text">New Water Connection</text-property>
+                        </label>
+                    </cell>
+                    <cell id="236">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <label id="240">
+                            <text-property name="text">15 Days</text-property>
+                        </label>
+                    </cell>
+                    <cell id="204">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="205">
+                            <property name="resultSetColumn">citizen_applied</property>
+                        </data>
+                    </cell>
+                    <cell id="206">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="207">
+                            <property name="resultSetColumn">citizen_rejected</property>
+                        </data>
+                    </cell>
+                    <cell id="208">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="209">
+                            <property name="resultSetColumn">Application_In_Process</property>
+                        </data>
+                    </cell>
+                    <cell id="242">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">1px</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">1px</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">1px</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">1px</property>
+                        <data id="203">
+                            <property name="resultSetColumn">pform_issued</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+        </table>
+    </body>
+</report>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Pending_Bills_Reason_allBinder_new_subreport2" pageWidth="100" pageHeight="20" columnWidth="100" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="e2296327-b1ca-4ac4-b5de-edfbcca693d7">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="cycle_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fy_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="ward_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="user_id" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[".\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fq_id" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select LOC_NAME_ENG,sum(live_count) live_count,sum(cut_count) cut_count
+from
+
+(select rpb.LOC_NAME_ENG,count(distinct cm.cs_id) live_count,0 cut_count from tb_wt_csmr_info cm,tb_rep_pending_bill rpb
+where rpb.CS_ID= cm.cs_id and cm.CS_CCNSTATUS not like '%CX%' and
+rpb.LOC_NAME_ENG =(select al.LOC_NAME_ENG from tb_location_mas al where loc_id=$P{ward_id} limit 1) and
+SUBSTRING_index(rpb.cycle_name,'-',1)=$P{cycle_id} and
+rpb.fyear in (select concat(substr(afy.FA_FROMDATE, 1, 4),'-',substr(afy.FA_TODATE, 1, 4))
+from TB_FINANCIALYEAR as afy where FA_YEARID=$P{fy_id})
+group by rpb.LOC_NAME_ENG
+
+union all
+
+select rpb.LOC_NAME_ENG,0 live_count,count(distinct cm.cs_id) cut_count
+from tb_wt_csmr_info cm, tb_rep_pending_bill rpb,tb_wt_ccn_cutoff tb3
+where
+rpb.CS_ID= cm.cs_id and
+tb3.CUT_CCN_ID =cm.cs_id and
+cm.CUT_STATUS='C' and
+tb3.CUT_STATUS='C' and
+cm.CS_CCNSTATUS not like '%CX%' and
+rpb.LOC_NAME_ENG =(select al.LOC_NAME_ENG from tb_location_mas al where loc_id=$P{ward_id} limit 1) and
+SUBSTRING_index(rpb.cycle_name,'-',1)=$P{cycle_id} and
+rpb.fyear in (select concat(substr(afy.FA_FROMDATE, 1, 4),'-',substr(afy.FA_TODATE, 1, 4))
+from TB_FINANCIALYEAR as afy where FA_YEARID=$P{fy_id})
+group by rpb.LOC_NAME_ENG
+) tb1
+group by tb1.LOC_NAME_ENG]]>
+	</queryString>
+	<field name="LOC_NAME_ENG" class="java.lang.String"/>
+	<field name="live_count" class="java.math.BigDecimal"/>
+	<field name="cut_count" class="java.math.BigDecimal"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="18" uuid="1349df64-482d-462d-884d-6f81bd92e29a"/>
+				<textFieldExpression><![CDATA[$F{cut_count}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

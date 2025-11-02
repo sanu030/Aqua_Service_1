@@ -1,0 +1,1199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Aqua_Collection_r" pageWidth="650" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="590" leftMargin="30" rightMargin="30" topMargin="40" bottomMargin="20" isFloatColumnFooter="true" uuid="f35fc244-552c-49c6-970f-b4dcdcf87f52">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="117"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="sReportSourcePath" class="java.lang.String">
+		<defaultValueExpression><![CDATA[".\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="RECEIPT_NO" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mcgm_logo" class="java.lang.String"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[".\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SERVICE_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select a.*,
+case when rm_date <= '2022-04-28' then 'BRINHANMUMBAI MAHANAGARPALIKA' else 'BRIHANMUMBAI MUNICIPAL CORPORATION' end place,
+case when rm_date <= '2022-04-28' then 'FOR BRINHANMUMBAI MAHANAGARPALIKA' else 'FOR BRIHANMUMBAI MUNICIPAL CORPORATION' end place_1,
+case when rm_date <= '2022-04-28' then 'Regd. Office : MCGM, Head Office, Mahapalika Marg Fort, Mumbai 400001' else 'Regd. Office : BMC, Head Office, Mahapalika Marg Fort, Mumbai 400001' end place_2 from
+(select distinct * from (
+select  rm.SM_SERVICE_ID,`APM_LNAME`,`APM_FNAME`,`APM_MNAME`,
+case when rm.SM_SERVICE_ID=3 then (select plum_lic_no from tb_wt_plum_mas where APM_APPLICATION_ID=pla.APM_APPLICATION_ID)
+     when rm.SM_SERVICE_ID=5 then (select (select plum_lic_no from tb_wt_plum_mas where PLUM_ID=x.PLUM_ID)
+       from tb_wt_plumrenewal_reg x where APM_APPLICATION_ID=pla.APM_APPLICATION_ID)
+       when rm.SM_SERVICE_ID=21 then (select (select plum_lic_no from tb_wt_plum_mas where PLUM_ID=x.PLUM_ID)
+       from tb_wt_plumrenewal_reg x where APM_APPLICATION_ID=pla.APM_APPLICATION_ID)
+	   when rm.SM_SERVICE_ID=44 then (select (select plum_lic_no from tb_wt_plum_mas where PLUM_ID=x.PLUM_ID)
+       from tb_wt_cons_renewal x where APM_APPLICATION_ID=pla.APM_APPLICATION_ID)
+	   when rm.SM_SERVICE_ID=43 then (select (select plum_lic_no from tb_wt_plum_mas where PLUM_ID=x.PLUM_ID)
+       from tb_wt_cons_mas x where APM_APPLICATION_ID=pla.APM_APPLICATION_ID)
+     when rm.SM_SERVICE_ID=6 then (select (select plum_lic_no from tb_wt_plum_mas where PLUM_ID=x.PLUM_ID)
+      from tb_wt_plum_mas_dup x where APM_APPLICATION_ID=pla.APM_APPLICATION_ID) end licence_no,
+'' as ABM_PL_FY_DISPLAYS,
+pcd.LOI_AMOUNT,pla.REF_NO,
+(select tax_desc from tb_tax_mas where tax_id=LOI_CHRGID) tax_desc,
+number_to_string(RM_AMOUNT) word_amount,
+concat(pc.LOI_NO,' / ',date_format(pc.created_date, '%d-%m-%Y')) Invoice,
+date_format(pc.created_date, '%d-%m-%Y') challan_date,
+(select ACCT_FICO_CODE from tb_tax_mas where tax_id=LOI_CHRGID) GL_CODE,
+pla.APM_APPLICATION_ID,pc.LOI_NO,
+(select APA_AREANM from tb_cfc_application_address where APM_APPLICATION_ID=pla.APM_APPLICATION_ID) PLUM_ADD2,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID = 2) AS DEPARTMENT2,
+date_format(pla.APM_APPLICATION_DATE,'%d-%m-%Y') createddatetime,RM_RCPTNO,case when rm.FIELD_ID in (1,46)
+then date_format(rm.RM_DATE,'%d-%m-%Y %H:%i:%S') else date_format(rm.CREATED_DATE,'%d-%m-%Y %H:%i:%S') end as RM_DATE,
+       (select T.DP_DEPTDESC
+          from tb_department t
+         WHERE T.DP_DEPTID = 2
+          ) AS DEPARTMENT,date_format(now(), '%d-%m-%Y') todays_date,
+RM_DEMAND,RM_AMOUNT,(select cc_name from abm_collection_center where cc_id=rm.cc_id) cc_name,
+(select emploginname from employee where empid=rm.CREATED_BY) created_by
+, (select CASE WHEN MAX(CASE WHEN md.CPD_FEEMODE IN (SELECT CPD_ID FROM tb_comparam_det WHERE CPD_VALUE IN ('D', 'Q', 'P') AND CPM_ID = (SELECT CPM_ID FROM tb_comparam_mas WHERE CPM_PREFIX = 'PAY' )
+ ) THEN 1 ELSE 0 END) = 1 THEN 'T' ELSE 'F' END AS note FROM tb_receipt_mode md WHERE md.RM_RCPTID =rm.RM_RCPTID) payNote
+
+from tb_loi_mas              pc,
+     tb_loi_det              pcd,
+     tb_cfc_application_mst  pla,
+     tb_receipt_mas          rm
+ where pc.LOI_ID = pcd.LOI_ID
+   and pc.LOI_REF_ID = pla.APM_APPLICATION_ID
+   and (pla.APM_APPLICATION_ID = 0 or RM_RCPTNO=$P{RECEIPT_NO})
+   and rm.APM_APPLICATION_ID=pla.APM_APPLICATION_ID
+   and rm.SM_SERVICE_ID=$P{SERVICE_ID}
+   ) z order by GL_CODE asc
+   ) a]]>
+	</queryString>
+	<field name="SM_SERVICE_ID" class="java.lang.Long"/>
+	<field name="APM_LNAME" class="java.lang.String"/>
+	<field name="APM_FNAME" class="java.lang.String"/>
+	<field name="APM_MNAME" class="java.lang.String"/>
+	<field name="licence_no" class="java.lang.String"/>
+	<field name="ABM_PL_FY_DISPLAYS" class="java.lang.String"/>
+	<field name="LOI_AMOUNT" class="java.math.BigDecimal"/>
+	<field name="REF_NO" class="java.lang.String"/>
+	<field name="tax_desc" class="java.lang.String"/>
+	<field name="word_amount" class="java.lang.String"/>
+	<field name="Invoice" class="java.lang.String"/>
+	<field name="challan_date" class="java.lang.String"/>
+	<field name="GL_CODE" class="java.lang.Long"/>
+	<field name="APM_APPLICATION_ID" class="java.lang.Long"/>
+	<field name="LOI_NO" class="java.lang.String"/>
+	<field name="PLUM_ADD2" class="java.lang.String"/>
+	<field name="DEPARTMENT2" class="java.lang.String"/>
+	<field name="createddatetime" class="java.lang.String"/>
+	<field name="RM_RCPTNO" class="java.lang.String"/>
+	<field name="RM_DATE" class="java.lang.String"/>
+	<field name="DEPARTMENT" class="java.lang.String"/>
+	<field name="todays_date" class="java.lang.String"/>
+	<field name="RM_DEMAND" class="java.math.BigDecimal"/>
+	<field name="RM_AMOUNT" class="java.math.BigDecimal"/>
+	<field name="cc_name" class="java.lang.String"/>
+	<field name="created_by" class="java.lang.String"/>
+	<field name="payNote" class="java.lang.String"/>
+	<field name="place" class="java.lang.String"/>
+	<field name="place_1" class="java.lang.String"/>
+	<field name="place_2" class="java.lang.String"/>
+	<group name="anil" isStartNewColumn="true" isStartNewPage="true" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[]]></groupExpression>
+		<groupHeader>
+			<band height="70" splitType="Stretch">
+				<staticText>
+					<reportElement key="staticText-46" isPrintRepeatedValues="false" x="264" y="31" width="74" height="10" isPrintInFirstWholeBand="true" uuid="be73297e-e0cd-4211-b683-9b6366172228"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[COLLECTION AT ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-51" isPrintRepeatedValues="false" x="6" y="57" width="102" height="10" isPrintInFirstWholeBand="true" uuid="60d77194-9dbd-45ce-8c6d-10dfd154477a"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[Charge Name]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-53" isPrintRepeatedValues="false" x="115" y="57" width="137" height="10" isPrintInFirstWholeBand="true" uuid="ba683027-a26f-44ac-a56c-9c909d963fa9"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[Charge Amount]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-5" x="0" y="69" width="589" height="1" uuid="e6ad5993-ff5c-439d-9a9d-5492bfe79e27"/>
+					<graphicElement>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+					</graphicElement>
+				</line>
+				<staticText>
+					<reportElement key="staticText-73" x="3" y="0" width="73" height="11" uuid="a9f9ec70-5608-4114-87f0-9f338e1f2019"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[NAME]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-74" x="3" y="14" width="73" height="11" uuid="de498c55-86be-4e95-ae22-7ba7cce55ed8"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[ADDRESS]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-75" x="84" y="31" width="63" height="11" uuid="0337a3cf-6502-41b6-90d6-f9cc7e5aa356"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[STATE NAME]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-76" x="150" y="31" width="54" height="11" uuid="32e517e8-1a59-4672-be45-080797d03184"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[STATE CODE]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-77" x="406" y="31" width="40" height="11" uuid="22d3e0d5-b99c-476c-bef0-a8781dc01a28"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[PAN]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-78" x="449" y="31" width="37" height="11" uuid="c03fd053-1cf2-405e-b5ec-5d6162c8fc7a"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[GST NO.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-79" x="493" y="31" width="40" height="11" uuid="6b85ecfb-b7c8-4a0a-8fc9-5e4d13ac945d"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[UIN NO.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-80" x="2" y="31" width="74" height="11" uuid="5a15c441-5353-49f8-ab9b-d848ba1f258f"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[PLACE OF SUPPLY]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-81" x="342" y="31" width="58" height="11" uuid="6a766b59-071f-450f-b5dd-898ade9bd061"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[REGISTERED]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-15" x="0" y="13" width="589" height="1" uuid="fb935d94-f216-407f-83e8-eb958d0d0b04"/>
+				</line>
+				<line>
+					<reportElement key="line-24" x="81" y="0" width="1" height="56" uuid="61d24ef3-a3de-40bc-9110-63859b49fa60"/>
+				</line>
+				<line>
+					<reportElement key="line-40" x="0" y="0" width="1" height="69" uuid="f6ca0d7c-d562-41c8-ab66-6eb071a6d4bd"/>
+				</line>
+				<line>
+					<reportElement key="line-41" x="589" y="0" width="1" height="69" uuid="2585774d-7795-4628-98f5-e9ab9981c62b"/>
+				</line>
+				<staticText>
+					<reportElement key="staticText-97" x="84" y="43" width="63" height="10" uuid="a83d21c9-0944-4f75-8d95-ea2a7f800475"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[MAHARASHTRA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-98" x="150" y="44" width="51" height="10" uuid="51161a40-92a1-4b01-a54f-6e98d63a9c6a"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[27]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-103" x="206" y="31" width="53" height="10" uuid="fc54cbd6-c097-4387-9b40-bb1e2b0c793c"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[Binder/Folio]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-109" isPrintRepeatedValues="false" x="278" y="57" width="50" height="10" isPrintInFirstWholeBand="true" uuid="447d9dcf-2f06-4f15-9145-527c5041cd35"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[DD/Chq.Dt.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-110" isPrintRepeatedValues="false" x="343" y="57" width="49" height="10" isPrintInFirstWholeBand="true" uuid="90535011-a62b-45e7-aaae-b85ddc7ee181"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[DD/Chq.No.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-111" isPrintRepeatedValues="false" x="406" y="57" width="52" height="10" isPrintInFirstWholeBand="true" uuid="99ca118e-e3cc-4cb8-a472-a86881334d12"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[MICR Code]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-112" isPrintRepeatedValues="false" x="453" y="57" width="81" height="10" isPrintInFirstWholeBand="true" uuid="69c5ca71-b424-4779-ba0f-26235399266a"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[Cash/DD/Chq Amt.]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-53" x="0" y="29" width="589" height="1" uuid="e2f3eddd-18af-487a-9aa9-e91df9b59d1d"/>
+				</line>
+				<line>
+					<reportElement key="line-54" x="0" y="42" width="590" height="1" uuid="2f166633-87d3-4936-92a1-4a815194b152"/>
+				</line>
+				<line>
+					<reportElement key="line-55" x="0" y="55" width="589" height="1" uuid="e9753d9e-dd47-4075-8235-4a051142bfd6"/>
+				</line>
+				<line>
+					<reportElement key="line-58" x="149" y="28" width="1" height="28" uuid="68ba748f-1e7b-4d9c-a275-3675cf644335"/>
+				</line>
+				<line>
+					<reportElement key="line-59" x="205" y="28" width="1" height="28" uuid="cb48cc75-0a4d-4cbd-8ad5-4981ea6c027f"/>
+				</line>
+				<line>
+					<reportElement key="line-60" x="262" y="28" width="1" height="28" uuid="8512276f-0d2d-4f0b-b16b-f3aa4ef77770"/>
+				</line>
+				<line>
+					<reportElement key="line-61" x="340" y="28" width="1" height="28" uuid="93a137f0-3bdc-410c-80f6-d720be1b3475"/>
+				</line>
+				<line>
+					<reportElement key="line-62" x="403" y="28" width="1" height="28" uuid="870b9596-6007-479c-800e-f87c26f59370"/>
+				</line>
+				<line>
+					<reportElement key="line-63" x="447" y="28" width="1" height="28" uuid="f530a097-d630-41b0-9d9b-d44f8858d59d"/>
+				</line>
+				<line>
+					<reportElement key="line-64" x="490" y="28" width="1" height="28" uuid="dd7ee67f-e33a-44ae-b485-1a743d491081"/>
+				</line>
+				<textField isBlankWhenNull="true">
+					<reportElement key="textField" x="83" y="1" width="263" height="11" uuid="f29d8daf-f528-427b-8a43-02f5be3a7009"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{APM_FNAME}+$F{APM_MNAME}+$F{APM_LNAME}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement key="textField" x="82" y="15" width="447" height="11" uuid="caadb112-a462-47b3-b8e2-1d757e828b1c"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{PLUM_ADD2}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="263" y="42" width="75" height="14" uuid="72f009f8-d21b-4e86-a601-be0716e63348"/>
+					<textFieldExpression><![CDATA[$F{cc_name}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="437" y="-2" width="92" height="15" uuid="793c876a-7fd1-4f61-8bd0-a788f8ac0e04"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{licence_no}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="352" y="1" width="79" height="14" uuid="5ad532e1-0a4c-4129-9a7a-92cca849ebfc"/>
+					<textElement verticalAlignment="Top">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[Plumber License No:-]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-24" x="433" y="-2" width="1" height="15" uuid="a97a0a22-2460-43be-91ed-f8023e388f62"/>
+				</line>
+				<line>
+					<reportElement key="line-24" x="346" y="-1" width="1" height="15" uuid="387370d6-ed69-40d0-9f24-d5bc49ec027a"/>
+				</line>
+				<staticText>
+					<reportElement key="staticText-112" isPrintRepeatedValues="false" x="532" y="57" width="57" height="10" isPrintInFirstWholeBand="true" uuid="e30b5b35-42db-4674-8604-b9b7c24d1464"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[Transaction Id]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="143" splitType="Stretch">
+				<staticText>
+					<reportElement key="staticText-69" x="452" y="118" width="12" height="10" isPrintInFirstWholeBand="true" uuid="cc40320a-0a0f-405d-ac3d-07afd79951f8"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8" isBold="false" pdfFontName="Helvetica"/>
+					</textElement>
+					<text><![CDATA[of]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-71" x="484" y="118" width="50" height="10" uuid="d62addad-bec8-404d-969e-ad48234cae65"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[Receipts]]></text>
+				</staticText>
+				<textField isBlankWhenNull="false">
+					<reportElement key="textField" x="438" y="118" width="13" height="10" uuid="d2d14476-dc78-41b3-88d1-cb7b3e8dfc6b"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Report" isBlankWhenNull="false">
+					<reportElement key="textField" x="469" y="118" width="13" height="10" uuid="a5774a7f-6fc5-4542-b827-8bc176925e9b"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement key="line-4" isPrintRepeatedValues="false" x="0" y="1" width="589" height="1" isPrintInFirstWholeBand="true" uuid="85af9f5b-8e1d-4341-8efd-fe73011b3a92"/>
+					<graphicElement>
+						<pen lineWidth="0.5" lineStyle="Solid"/>
+					</graphicElement>
+				</line>
+				<staticText>
+					<reportElement key="staticText-83" x="1" y="17" width="101" height="10" uuid="d1b8e479-a53e-4371-b1fd-b764661fd9d1"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[AMOUNT IN WORDS]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-26" x="0" y="29" width="589" height="1" uuid="da6ebf7d-7808-49e0-8bf4-5e857eb3bddb"/>
+				</line>
+				<staticText>
+					<reportElement key="staticText-84" x="1" y="31" width="101" height="10" uuid="deb220a0-607e-4113-ad31-8857e6c6d310"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[PAYMENT DETAILS]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-27" x="0" y="43" width="589" height="1" uuid="294658b8-090e-4aea-b144-59a867ca8e25"/>
+				</line>
+				<line>
+					<reportElement key="line-28" x="106" y="15" width="1" height="39" uuid="497e1dac-52ed-4fbe-b238-989669bc5822"/>
+				</line>
+				<line>
+					<reportElement key="line-29" x="0" y="15" width="589" height="1" uuid="582a652e-c688-4f63-951c-ae421c904feb"/>
+				</line>
+				<staticText>
+					<reportElement key="staticText-85" x="2" y="54" width="141" height="10" uuid="a1cfdb01-5b39-40ac-98f5-09fc878a3ed2"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[NET AMOUNT]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-86" x="152" y="54" width="69" height="10" uuid="5c1e9167-a763-41e7-809b-416d509f87d6"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[CGST]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-87" x="235" y="54" width="56" height="10" uuid="b2d6538e-5630-4e11-8895-bec24eb17129"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[SGST]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-88" x="302" y="54" width="56" height="10" uuid="a4e5e3a8-6f2e-4113-9804-5f2e3671d5b4"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[UTGST]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-89" x="367" y="54" width="56" height="10" uuid="ffb6d028-1d47-42b2-bc61-50dbfb148b34"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[IGST]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-90" x="436" y="54" width="97" height="10" uuid="f24d63e0-abcb-474f-b230-d2f4f3134d60"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[GROSS VALUE]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-30" x="0" y="64" width="589" height="1" uuid="a89ac7b0-a449-43e0-b410-f67a0da1324b"/>
+				</line>
+				<line>
+					<reportElement key="line-31" x="0" y="76" width="589" height="1" uuid="d5f58ea2-ab4a-49ed-8294-79c4b8f0db2e"/>
+				</line>
+				<line>
+					<reportElement key="line-32" x="148" y="54" width="1" height="22" uuid="153a9006-c37b-4ff3-979c-70700fb486a1"/>
+				</line>
+				<line>
+					<reportElement key="line-33" x="230" y="52" width="1" height="25" uuid="fafa7cc4-3429-4106-9583-aa33ea06ad7c"/>
+				</line>
+				<line>
+					<reportElement key="line-34" x="298" y="43" width="1" height="34" uuid="87f7b2c3-5370-48b7-b626-145cb76c4051"/>
+				</line>
+				<line>
+					<reportElement key="line-35" x="363" y="43" width="1" height="34" uuid="7ca0b411-6f7c-4fe6-aa2c-ad10fee9d8ee"/>
+				</line>
+				<line>
+					<reportElement key="line-36" x="430" y="54" width="1" height="22" uuid="5c05434e-fcef-4210-b967-72272bfc4afa"/>
+				</line>
+				<staticText>
+					<reportElement key="staticText-91" x="3" y="77" width="146" height="10" uuid="8e65e1f8-692f-4a1d-a45c-cefd8c4036aa"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[PAN NO : AAALM0042L]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-92" x="3" y="87" width="146" height="10" uuid="6a7bc61d-accb-4f8c-b447-52f0aa489e51"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[GSTIN    : 27AAALM0042L3Z4]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-93" x="163" y="79" width="171" height="10" uuid="c975b6be-b3a2-4d7b-9ef3-ef1ce27b56ea"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[Common Seal]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-96" x="441" y="92" width="92" height="9" uuid="ccdf5c30-5ae0-40e8-a988-4a0798108a2c"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[Authorized Signatory]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-37" x="0" y="103" width="589" height="1" uuid="83891121-05f6-4389-bc4e-4495c154dd63"/>
+				</line>
+				<line>
+					<reportElement key="line-38" x="336" y="77" width="1" height="52" uuid="29677e97-7b3a-4aa3-9d54-f29696a9f91c"/>
+				</line>
+				<line>
+					<reportElement key="line-39" x="160" y="77" width="1" height="26" uuid="99a479a4-ddef-4f3c-8e49-ce6fff130a69"/>
+				</line>
+				<line>
+					<reportElement key="line-44" x="590" y="0" width="1" height="132" uuid="50a80d02-cc18-4f6d-a3fd-225f2a579d84"/>
+				</line>
+				<line>
+					<reportElement key="line-45" x="0" y="0" width="1" height="132" uuid="c38f599e-ec06-40d4-9814-0d033191056d"/>
+				</line>
+				<staticText>
+					<reportElement key="staticText-99" x="152" y="65" width="69" height="10" uuid="c219fe5f-3f7e-4b24-8e61-fa86b2e4dc4f"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[0]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-100" x="233" y="65" width="57" height="10" uuid="1365c969-561f-4a69-9fd6-e4d507221097"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[0]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-101" x="301" y="65" width="57" height="10" uuid="402d08f6-7c3e-4563-8400-d708ed14dbd8"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[0]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-102" x="368" y="65" width="55" height="10" uuid="1b2b2ee8-c558-4d56-b5be-e382e2fb162a"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[0]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-104" x="1" y="44" width="55" height="10" uuid="8955f1bc-ca93-455b-b4e0-6cb489b8d4e7"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[BANK NAME]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-105" x="300" y="44" width="38" height="10" uuid="8c99eca0-97b8-49d5-8a4b-41033aa5dcb7"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[BRANCH]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-51" x="0" y="53" width="589" height="1" uuid="62821fda-4352-4d43-9484-8e41e835e002"/>
+				</line>
+				<staticText>
+					<reportElement key="staticText-107" x="337" y="106" width="197" height="9" uuid="ff1fc8b3-79ab-484c-bae6-3b51d7f52c31"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<text><![CDATA[E&O.E]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText-108" x="1" y="119" width="333" height="10" uuid="c4e8657d-b5ff-4f8a-ac97-279ee44bd36e"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[Website : https://aquaptax.mcgm.gov.in/aqua/citizenportal/]]></text>
+				</staticText>
+				<line>
+					<reportElement key="line-52" x="0" y="130" width="589" height="1" uuid="67ffa242-54f5-46b1-9529-f3fb8968c60e"/>
+				</line>
+				<line>
+					<reportElement key="line-65" x="336" y="117" width="253" height="1" uuid="b1964fa0-bc17-4ed9-909f-fbefa0826f93"/>
+				</line>
+				<textField isBlankWhenNull="true">
+					<reportElement key="textField" x="110" y="17" width="419" height="11" uuid="cae4bf18-0b18-47ec-b7bd-fe27ea0d36d8"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement>
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{word_amount}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText-113" x="109" y="31" width="101" height="10" uuid="d6a54e64-f4fe-432b-9936-ce395b5f9dc3"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<text><![CDATA[FULL PAYMENT]]></text>
+				</staticText>
+				<textField pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField" x="154" y="2" width="53" height="11" uuid="ffb93fe7-5e2b-4531-9775-66aac006ea19"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{RM_AMOUNT}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText-114" isPrintRepeatedValues="false" x="8" y="3" width="102" height="10" isPrintInFirstWholeBand="true" uuid="5378e860-61f4-4cd4-97e7-c5848e01168c"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7" isStrikeThrough="false"/>
+					</textElement>
+					<text><![CDATA[TOTAL]]></text>
+				</staticText>
+				<textField pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField-27" x="448" y="3" width="70" height="11" uuid="c4870b54-ae5d-4c75-9bd8-d189ce25a553"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{RM_AMOUNT}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText-115" isPrintRepeatedValues="false" x="287" y="2" width="46" height="10" isPrintInFirstWholeBand="true" uuid="820857be-cc0f-4736-b760-62360e10b03b"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Verdana" size="7" isStrikeThrough="false"/>
+					</textElement>
+					<text><![CDATA[TOTAL]]></text>
+				</staticText>
+				<textField pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField-28" x="28" y="65" width="70" height="11" uuid="d29584bc-2bed-4341-a489-5e80ebf3e5f0"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{RM_AMOUNT}]]></textFieldExpression>
+				</textField>
+				<textField pattern="###0" isBlankWhenNull="true">
+					<reportElement key="textField-29" x="444" y="65" width="70" height="11" uuid="55776e24-d712-4b21-9057-f4f3e2514a68"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{RM_AMOUNT}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="false">
+					<reportElement x="341" y="88" width="100" height="13" uuid="68c06d8f-d0e2-444e-8a31-8fd90843063e"/>
+					<textElement>
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Created By:"+$F{created_by}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="342" y="79" width="192" height="10" uuid="96928ec3-1332-406b-95fd-cde7db891ef1"/>
+					<textElement textAlignment="Left">
+						<font fontName="Verdana" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{place_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="1" y="106" width="333" height="12" uuid="cbadc2dd-2d86-4cb8-be84-a6c77389c967"/>
+					<textElement>
+						<font fontName="Verdana" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{place_2}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText-108" x="2" y="131" width="498" height="10" uuid="e88e0620-fce0-46d8-871c-6d0bae547ca8">
+						<printWhenExpression><![CDATA[$F{payNote}.equals("T")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Verdana" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Note: This receipt will be effective (Valid) , subject to realisation of Cheque/DD/Pay order amount.   ]]></text>
+				</staticText>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band height="12" splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="51" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-49" isPrintRepeatedValues="false" x="347" y="2" width="67" height="10" isPrintInFirstWholeBand="true" uuid="03a01d24-6886-4136-a5ed-c3eb6a8c9ae9"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<text><![CDATA[Challan No :]]></text>
+			</staticText>
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField-26" isPrintRepeatedValues="false" mode="Opaque" x="0" y="22" width="345" height="10" isPrintInFirstWholeBand="true" forecolor="#000000" uuid="d12d3444-e42a-4b68-a6cc-31653ba8f18e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<textFieldExpression><![CDATA["HYDRAULIC ENGINEER’S DEPARTMENT"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-47" isPrintRepeatedValues="false" x="347" y="24" width="68" height="10" isPrintInFirstWholeBand="true" uuid="a3720495-ceb5-499c-b747-a97166bba517"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<text><![CDATA[Receipt Date :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-48" isPrintRepeatedValues="false" x="347" y="13" width="68" height="10" isPrintInFirstWholeBand="true" uuid="7a27efd8-1047-4e5e-87da-e086e8b34c49"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<text><![CDATA[Receipt No :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-72" x="0" y="2" width="345" height="10" uuid="32270d04-a1aa-4c4e-b3d2-60b4584c4467"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<text><![CDATA[RECEIPT VOUCHER]]></text>
+			</staticText>
+			<line>
+				<reportElement key="line-7" x="346" y="0" width="1" height="49" uuid="8654b8c8-0c1b-4fdc-bc3c-ad77b815e1d7"/>
+			</line>
+			<line>
+				<reportElement key="line-8" x="0" y="49" width="589" height="1" uuid="8051d155-577f-4b10-a6fa-3eb77a120ce3"/>
+			</line>
+			<line>
+				<reportElement key="line-9" x="0" y="1" width="589" height="1" uuid="3d677e24-9bf3-418e-a564-d53ac913a3f0"/>
+			</line>
+			<line>
+				<reportElement key="line-10" x="0" y="0" width="1" height="49" uuid="349b2f3f-6d35-4eb3-88f0-3ba2fa507ba5"/>
+			</line>
+			<line>
+				<reportElement key="line-11" x="589" y="0" width="1" height="49" uuid="c3a7d8e3-e675-490c-aa98-354121057d0d"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="415" y="23" width="118" height="11" uuid="12abe042-9856-4f07-b15a-193e2728c8f7"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RM_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="415" y="13" width="118" height="11" uuid="67b0f0e0-2023-437b-a594-9adf058ee838"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RM_RCPTNO}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField" x="415" y="2" width="117" height="11" uuid="a9fffe4b-3112-447d-bf34-66dde371a28c"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{LOI_NO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-47" isPrintRepeatedValues="false" x="350" y="34" width="68" height="10" isPrintInFirstWholeBand="true" uuid="4f39bcc5-071e-460b-b88c-2d6e555331bd"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="8"/>
+				</textElement>
+				<text><![CDATA[Application No.:_]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="418" y="31" width="115" height="18" uuid="4b577024-1827-4995-b01f-e33bd265f200"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{REF_NO}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField-26" isPrintRepeatedValues="false" mode="Opaque" x="1" y="13" width="345" height="10" isPrintInFirstWholeBand="true" forecolor="#000000" uuid="b19db523-f93f-4100-8013-f6196c1fd08e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="false" pdfFontName="Helvetica"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{place}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="14" splitType="Prevent">
+			<line>
+				<reportElement key="line-56" stretchType="RelativeToBandHeight" x="0" y="0" width="1" height="11" uuid="f7689fd9-84da-4c44-9ac5-f8e5f082e3f5"/>
+			</line>
+			<line>
+				<reportElement key="line-57" stretchType="RelativeToBandHeight" x="589" y="0" width="1" height="11" uuid="c7c973cd-a216-4b2f-b486-5e896c567014"/>
+			</line>
+			<subreport>
+				<reportElement isPrintRepeatedValues="false" x="257" y="0" width="276" height="13" uuid="bbc24cbc-ff46-4ca0-8544-4a757c70526c">
+					<printWhenExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue()==1)]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SERVICE_ID">
+					<subreportParameterExpression><![CDATA[$P{SERVICE_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="RECEIPT_NO">
+					<subreportParameterExpression><![CDATA[$P{RECEIPT_NO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Aqua_Collection_r(1)_subreport1.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement x="6" y="0" width="240" height="14" uuid="54c95859-1bc7-4975-bde5-637cdda6bce5">
+					<printWhenExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue()==1)]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SERVICE_ID">
+					<subreportParameterExpression><![CDATA[$P{SERVICE_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="RECEIPT_NO">
+					<subreportParameterExpression><![CDATA[$P{RECEIPT_NO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Aqua_Collection_r(1)_subreport2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

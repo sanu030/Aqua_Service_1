@@ -1,0 +1,862 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="CCN_LEDGER_subreport0" pageWidth="1072" pageHeight="802" orientation="Landscape" columnWidth="1072" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4d194437-770b-47d0-a1c2-8975ff6ab80d">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="3.4522712143931042"/>
+	<property name="ireport.x" value="1021"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="FY_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CCN_Number" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="Loc_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="User_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[" "]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select DISTINCT m.cs_ccn CCN_NUMBER,
+
+
+
+
+
+
+
+(select ifnull(sum(b.BM_TOTAL_BAL_AMOUNT), 0) payable
+
+
+
+
+
+
+
+                  from TB_WT_CSMR_INFO acm, TB_WT_BILL_MAS b
+
+
+
+
+
+
+
+                 where b.bm_bill_approved = 'Y'
+
+
+
+
+
+
+
+                   and acm.cs_id = b.cs_id
+
+
+
+
+
+
+
+                   and acm.cs_ccn =$P{CCN_Number}
+
+
+
+
+
+
+
+   and b.isdeleted = 'N'
+
+
+
+
+
+
+
+                   and b.BM_PAID_FLAG<>'Y'
+
+
+
+
+
+
+
+                  AND acm.isdeleted = 'N'
+
+
+
+
+
+
+
+                   and
+
+
+
+
+
+
+
+b.BM_BILLDT < (select str_to_date(afy.FA_FROMDATE,'%d-%m-%Y')
+
+
+
+
+
+
+
+                                        from TB_FINANCIALYEAR afy
+
+
+
+
+
+
+
+                                       where afy.fa_yearid =$P{FY_ID} )
+
+
+
+
+
+
+
+                   -- and (b.bm_bill_stat is null or b.bm_bill_stat = 'DR')
+
+
+
+
+
+
+
+                   and b.bm_bill_dispute != 'Y') OUTSTANDING,
+
+
+
+
+
+
+
+                        m.CS_NAME CCN_NAME,
+
+
+
+
+
+
+
+                       adm.CS_ADDRESS_LINE1 ADDRESS_LINE1,
+
+
+
+
+
+
+
+                       adm.CS_ADDRESS_LINE2 ADDRESS_LINE2,
+
+
+
+
+
+
+
+                       adm.CS_ADDRESS_LINE3 ADDRESS_LINE3,
+
+
+
+
+
+
+
+                       adm.CS_ADDRESS_LINE4 ADDRESS_LINE4,
+
+
+
+
+
+
+
+                       al.LOC_NAME_REG LOC_NAME,
+
+
+
+
+
+
+
+                       m.CS_COD_DWZID3 FOLIO_NUMBER,
+
+
+
+
+
+
+
+                       m.CS_COD_DWZID2 BINDER_NUMBER,
+
+
+
+
+
+
+
+                       (SELECT concat(substr(AFY.FA_FROMDATE,1,4),'-',substr(fa_todate,1,4))
+
+
+
+
+
+
+
+                          FROM TB_FINANCIALYEAR AFY
+
+
+
+
+
+
+
+                         WHERE AFY.fa_yearid =$P{FY_ID}) FY_DISPLAYAS,
+
+
+
+
+
+
+
+B.bm_year,
+
+
+
+
+
+
+
+(SELECT concat(substr(AFY.FA_FROMDATE,1,4),'-',substr(fa_todate,1,4))
+
+
+
+
+
+
+
+                          FROM TB_FINANCIALYEAR AFY
+
+
+
+
+
+
+
+                        WHERE
+
+
+
+
+
+
+
+  AFY.fa_yearid = b.BM_YEAR) BILL_FINYEAR,
+
+
+
+
+
+
+
+                       af.fa_fromdate,
+
+
+
+
+
+
+
+                       acym.cycle_displayas CYCLE_DISPLAYAS,
+
+
+
+
+
+
+
+                       date_format(b.created_date, '%d-%m-%Y') PROCESSED_DATE,
+
+
+
+
+
+
+
+                       b.bm_no BILL_NUMBER,
+
+
+
+
+
+
+
+                       b.bm_billdt bd,
+
+
+
+
+
+
+
+                       date_format(b.bm_billdt, '%d-%m-%Y') BILL_DATE,
+
+
+
+
+
+
+
+                       date_format(b.bm_duedate, '%d-%m-%Y') BILL_DUEDATE,
+
+
+
+
+
+
+
+                       b.bm_total_amount BILL_AMOUNT,
+
+
+
+
+
+
+
+                       b.bm_bill_stat AQ9,
+
+
+
+
+
+
+
+                       b.ARREAR_INTEREST BILL_ADL_CHARGE,
+                       b.surcharge SURCHARGE,
+
+
+
+
+
+
+
+                      b.bill_adj_amt BILL_ADJ_AMT,
+
+
+
+  case when b.bm_bill_stat='CR' then 0 else
+
+               case when (b.bm_total_amount + b.ARREAR_INTEREST - b.bill_adj_amt)=0 then 0
+
+                    WHEN (b.bm_bill_stat ='DR' and b.bm_bill_dispute = 'Y' ) THEN (SELECT sum(bd_cur_bal_taxamt) FROM   tb_wt_bill_det WHERE  bm_idno=b.bm_idno)
+
+                     when bm_bill_dispute = 'Y' then 0
+
+                     else
+
+(select sum(BD_CUR_BAL_TAXAMT) from tb_wt_bill_det where bm_idno=b.bm_idno)+b.surcharge end as Total_outstanding,
+
+
+
+case when bm_bill_dispute = 'Y' then 0 else
+
+
+
+                     (b.bm_total_amount+b.ARREAR_INTEREST - b.bill_adj_amt+b.surcharge) end NET_PAYABLE, -- b.bill_adj_amt pending
+
+
+
+
+
+
+
+                       case b.bm_bill_stat when 'CR' then 0 else (b.bm_total_amount+b.ARREAR_INTEREST-b.BM_TOTAL_BAL_AMOUNT) end outs, -- pending b.bill_paid_amount
+
+
+
+
+
+
+
+                       curdate() todays_date,
+
+
+
+
+
+
+
+                      --  e.emploginname,
+
+
+
+
+
+
+
+                       (select t.DP_DEPTDESC from TB_DEPARTMENT t WHERE t.DP_DEPTID=8 ) AS DEPARTMENT1,cycle_mon_order
+
+
+
+
+
+
+
+                  from TB_WT_CSMR_INFO     m,
+
+
+
+
+
+
+
+                       TB_WT_BILL_MAS      b,
+
+
+
+
+
+
+
+                      TB_WT_CSMR_ADD    adm,
+
+
+
+
+
+
+
+                       TB_LOCATION_MAS     al,
+
+
+
+
+
+
+
+              TB_FINANCIALYEAR    af,
+
+
+
+
+
+
+
+                       abm_cycle_master   acym,
+
+
+
+
+
+
+
+                      EMPLOYEE              e
+
+
+
+
+
+
+
+                 where b.bm_bill_approved = 'Y'
+
+
+
+
+
+
+
+                   and m.cs_id = b.cs_id
+
+
+
+
+
+
+
+                  and acym.cycle_id = b.bm_cycle_id
+
+
+
+
+
+
+
+                   and al.loc_id = m.loc_id
+
+
+
+
+
+
+
+                 and m.cs_id = adm.cs_id
+
+
+
+
+
+
+
+                  and m.CS_CCN =$P{CCN_Number}
+
+
+
+
+
+
+
+                 and m.loc_id = $P{Loc_id}
+
+
+
+
+
+
+
+                and date(b.bm_billdt) between
+
+
+
+
+
+
+
+                      (select af1.FA_FROMDATE
+
+
+
+
+
+
+
+                          from TB_FINANCIALYEAR af1
+
+
+
+
+
+
+
+                         where af1.fa_yearid = $P{FY_ID}) and
+
+
+
+
+
+
+
+                       (select af1.fa_todate
+
+
+
+
+
+
+
+                          from TB_FINANCIALYEAR af1
+
+
+
+
+
+
+
+                         where af1.fa_yearid =$P{FY_ID} )
+
+
+
+
+
+
+
+                   and af.fa_yearid = b.bm_year
+
+
+
+
+
+
+
+                  and b.isdeleted = 'N'
+
+
+
+
+
+
+
+                 -- AND (BM_BILL_STAT IS NULL OR BM_BILL_STAT = 'DR')
+
+
+
+
+
+
+
+                order by af.fa_fromdate,cycle_mon_order]]>
+	</queryString>
+	<field name="CCN_NUMBER" class="java.lang.String"/>
+	<field name="OUTSTANDING" class="java.math.BigDecimal"/>
+	<field name="CCN_NAME" class="java.lang.String"/>
+	<field name="ADDRESS_LINE1" class="java.lang.String"/>
+	<field name="ADDRESS_LINE2" class="java.lang.String"/>
+	<field name="ADDRESS_LINE3" class="java.lang.String"/>
+	<field name="ADDRESS_LINE4" class="java.lang.String"/>
+	<field name="LOC_NAME" class="java.lang.String"/>
+	<field name="FOLIO_NUMBER" class="java.lang.Long"/>
+	<field name="BINDER_NUMBER" class="java.lang.Long"/>
+	<field name="FY_DISPLAYAS" class="java.lang.String"/>
+	<field name="bm_year" class="java.lang.Integer">
+		<fieldDescription><![CDATA[billing year]]></fieldDescription>
+	</field>
+	<field name="BILL_FINYEAR" class="java.lang.String"/>
+	<field name="fa_fromdate" class="java.sql.Date">
+		<fieldDescription><![CDATA[start date of the financial year
+]]></fieldDescription>
+	</field>
+	<field name="CYCLE_DISPLAYAS" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="PROCESSED_DATE" class="java.lang.String"/>
+	<field name="BILL_NUMBER" class="java.lang.String"/>
+	<field name="bd" class="java.sql.Timestamp"/>
+	<field name="BILL_DATE" class="java.lang.String"/>
+	<field name="BILL_DUEDATE" class="java.lang.String"/>
+	<field name="BILL_AMOUNT" class="java.math.BigDecimal"/>
+	<field name="AQ9" class="java.lang.String"/>
+	<field name="BILL_ADL_CHARGE" class="java.math.BigDecimal"/>
+	<field name="SURCHARGE" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="BILL_ADJ_AMT" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Total_outstanding" class="java.math.BigDecimal"/>
+	<field name="NET_PAYABLE" class="java.math.BigDecimal"/>
+	<field name="outs" class="java.math.BigDecimal"/>
+	<field name="todays_date" class="java.sql.Date"/>
+	<field name="DEPARTMENT1" class="java.lang.String"/>
+	<field name="cycle_mon_order" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="Sum_Bill_amount" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{BILL_AMOUNT}]]></variableExpression>
+	</variable>
+	<variable name="sum_add_chrg" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{BILL_ADL_CHARGE}]]></variableExpression>
+	</variable>
+	<variable name="sum_dep_amnt" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{BILL_ADJ_AMT}]]></variableExpression>
+	</variable>
+	<variable name="sum_net_payble" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{NET_PAYABLE}]]></variableExpression>
+	</variable>
+	<variable name="sum_outstanding" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{Total_outstanding}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="2" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="19" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="3" y="1" width="90" height="18" uuid="e47fcfdc-d042-4b52-9e54-e50ac85e689b"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BILL_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="93" y="0" width="48" height="18" uuid="5ceb774a-d96c-40c2-8635-84ad00448533"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CYCLE_DISPLAYAS}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="141" y="0" width="56" height="18" uuid="7e0e612e-59a9-498b-a237-520266c9e31e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BILL_FINYEAR}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="197" y="0" width="56" height="19" uuid="76256b15-bd42-4374-bdb0-f17238de8dea"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PROCESSED_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="253" y="0" width="59" height="18" uuid="630d2ff7-aeae-43c4-935c-7b3af3d4434a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BILL_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="312" y="1" width="52" height="18" uuid="b106fe68-f1db-4633-b115-665ac917036d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BILL_DUEDATE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="##0" isBlankWhenNull="true">
+				<reportElement key="textField" x="364" y="0" width="54" height="18" uuid="0c2b6e54-32e1-44d6-badf-f3f20d08b6d3"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BILL_AMOUNT}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="##0" isBlankWhenNull="true">
+				<reportElement key="textField" x="418" y="0" width="36" height="18" uuid="8f968cb2-d9a1-467a-9593-ba110fd04d15"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BILL_ADL_CHARGE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="##0" isBlankWhenNull="true">
+				<reportElement key="textField" x="573" y="0" width="44" height="18" uuid="82da1c6a-ae5c-4506-bf63-87cb3ee74eb7"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{AQ9}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="##0" isBlankWhenNull="true">
+				<reportElement key="textField" isPrintRepeatedValues="false" x="617" y="2" width="55" height="17" uuid="eebb684b-51d8-4746-8653-93473943c794"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{sum_outstanding}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="##0" isBlankWhenNull="true">
+				<reportElement key="textField" x="454" y="1" width="43" height="18" uuid="78b48ccd-15c1-43c1-9e40-f4f68c1ae956"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BILL_ADJ_AMT}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="##0" isBlankWhenNull="true">
+				<reportElement key="textField" x="533" y="0" width="40" height="19" uuid="7c9d7180-313a-418b-8a2a-63f22c5d6de3"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NET_PAYABLE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="##0" isBlankWhenNull="true">
+				<reportElement key="textField" x="497" y="1" width="36" height="18" uuid="b75f9495-fc8a-46f7-be76-7b315962b7e5"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SURCHARGE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="3" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

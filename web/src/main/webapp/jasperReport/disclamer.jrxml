@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="disclamer" pageWidth="595" pageHeight="920" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="2eed3770-5e9e-4d4d-b3ff-c3356e4048e9">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="148" y="1" width="242" height="20" uuid="34f87085-ffb0-4585-98ca-b9d34aa19e7a"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[WATER WORKS DEPARTMENT]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="855" splitType="Stretch">
+			<staticText>
+				<reportElement x="65" y="-2" width="399" height="18" uuid="ed67bf22-8621-4e22-84ca-da9e820ea77e"/>
+				<textElement textAlignment="Center">
+					<font isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Application Form for New Water Connection]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="28" y="173" width="516" height="682" uuid="16ae3c4d-b795-42a4-bab3-d102c90c161c"/>
+				<text><![CDATA[ I ________________________________, Son / Daughter of Shri._________________________________ age_______ years, resident of _________________________________ in the District of ____________, Maharashtra, do hereby declare that the information given above and in the enclosed documents is true to the best of my knowledge and belief and nothing has been concealed therein. I am well aware of the fact that if the information given by me is proved false / not true at any point of time, I will have to face punishment as per any provision of Law for the time being in force as well as the benefit availed of by me or the benefit accrued to me shall be summarily cancelled.
+
+Date:‐                                                                                                Signature of the Applicant/Secretary
+
+Signature Of the Other members agreeing above declaration related to their particulars (In Case of Slum/ Humanitarian Ground).
+
+                                Name                                               Signature
+
+1. _____________________________                   _____________________________
+
+2. _____________________________                   _____________________________
+
+3. _____________________________                   _____________________________
+
+4. ______________________________                 _____________________________
+
+5. _____________________________                 _____________________________
+
+6. _____________________________                 _____________________________
+
+7. _____________________________                 _____________________________
+
+8. _____________________________                 _____________________________
+
+9. _____________________________                 _____________________________
+
+10. _____________________________                 _____________________________
+
+11. _____________________________                 _____________________________
+
+12. _____________________________                 _____________________________
+
+13. _____________________________                 _____________________________
+
+14. _____________________________                 _____________________________
+
+15. _____________________________                 _____________________________
+
+16. _____________________________                 _____________________________
+
+17. _____________________________                 _____________________________
+
+18. _____________________________                 _____________________________
+
+19. _____________________________                 _____________________________
+
+20. _____________________________                 _____________________________
+
+
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="28" y="12" width="516" height="161" uuid="46342cc5-32d3-44ac-ada5-516e8c5e4d53"/>
+				<text><![CDATA[I/We _______________________________________________hereby making an application to corporation for New Water Connection and for water filling required by me/us as per details given below.I/We hereby agree to pay the Corporation such taxes,charges,fees premiums rents  deposits etc. For the Water Connection and for supply of Water as the Corporation shall be entitled to charge,levy and collect from time to time.I/We also hereby agree to conform to the Municipal Act, and to all rules by-laws,regulations as shall be in force from time to time.I/We also declare that water shall be used for the purpose for which it is applied and undertake to inform the Corporation of any change in the user of water supplied to me/us and undertake not to carry out or permit to be carried out any change,addition or alteration in the water fitting on the premises without the written order or consent of the Corporation.I/We enclose a copy of the sanctioned plan.
+
+
+Date:                                                                                      Signature of the Applicant/Secretary]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

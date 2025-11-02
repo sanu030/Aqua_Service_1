@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Aqua_Collection_r(1)_subreport2" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="e975517d-16b7-4840-ae9d-32c15ff5aa02">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="RECEIPT_NO" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SERVICE_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select distinct * from (
+select  rm.SM_SERVICE_ID,`APM_LNAME`,`APM_FNAME`,`APM_MNAME`,null licence_no,
+'' as ABM_PL_FY_DISPLAYS,
+pcd.LOI_AMOUNT,
+(select tax_desc from tb_tax_mas where tax_id=LOI_CHRGID) tax_desc,
+number_to_string(pcd.LOI_AMOUNT) word_amount,
+concat(pc.LOI_NO,' / ',date_format(pc.created_date, '%d-%m-%Y')) Invoice,
+date_format(pc.created_date, '%d-%m-%Y') challan_date,
+(select ACCT_FICO_CODE from tb_tax_mas where tax_id=LOI_CHRGID) GL_CODE,
+pla.APM_APPLICATION_ID,pc.LOI_NO,
+(select APA_AREANM from tb_cfc_application_address where APM_APPLICATION_ID=pla.APM_APPLICATION_ID) PLUM_ADD2,
+(select T.DP_DEPTDESC from tb_department t WHERE T.DP_DEPTID = 2) AS DEPARTMENT2,
+date_format(pla.APM_APPLICATION_DATE,'%d-%m-%Y') createddatetime,RM_RCPTNO,RM_DATE,
+       (select T.DP_DEPTDESC
+          from tb_department t
+         WHERE T.DP_DEPTID = 2
+          ) AS DEPARTMENT,date_format(now(), '%d-%m-%Y') todays_date,
+RM_DEMAND,RM_AMOUNT,(select cc_name from abm_collection_center where cc_id=rm.cc_id) cc_name,
+(select emploginname from employee where empid=rm.CREATED_BY) created_by
+from tb_loi_mas              pc,
+     tb_loi_det              pcd,
+     tb_cfc_application_mst  pla,
+     tb_receipt_mas          rm
+ where pc.LOI_ID = pcd.LOI_ID
+   and pc.LOI_REF_ID = pla.APM_APPLICATION_ID
+   and (pla.APM_APPLICATION_ID = 0 or RM_RCPTNO=$P{RECEIPT_NO})
+   and rm.APM_APPLICATION_ID=pla.APM_APPLICATION_ID
+   and rm.SM_SERVICE_ID=$P{SERVICE_ID}
+   ) z]]>
+	</queryString>
+	<field name="SM_SERVICE_ID" class="java.lang.Long"/>
+	<field name="APM_LNAME" class="java.lang.String"/>
+	<field name="APM_FNAME" class="java.lang.String"/>
+	<field name="APM_MNAME" class="java.lang.String"/>
+	<field name="licence_no" class="java.lang.Object"/>
+	<field name="ABM_PL_FY_DISPLAYS" class="java.lang.String"/>
+	<field name="LOI_AMOUNT" class="java.math.BigDecimal"/>
+	<field name="tax_desc" class="java.lang.String"/>
+	<field name="word_amount" class="java.lang.String"/>
+	<field name="Invoice" class="java.lang.String"/>
+	<field name="challan_date" class="java.lang.String"/>
+	<field name="GL_CODE" class="java.lang.Long"/>
+	<field name="APM_APPLICATION_ID" class="java.lang.Long"/>
+	<field name="LOI_NO" class="java.lang.String"/>
+	<field name="PLUM_ADD2" class="java.lang.String"/>
+	<field name="DEPARTMENT2" class="java.lang.String"/>
+	<field name="createddatetime" class="java.lang.String"/>
+	<field name="RM_RCPTNO" class="java.lang.String"/>
+	<field name="RM_DATE" class="java.sql.Timestamp"/>
+	<field name="DEPARTMENT" class="java.lang.String"/>
+	<field name="todays_date" class="java.lang.String"/>
+	<field name="RM_DEMAND" class="java.math.BigDecimal"/>
+	<field name="RM_AMOUNT" class="java.math.BigDecimal"/>
+	<field name="cc_name" class="java.lang.String"/>
+	<field name="created_by" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="3" y="0" width="100" height="20" uuid="d765489c-234b-4cc0-922d-fd11e72ac8d2"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tax_desc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="164" y="0" width="100" height="20" uuid="f5c98285-e92b-437a-82bb-ca412ecc44a3"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{LOI_AMOUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

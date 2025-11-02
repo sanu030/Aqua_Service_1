@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Aqua_Collection_r(1)_subreport1" pageWidth="410" pageHeight="802" columnWidth="410" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3b37762c-7917-4335-8b2f-fe1e0b951ab7">
+	<property name="ireport.zoom" value="2.143588810000002"/>
+	<property name="ireport.x" value="55"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="RECEIPT_NO" class="java.lang.String"/>
+	<parameter name="SERVICE_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select RD_CHEQUEDDDATE,RD_CHEQUEDDNO,RD_INS_MICR_CODE,RD_AMOUNT,
+case
+when ADDITIONAL_REF_NO!=0 then
+(select concat('MCGM',TRAN_CM_ID) from tb_onl_tran_mas_service sd where REFERENCE_ID=a.ADDITIONAL_REF_NO limit 1 )
+else
+(select concat('MCGM',TRAN_CM_ID) from tb_onl_tran_mas_service sd where REFERENCE_ID=a.APM_APPLICATION_ID limit 1 )
+end TRAN_CM_ID
+   from tb_receipt_mas a, tb_receipt_mode b
+   where RM_RCPTNO=$P{RECEIPT_NO}
+   and a.RM_RCPTID=b.RM_RCPTID and SM_SERVICE_ID=$P{SERVICE_ID}]]>
+	</queryString>
+	<field name="RD_CHEQUEDDDATE" class="java.sql.Timestamp">
+		<fieldDescription><![CDATA[CHEQUED DD DATE]]></fieldDescription>
+	</field>
+	<field name="RD_CHEQUEDDNO" class="java.lang.Long">
+		<fieldDescription><![CDATA[Chequed DD Number]]></fieldDescription>
+	</field>
+	<field name="RD_INS_MICR_CODE" class="java.lang.Long">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="RD_AMOUNT" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[Amount]]></fieldDescription>
+	</field>
+	<field name="TRAN_CM_ID" class="java.lang.String">
+		<fieldDescription><![CDATA[PRIMARY KEY  ]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="20" splitType="Immediate">
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="71" height="20" uuid="9119f39d-182a-42ef-8268-75b2141c027a"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RD_CHEQUEDDDATE}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="70" y="0" width="68" height="20" uuid="45d7e1b3-7f12-47e3-ba3a-d0b0350b2df5"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RD_CHEQUEDDNO}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="137" y="0" width="62" height="20" uuid="ba933009-adbf-43ff-b7fe-0230500bc100"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RD_INS_MICR_CODE}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="198" y="0" width="79" height="20" uuid="7c04835c-a919-42c3-96bf-fbc1230e9fc4"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RD_AMOUNT}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="276" y="0" width="79" height="20" uuid="57f89447-5b82-416f-b83d-b8ef91398214"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TRAN_CM_ID}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

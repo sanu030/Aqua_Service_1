@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="P_FORM_HG_SUB1" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="eac97885-569a-4ebf-8566-12d509cebcba">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="IDNNO" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[".\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="pformid" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[new Long("0")]]></defaultValueExpression>
+	</parameter>
+	<parameter name="APM_APPLICATION_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select
+row_number() over(order by cond_no) rankno,row_number() over(order by cond_no,PFORM_DETAIL_ID) rankno1,
+t.* from (select
+distinct tbl1.PFORM_DETAIL_ID,tbl1.cond_no,tbl1.DETAIL_COND_NO,
+tbl1.LOC_NAME,
+tbl1.PLUMBER_NAME,
+tbl1.PLUMBER_ADDRESS,
+case
+when tbl1.cond_no=1 then concat('To take ',tbl1.COND_VALUE1,' mm dia. water connection with ',tbl1.COND_VALUE2,' mm dia.  pipe in Municipal
+limit,',tbl1.COND_VALUE3,' mm dia. pipe in Private limit, and ',tbl1.COND_VALUE4,' mm size . AMR Meter (if available) / Private meter under section
+',tbl1.COND_VALUE5,' of  M.M.C. Act. and to be charged as per W.C. Rule ',tbl1.COND_VALUE6,' for ',tbl1.COND_VALUE7,' purpose.')
+when tbl1.cond_no=2  then concat('To take ',tbl1.COND_VALUE1,' mm dia. water connection with ',tbl1.COND_VALUE2,' mm dia. pipe in Municipal limit,
+',tbl1.COND_VALUE3,' mm dia. pipe in private limit, and ',tbl1.COND_VALUE4,'  mm size. AMR Meter (if available) / Private meter under section
+',tbl1.COND_VALUE5,' of  M.M.C. Act. and to be charged as per W.C. Rule ',tbl1.COND_VALUE6,'  for ',tbl1.COND_VALUE7,' purpose for the period
+',tbl1.COND_VALUE8,'  and as per W.C. Rule ',tbl1.COND_VALUE9,' thereafter.')
+when tbl1.cond_no=7 then concat('To provide meter chamber of adequate size with proper lock and key arrangement.')
+when tbl1.cond_no=3 then concat('To take ',tbl1.COND_VALUE1,' mm dia. water connection with  ',tbl1.COND_VALUE2,' mm dia. Pipe for length of
+',tbl1.COND_VALUE3,' mtr. And  ',tbl1.COND_VALUE4,' mm dia. pipe line for remaining length of  ',tbl1.COND_VALUE5,' mts. with  ',tbl1.COND_VALUE6,' mm size
+AMR Meter (if available) / Private meter  under section ',tbl1.COND_VALUE7,' of M.M.C. Act and to be charged as per W.C. Rule ',tbl1.COND_VALUE8,'  for
+',tbl1.COND_VALUE9,' purpose. ')
+when tbl1.cond_no=4 then concat('To take ',tbl1.COND_VALUE1,' mm dia. water connection with ',tbl1.COND_VALUE2,'  mm dia. Pipe for length of
+',tbl1.COND_VALUE3,' mtr. And  ',tbl1.COND_VALUE4,' mm dia. pipe line for remaining length of ',tbl1.COND_VALUE5,' mts. with ',tbl1.COND_VALUE6,' mm size AMR
+Meter (if available) / Private meter  under section ',tbl1.COND_VALUE7,' of M.M.C. Act and to be charged as per W.C. Rule ',tbl1.COND_VALUE8,'  for
+',tbl1.COND_VALUE9,' purpose for the period ',tbl1.COND_VALUE10,' and as per W.C. Rule ',tbl1.COND_VALUE11,' thereafter.')
+when tbl1.cond_no=5 then concat('This water connection is allowed only for the portion ',tbl1.COND_VALUE1)
+when tbl1.cond_no=6 then concat('This is stand post water connection and shall not be extended without prior permission from M.C.G.M.')
+when tbl1.cond_no=8 then concat('To create Pro-rata entry and to give rebate to the main meter as detailed below:
+a. For consumption of ',tbl1.COND_VALUE1,' Litres per day for ',tbl1.COND_VALUE2,' situated at ',tbl1.COND_VALUE3,'   for period of ',tbl1.COND_VALUE4,'.
+(For composite building under SRA project. To be repeated if possible for multiple entries shops, dispensary, etc. Otherwise 2-3 entries required)
+b. For consumption  of  ',tbl1.COND_VALUE1||' Litres per day for ',tbl1.COND_VALUE2,' situated at ',tbl1.COND_VALUE3,'(To be repeated if possible for
+multiple entries shops, dispensary, etc. Otherwise 2-3 entries required)')
+when tbl1.cond_no=9 then concat('To cut off water connections bearing  given CCN on water main:',tbl1.COND_VALUE1,', ',tbl1.COND_VALUE2,',
+',tbl1.COND_VALUE3,',  ',tbl1.COND_VALUE4,',  ',tbl1.COND_VALUE5)
+when tbl1.cond_no=10 then concat('Size of connection will vary as per the prevailing norms at the time of connection')
+when tbl1.cond_no=11 then concat('To pay the following Security Deposits as given below:
+Main connection for ',tbl1.COND_VALUE1,' purpose: Rs. ',tbl1.COND_VALUE2,'
+Sub meter ',tbl1.COND_VALUE3,' purpose: Rs. ',tbl1.COND_VALUE4,'
+Sub meter ',tbl1.COND_VALUE5,' purpose: Rs. ',tbl1.COND_VALUE6,'
+Sub meter ',tbl1.COND_VALUE7,' purpose: Rs. ',tbl1.COND_VALUE8,'
+Pro-rata connection for ',tbl1.COND_VALUE9,' purpose: Rs. ',tbl1.COND_VALUE10,'
+Pro-rata connection for ',tbl1.COND_VALUE11,' purpose: Rs. ',tbl1.COND_VALUE12)
+when tbl1.cond_no=12 then concat('To clear outstanding dues of given water connections ',tbl1.COND_VALUE1)
+when tbl1.cond_no=13 then concat('
+a.  Extra Sewerage Charges (E.S.C.): Rs._________
+b.  Extra Water Charges (E.W.C.): Rs.__________
+c.  Pro-rata Charges: Rs. _____________
+d.  Cost of making connection (with municipal material): Rs. ___________
+e.  Cost of making connection (without municipal material): Rs. _________
+f.  Meter Testing and Fixing charges: Rs. ___________
+g.  Meter hire charges: Rs. ___________
+h.  Disconnection charges (for earlier existing / existing connections) : Rs. ___
+i.  Damaged AMR Meter charges: Rs. ___________
+j.  Misuse charges (for earlier existing / existing connections) : Rs. ________
+k.  Charges towards fraudulent use of municipal water: Rs. ___________
+l.  Damage charges as per W.C. Rule 8: Rs. ________________
+m.  Penalty for not obtaining prior sanction for dry fittings from competent authority: Rs. _______________
+n.  ______________________ (provision to rows for unforeseen conditions)
+Note: If any deficit in above mentioned payments arises due change in prevailing policy/ rules, etc. then such deficit in amount will be paid before availing
+water connection.')
+
+when tbl1.cond_no=14 then concat('To submit self declration by the secretary stating therein that
+
+a.  Any outstanding dues towards fees/ charges/ deposits, etc if any found at later stage shall be paid to the M.C.G.M. within stipulated period, failing
+which applicant is aware that water connection is liable for water connection.
+
+b.  M.C.G.M. will not be responsible for unequal distribution of Municipal water supply amongst occupiers.
+
+c.  If any suit arises for any reason, M.C.G.M. will not be a party to the same.
+
+d.  As per HE/14/Cir. dt. 23/09/2013 and indemnity bond for building that ‘Taking water connection in temporary storage tank shall be responsibility of the
+occupant/ developer of the premises and MCGM and it’s officer shall not be held responsible for unequal distribution due to non certification of storage
+tanks, pipes and fittings and complication if any arising out of it.')
+
+when tbl1.cond_no=15 then concat('To submit Tax clearance Certificate/ Receipt for payment of latest tax bill issued by M.C.G.M. (This condition is not
+required if water connection is to be released within 6 months from date of Occupation Certificate) ')
+
+when tbl1.cond_no=16 then concat('To submit Road Opening Permission before availing water connection.')
+
+when tbl1.cond_no=17 then concat('To comply all the conditions incorporated in H.E. N.O.C. issued by E.E.W.W.(P. and R.)/Remarks by the consultant appointed
+by the developer.')
+
+when tbl1.cond_no=18 then concat('To submit revised H.E. N.O.C./Revised remarks by the consultant appointed by the developer and comply all the conditions
+incorporated therein.')
+
+when tbl1.cond_no=19 then concat('To submit remarks from E.E.W.W.(P.AND R.) about laying water main in D.P. Road and get the work certified before availing
+water connection.')
+
+when tbl1.cond_no=20 then concat('To get the work of laying of I.W.M. and necessary cross connections certified from Competent Authority.')
+
+when tbl1.cond_no=21 then concat('The water connection is designed with prevailing parameters of supply hours, water main pressures, etc. If these parameters
+change within 6 months from the date of issue of P form and if water connection is not released then water connection shall be redesigned with the then
+parameters. ')
+
+when tbl1.cond_no=22 then concat('To obtain drainage certification on C-form from A.E.(Maint) / A.E.(Env) of the ward. ')
+
+when tbl1.cond_no=23 then concat('This water connection will be allowed without prejudice to any action in future by the Authority as per prevailing rules.')
+
+when tbl1.cond_no=24 then concat('The connection holder shall keep surrounding of the tank in hygienic condition and display a notice board as      “Water in
+underground tank is for potable purpose. Citizens are requested to take proper care and keep surrounding area in clean and neat condition.” ')
+
+when tbl1.cond_no=25 then concat('To comply and observe all usual terms and conditions.')
+
+when tbl1.cond_no=26 then concat('Earlier P form issued under even number on  ',tbl1.COND_VALUE1,' shall stands cancelled.')
+
+when tbl1.cond_no=27 then concat('',tbl1.COND_VALUE1,'')
+end  details
+from(select
+PD.PFORM_DETAIL_ID,
+p.cond_no, null DETAIL_COND_NO,
+pd.cond_value1,
+pd.cond_value2,
+pd.cond_value3,
+pd.cond_value4,
+pd.cond_value5,
+PD.COND_VALUE6,
+pd.cond_value7,
+pd.cond_value8,
+pd.cond_value9,
+pd.cond_value10,
+pd.cond_value11,
+pd.cond_value12,
+pd.cond_value13,
+l.LOC_NAME_ENG as LOC_NAME,
+PM.PLUM_FNAME as PLUMBER_NAME,
+PM.PLUM_ADD as PLUMBER_ADDRESS
+from tb_wt_pform_detail as pd
+
+left join tb_wt_pform as p on
+p.cond_no = pd.pform_cond_no and
+P.IDNNO = PD.IDNNO and
+p.pformslno=pd.pformslno
+
+JOIN tb_cfc_application_mst as i ON
+i.REF_NO = p.idnno
+
+join tb_wt_plum_mas as PM
+on PM.PLUM_ID=i.IDN_PLUMBER_ID
+
+join tb_location_mas as l
+on l.LOC_ID=i.IDN_LOC_ID
+where
+p.checkflag = 'Y'
+and i.APM_APPLICATION_ID = $P{IDNNO}
+and p.pformslno = $P{pformid}
+and p.cond_no not in (11,13)) as tbl1
+
+
+
+UNION ALL
+
+
+SELECT
+tbl2.PFORM_DETAIL_ID,tbl2.PFORM_COND_NO,tbl2.DETAIL_COND_NO DETAIL_COND_NO,
+tbl2.LOC_NAME,tbl2.PLUMBER_NAME,tbl2.PLUMBER_ADDRESS,tbl2.details
+FROM (
+SELECT
+PD.PFORM_DETAIL_ID,
+Pd.PFORM_COND_NO,
+PD.DETAIL_COND_NO DETAIL_COND_NO,
+l.LOC_NAME_ENG as LOC_NAME,
+PM.PLUM_FNAME as PLUMBER_NAME,
+PM.PLUM_ADD as PLUMBER_ADDRESS,
+cond_value1,
+cond_value2,
+NULL as NULL1,
+NULL as NULL2,
+NULL as NULL3,
+NULL as NULL4,
+row_number() over(order by pd.pform_detail_id),
+
+case when row_number() over(order by pd.pform_detail_id)=1 then concat('Main connection for ',Pd.COND_VALUE1,' purpose: Rs.',COND_VALUE2,' ')
+
+when row_number() over(order by pd.pform_detail_id)=2 then concat('Sub Meter for ',Pd.COND_VALUE1,' purpose: Rs.',COND_VALUE2,' ')
+
+when row_number() over(order by pd.pform_detail_id)=3 then concat('Sub Meter for ',Pd.COND_VALUE1,' purpose: Rs.',COND_VALUE2,' ')
+
+when row_number() over(order by pd.pform_detail_id)=4 then concat('Sub Meter for ',Pd.COND_VALUE1,' purpose: Rs.',COND_VALUE2,' ')
+
+when row_number() over(order by pd.pform_detail_id)=5 then concat('Pro-rata connection for for ',Pd.COND_VALUE1,' purpose: Rs.',COND_VALUE2,' ')
+
+when row_number() over(order by pd.pform_detail_id)=6 then concat('Pro-rata connection for for ',Pd.COND_VALUE1,' purpose: Rs.',COND_VALUE2,' ')
+
+when row_number() over(order by pd.pform_detail_id)=7 then concat('Pro-rata connection for for ',Pd.COND_VALUE1,' purpose: Rs.',COND_VALUE2,' ')
+
+end details,
+
+
+case when row_number() over(order by pd.pform_detail_id)=1 then 'TRUE'
+
+ when row_number() over(order by pd.pform_detail_id)=2 AND PD.COND_VALUE1 IS NOT NULL AND PD.COND_VALUE2 IS NOT NULL then 'TRUE'
+
+ when row_number() over(order by pd.pform_detail_id)=3 AND PD.COND_VALUE1 IS NOT NULL AND PD.COND_VALUE2 IS NOT NULL then 'TRUE'
+
+ when row_number() over(order by pd.pform_detail_id)=4 AND PD.COND_VALUE1 IS NOT NULL AND PD.COND_VALUE2 IS NOT NULL then 'TRUE'
+
+ when row_number() over(order by pd.pform_detail_id)=5 AND PD.COND_VALUE1 IS NOT NULL AND PD.COND_VALUE2 IS NOT NULL then 'TRUE'
+
+ when row_number() over(order by pd.pform_detail_id)=6 AND PD.COND_VALUE1 IS NOT NULL AND PD.COND_VALUE2 IS NOT NULL then 'TRUE'
+
+ when row_number() over(order by pd.pform_detail_id)=7 AND PD.COND_VALUE1 IS NOT NULL AND PD.COND_VALUE2 IS NOT NULL then 'TRUE'
+
+ when row_number() over(order by pd.pform_detail_id)=8 AND PD.COND_VALUE1 IS NOT NULL AND PD.COND_VALUE2 IS NOT NULL then 'TRUE'
+
+end vcond
+
+
+FROM tb_wt_pform_detail as pd
+
+left join tb_wt_pform as p on
+p.cond_no = pd.pform_cond_no and
+P.IDNNO = PD.IDNNO and
+p.pformslno=pd.pformslno
+
+JOIN tb_cfc_application_mst as i ON
+i.REF_NO = p.idnno
+
+join tb_wt_plum_mas as PM
+on PM.PLUM_ID=i.IDN_PLUMBER_ID
+
+join tb_location_mas as l
+on l.LOC_ID=i.IDN_LOC_ID
+
+
+
+
+
+WHERE
+Pd.IDNNO = $P{IDNNO} and
+p.pformslno = $P{pformid} and
+p.cond_no=11
+AND P.CHECKFLAG = 'Y'
+and pd.isdeleted = 'N') as tbl2
+WHERE vcond='TRUE'
+
+
+union all
+
+
+
+
+
+SELECT
+pd.pform_detail_id,
+Pd.PFORM_COND_NO,
+PD.DETAIL_COND_NO DETAIL_COND_NO,
+l.LOC_NAME_ENG as LOC_NAME,
+PM.PLUM_FNAME as PLUMBER_NAME,
+PM.PLUM_ADD as PLUMBER_ADDRESS,
+
+case
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 61 then concat('Extra Sewerage Charges (E.S.C.): Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 62 then concat('Extra Water Charges (E.W.C.): Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 63 then concat('Pro-rata Charges: Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 64 then concat('Cost of making connection (with municipal material): Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 65 then concat('Cost of making connection (without municipal material): Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 66 then concat('Meter Testing charges: Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 67 then concat('Meter hire charges: Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 68 then concat('Disconnection charges (for earlier existing / existing connections): Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 69 then concat('Meter Fixing charges: Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 610 then concat('Misuse charges (for earlier existing / existing connections): Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 611 then concat('Charges towards fraudulent use of municipal water: Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 612 then concat('Damage charges as per W.C. Rule 8: Rs. ',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 613 then concat('Penalty for not obtaining prior sanction for dry fittings from competent authority: Rs.
+',Pd.COND_VALUE1)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 614 then concat('',Pd.COND_VALUE1,' Rs. ',Pd.COND_VALUE2)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 615 then concat('',Pd.COND_VALUE1,' Rs. ',Pd.COND_VALUE2)
+
+when p.cond_no = 13 AND PD.DETAIL_COND_NO = 616 then concat('',Pd.COND_VALUE1,' Rs. ',Pd.COND_VALUE2)
+
+end details
+
+
+
+FROM tb_wt_pform_detail as pd
+
+left join tb_wt_pform as p on
+p.cond_no = pd.pform_cond_no and
+P.IDNNO = PD.IDNNO and
+p.pformslno=pd.pformslno
+
+JOIN tb_cfc_application_mst as i ON
+i.REF_NO = p.idnno
+
+join tb_wt_plum_mas as PM
+on PM.PLUM_ID=i.IDN_PLUMBER_ID
+
+join tb_location_mas as l
+on l.LOC_ID=i.IDN_LOC_ID
+
+WHERE
+Pd.IDNNO = $P{IDNNO}
+and p.pformslno = $P{pformid}
+and
+p.cond_no=13 AND
+Pd.DETAIL_COND_NO is not null
+AND Pd.CHECKFLAG = 'Y'
+and pd.isdeleted = 'N') t]]>
+	</queryString>
+	<field name="rankno" class="java.math.BigInteger"/>
+	<field name="rankno1" class="java.math.BigInteger"/>
+	<field name="PFORM_DETAIL_ID" class="java.lang.Long"/>
+	<field name="cond_no" class="java.lang.Long"/>
+	<field name="DETAIL_COND_NO" class="java.lang.Long"/>
+	<field name="LOC_NAME" class="java.lang.String"/>
+	<field name="PLUMBER_NAME" class="java.lang.String"/>
+	<field name="PLUMBER_ADDRESS" class="java.lang.String"/>
+	<field name="details" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="17" splitType="Stretch">
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
+				<reportElement key="textField" x="32" y="0" width="507" height="17" uuid="7e7c564c-711c-4011-b679-fb2774971e35"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{details}]]></textFieldExpression>
+			</textField>
+			<textField pattern="##0" isBlankWhenNull="false">
+				<reportElement key="textField" isPrintRepeatedValues="false" x="1" y="0" width="25" height="14" uuid="a91e7fdd-a385-4c83-8616-471df9b204dc"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{rankno}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="278" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-1" x="383" y="7" width="146" height="15" uuid="530a531e-7dac-4145-a961-15808ef5db96"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Your’s Faithfully,"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-2" x="383" y="50" width="146" height="14" uuid="aeeb3074-55d1-4eda-b13c-918180f625f3"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["A.E.W.W."+$F{LOC_NAME}+""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-3" x="383" y="218" width="146" height="15" uuid="28d3fc34-cf47-4308-bb13-8eab957b9803"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["Your’s Faithfully,"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField-4" x="10" y="107" width="346" height="14" uuid="916203c6-6228-4797-9bf8-df99f0fa0f25"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="SansSerif"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PLUMBER_NAME}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-5" x="10" y="192" width="527" height="27" uuid="4a14bbb7-9ad9-45ff-a86d-7bc06eb0c79c"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["For information and doing needful as per provisions under M.M.C. Act, Water Bye Laws and Water Charges Rules please."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-6" x="383" y="263" width="146" height="15" uuid="a5f5dbf8-b67b-4091-8f8c-29fdde695060"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA["A.E.W.W."+$F{LOC_NAME}+""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-1" x="10" y="89" width="146" height="16" uuid="bae99adf-95a7-4e3b-81bc-864da43b3426"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<text><![CDATA[c.c. to the Licensed Plumber,]]></text>
+			</staticText>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField-7" x="10" y="120" width="158" height="70" uuid="ac04ea3c-45a4-4fd3-a002-e116b3711f0a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="SansSerif"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PLUMBER_ADDRESS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

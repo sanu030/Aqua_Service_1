@@ -1,0 +1,15 @@
+target/
+build/
+out/
+*.iml
+*.log
+*.class
+*.jar
+*.war
+*.ear
+/.idea/
+/.vscode/
+.DS_Store
+*.zip
+*.7z
+*.rar

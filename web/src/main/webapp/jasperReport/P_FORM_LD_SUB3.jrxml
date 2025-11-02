@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="P_FORM_LD_SUB3" pageWidth="535" pageHeight="842" columnWidth="535" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="f5f2891d-b06a-432e-a3ee-5b7ec5409bf2">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="IDNNO" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+Pd.PFORM_COND_NO,
+pd.detail_cond_no,
+case
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 71 then concat('Extra Sewerage Charges (E.S.C.): ',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 72 then concat('Extra Sewerage Charges (E.S.C.): Rs ')
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 73 then concat('Pro-rata Charges: Rs. ',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 74 then concat('Cost of making connection (with municipal material): Rs. ',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 75 then concat('Cost of making connection (without municipal material): Rs. ',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 76 then concat('Meter removal charges: A ',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 77 then concat('Outstanding Meter hire charges: Rs.',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 78 then concat('Disconnection charges (for earlier existing / existing connections) : Rs.',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 79 then concat('Damaged Municipal Meter charges: Rs.',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 710 then concat('Misuse charges (for earlier existing / existing connections) : Rs.',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 711 then concat('Charges towards fraudulent use of municipal water: Rs.',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 712 then concat('Damage charges to municipal water main: Rs.',Pd.COND_VALUE1)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 713 then concat(Pd.COND_VALUE1,' Rs. ',Pd.COND_VALUE2)
+when p.cond_no = 7 AND PD.DETAIL_COND_NO = 714 then concat(Pd.COND_VALUE1,' Rs. ',Pd.COND_VALUE2)
+end details
+FROM tb_wt_pform_detail as pd
+
+join tb_wt_pform as p on
+p.cond_no = pd.pform_cond_no and
+P.IDNNO = PD.IDNNO
+
+WHERE
+Pd.IDNNO = $P{IDNNO} and
+pd.pform_cond_no = 7
+AND Pd.DETAIL_COND_NO is not null
+AND Pd.CHECKFLAG = 'Y'
+and pd.isdeleted = 'N'
+order by pd.detail_cond_no]]>
+	</queryString>
+	<field name="PFORM_COND_NO" class="java.lang.Long">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="detail_cond_no" class="java.lang.Long">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="details" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true">
+				<reportElement key="textField" isPrintRepeatedValues="false" x="2" y="2" width="26" height="14" uuid="f5c622cc-bc1d-4a76-ade0-ea4ec7b0fc98"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{PFORM_COND_NO}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="textField" x="38" y="2" width="489" height="14" uuid="d020fdbe-0124-4f88-8b68-89c8538566d2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{details}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

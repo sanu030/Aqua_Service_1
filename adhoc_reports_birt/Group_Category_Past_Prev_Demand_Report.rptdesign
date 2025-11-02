@@ -1,0 +1,1806 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.8.0.v201805221921</property>
+    <list-property name="userProperties">
+        <structure>
+            <property name="name">Data Cube.Data Set.x</property>
+            <property name="type">integer</property>
+            <property name="isVisible">false</property>
+        </structure>
+        <structure>
+            <property name="name">Data Cube.Data Set.y</property>
+            <property name="type">integer</property>
+            <property name="isVisible">false</property>
+        </structure>
+        <structure>
+            <property name="name">Data Cube2.Data Set2.x</property>
+            <property name="type">integer</property>
+            <property name="isVisible">false</property>
+        </structure>
+        <structure>
+            <property name="name">Data Cube2.Data Set2.y</property>
+            <property name="type">integer</property>
+            <property name="isVisible">false</property>
+        </structure>
+    </list-property>
+    <property name="Data Cube.Data Set.x">135</property>
+    <property name="Data Cube.Data Set.y">80</property>
+    <property name="Data Cube2.Data Set2.x">135</property>
+    <property name="Data Cube2.Data Set2.y">80</property>
+    <list-property name="propertyBindings">
+        <structure>
+            <property name="name">queryText</property>
+            <property name="id">693</property>
+        </structure>
+        <structure>
+            <property name="name">queryTimeOut</property>
+            <property name="id">693</property>
+        </structure>
+        <structure>
+            <property name="name">rowFetchSize</property>
+            <property name="id">693</property>
+        </structure>
+    </list-property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">144</property>
+    <parameters>
+        <scalar-parameter name="fyId" id="15">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="fromDate" id="16">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">date</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="toDate" id="17">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">date</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="empId" id="470">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="locId" id="692">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="New BIRT JDBC Data Source(3)" id="4">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://192.168.100.16:3306/aqua_16</property>
+            <property name="odaUser">dev</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">RGV2IzEyMzQ1</encrypted-property>
+            <property name="odaJndiName">java:/MySqlDS</property>
+            <property name="OdaConnProfileName">New BIRT JDBC Data Source(3)</property>
+            <property name="OdaConnProfileStorePath">Aqua_16.cps</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set1" id="469">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">EMPLOGINNAME</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">EMPLOGINNAME</text-property>
+                    <text-property name="heading">EMPLOGINNAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">now()</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">now()</text-property>
+                    <text-property name="heading">now()</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">empId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">EMPLOGINNAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">now()</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">EMPLOGINNAME</property>
+                    <property name="nativeName">EMPLOGINNAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">now()</property>
+                    <property name="nativeName">now()</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select EMPLOGINNAME,now() from employee where empid=?]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name></design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-1</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Unknown</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>EMPLOGINNAME</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>EMPLOGINNAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>EMPLOGINNAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>now()</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>93</design:nativeDataTypeCode>
+            <design:precision>19</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>now()</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>now()</design:label>
+            <design:formattingHints>
+              <design:displaySize>19</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set2" id="693">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">LOC_NAME</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">LOC_NAME</text-property>
+                    <text-property name="heading">LOC_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Group_category</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Group_category</text-property>
+                    <text-property name="heading">Group_category</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CCN_COUNT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CCN_COUNT</text-property>
+                    <text-property name="heading">CCN_COUNT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">BILL_COUNT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">BILL_COUNT</text-property>
+                    <text-property name="heading">BILL_COUNT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PREV_WATER_CHARGES</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">PREV_WATER_CHARGES</text-property>
+                    <text-property name="heading">PREV_WATER_CHARGES</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CUR_WATER_CHARGES</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CUR_WATER_CHARGES</text-property>
+                    <text-property name="heading">CUR_WATER_CHARGES</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PREV_SEWARAGE_CHARGES</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">PREV_SEWARAGE_CHARGES</text-property>
+                    <text-property name="heading">PREV_SEWARAGE_CHARGES</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CUR_SEWARAGE_CHARGES</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CUR_SEWARAGE_CHARGES</text-property>
+                    <text-property name="heading">CUR_SEWARAGE_CHARGES</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PREV_METER_RENT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">PREV_METER_RENT</text-property>
+                    <text-property name="heading">PREV_METER_RENT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CUR_METER_RENT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CUR_METER_RENT</text-property>
+                    <text-property name="heading">CUR_METER_RENT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PREV_ADDITIONAL_CHARGES</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">PREV_ADDITIONAL_CHARGES</text-property>
+                    <text-property name="heading">PREV_ADDITIONAL_CHARGES</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CUR_ADDITIONAL_CHARGES</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CUR_ADDITIONAL_CHARGES</text-property>
+                    <text-property name="heading">CUR_ADDITIONAL_CHARGES</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">prev_total</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">prev_total</text-property>
+                    <text-property name="heading">prev_total</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">curr_total</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">curr_total</text-property>
+                    <text-property name="heading">curr_total</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">PREV_BILLED_CONSUMPTION</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">PREV_BILLED_CONSUMPTION</text-property>
+                    <text-property name="heading">PREV_BILLED_CONSUMPTION</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CUR_BILLED_CONSUMPTION</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CUR_BILLED_CONSUMPTION</text-property>
+                    <text-property name="heading">CUR_BILLED_CONSUMPTION</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DEMAND</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DEMAND</text-property>
+                    <text-property name="heading">DEMAND</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">BM_BILL_CONSUMPTION</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">BM_BILL_CONSUMPTION</text-property>
+                    <text-property name="heading">BM_BILL_CONSUMPTION</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">fyId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_2</property>
+                    <property name="paramName">fromDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">2</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_3</property>
+                    <property name="paramName">toDate</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">3</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_4</property>
+                    <property name="paramName">locId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">4</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">param_5</property>
+                    <property name="paramName">locId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-1</property>
+                    <property name="position">5</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">LOC_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">Group_category</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">CCN_COUNT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">BILL_COUNT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">PREV_WATER_CHARGES</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">CUR_WATER_CHARGES</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">PREV_SEWARAGE_CHARGES</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">CUR_SEWARAGE_CHARGES</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">PREV_METER_RENT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">CUR_METER_RENT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">PREV_ADDITIONAL_CHARGES</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">CUR_ADDITIONAL_CHARGES</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">prev_total</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">curr_total</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">PREV_BILLED_CONSUMPTION</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">CUR_BILLED_CONSUMPTION</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">DEMAND</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">BM_BILL_CONSUMPTION</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">New BIRT JDBC Data Source(3)</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">LOC_NAME</property>
+                    <property name="nativeName">LOC_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">Group_category</property>
+                    <property name="nativeName">Group_category</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">CCN_COUNT</property>
+                    <property name="nativeName">CCN_COUNT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">BILL_COUNT</property>
+                    <property name="nativeName">BILL_COUNT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">PREV_WATER_CHARGES</property>
+                    <property name="nativeName">PREV_WATER_CHARGES</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">CUR_WATER_CHARGES</property>
+                    <property name="nativeName">CUR_WATER_CHARGES</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">PREV_SEWARAGE_CHARGES</property>
+                    <property name="nativeName">PREV_SEWARAGE_CHARGES</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">CUR_SEWARAGE_CHARGES</property>
+                    <property name="nativeName">CUR_SEWARAGE_CHARGES</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">PREV_METER_RENT</property>
+                    <property name="nativeName">PREV_METER_RENT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">CUR_METER_RENT</property>
+                    <property name="nativeName">CUR_METER_RENT</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">PREV_ADDITIONAL_CHARGES</property>
+                    <property name="nativeName">PREV_ADDITIONAL_CHARGES</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">CUR_ADDITIONAL_CHARGES</property>
+                    <property name="nativeName">CUR_ADDITIONAL_CHARGES</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">prev_total</property>
+                    <property name="nativeName">prev_total</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">curr_total</property>
+                    <property name="nativeName">curr_total</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">15</property>
+                    <property name="name">PREV_BILLED_CONSUMPTION</property>
+                    <property name="nativeName">PREV_BILLED_CONSUMPTION</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">16</property>
+                    <property name="name">CUR_BILLED_CONSUMPTION</property>
+                    <property name="nativeName">CUR_BILLED_CONSUMPTION</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">17</property>
+                    <property name="name">DEMAND</property>
+                    <property name="nativeName">DEMAND</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+                <structure>
+                    <property name="position">18</property>
+                    <property name="name">BM_BILL_CONSUMPTION</property>
+                    <property name="nativeName">BM_BILL_CONSUMPTION</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[SELECT
+    y.LOC_NAME_ENG LOC_NAME,
+    (SELECT
+            cpd_desc
+        FROM
+            tb_comparam_det
+        WHERE
+            cpd_id = Group_category) Group_category,
+    SUM(CCN_Count) CCN_COUNT,
+    SUM(Bill_Count) BILL_COUNT,
+    SUM(y.prev_Water_Tax) PREV_WATER_CHARGES,
+    SUM(y.curr_Water_Tax) CUR_WATER_CHARGES,
+    SUM(y.prev_Sewarage_Charge) PREV_SEWARAGE_CHARGES,
+    SUM(y.curr_Sewarage_Charge) CUR_SEWARAGE_CHARGES,
+    SUM(y.prev_Meter_Rent) PREV_METER_RENT,
+    SUM(y.curr_Meter_Rent) CUR_METER_RENT,
+    SUM(y.prev_penality) PREV_ADDITIONAL_CHARGES,
+    SUM(y.curr_penality) CUR_ADDITIONAL_CHARGES,
+    SUM(y.prev_Water_Tax) + SUM(y.prev_Sewarage_Charge) + SUM(y.prev_Meter_Rent) + SUM(y.prev_penality) prev_total,
+    SUM(y.curr_Water_Tax) + SUM(y.curr_Sewarage_Charge) + SUM(y.curr_Meter_Rent) + SUM(y.curr_penality) curr_total,
+    SUM(y.prev_BM_BILL_CONSUMPTION) PREV_BILLED_CONSUMPTION,
+    SUM(y.curr_BM_BILL_CONSUMPTION) CUR_BILLED_CONSUMPTION,
+    SUM(y.Demand) DEMAND,
+    SUM(y.BILL_CONSUMPTION_BILLED) BM_BILL_CONSUMPTION
+FROM
+    (SELECT
+        z.LOC_NAME_ENG LOC_NAME_ENG,
+            z.CCN_Count CCN_Count,
+            z.Bill_Count,
+            Group_category,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN z.penality
+                ELSE 0
+            END curr_penality,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN 0
+                ELSE z.penality
+            END prev_penality,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN z.Meter_Rent
+                ELSE 0
+            END curr_Meter_Rent,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN 0
+                ELSE z.Meter_Rent
+            END prev_Meter_Rent,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN z.Water_Tax
+                ELSE 0
+            END curr_Water_Tax,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN 0
+                ELSE z.Water_Tax
+            END prev_Water_Tax,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN z.Sewarage_Charge
+                ELSE 0
+            END curr_Sewarage_Charge,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN 0
+                ELSE z.Sewarage_Charge
+            END prev_Sewarage_Charge,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN z.Sewarage_Charge
+                ELSE 0
+            END curr_Surcharge,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN 0
+                ELSE z.Sewarage_Charge
+            END prev_Surcharge,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN z.BILL_CONSUMPTION_BILLED
+                ELSE 0
+            END curr_BM_BILL_CONSUMPTION,
+            CASE z.fy_id
+                WHEN z.curr_fy_id THEN 0
+                ELSE z.BILL_CONSUMPTION_BILLED
+            END prev_BM_BILL_CONSUMPTION,
+            z.BILL_CONSUMPTION_BILLED,
+            COALESCE(penality, 0) + COALESCE(Meter_Rent, 0) + COALESCE(Water_Tax, 0) + COALESCE(Sewarage_Charge, 0) Demand,
+            z.curr_fy_id
+    FROM
+        (SELECT
+        l.LOC_NAME_ENG LOC_NAME_ENG,
+            Group_category,
+            COUNT(DISTINCT cm.CS_CCN) CCN_Count,
+            COUNT(b.BM_IDNO) Bill_Count,
+            b.bm_year fy_id,
+            (SELECT DISTINCT
+                    bb.BM_YEAR
+                FROM
+                    tb_wt_bill_mas bb
+                WHERE
+                    bb.BM_YEAR = ? ) curr_fy_id,
+            coalesce(SUM((SELECT
+                    coalesce(dt.BD_CUR_TAXAMT,0)
+                FROM
+                    tb_wt_bill_det dt, tb_tax_mas tm
+                WHERE
+                    tm.tax_id = dt.tax_id
+                        AND b.BM_IDNO = dt.BM_IDNO
+                        AND tm.TAX_DESC = 'Penalty')),0) penality,
+            coalesce(SUM((SELECT
+                    coalesce(dt.BD_CUR_TAXAMT,0)
+                FROM
+                    tb_wt_bill_det dt, tb_tax_mas tm
+                WHERE
+                    tm.tax_id = dt.tax_id
+                        AND b.BM_IDNO = dt.BM_IDNO
+                        AND tm.TAX_DESC = 'Meter Rent')),0) Meter_Rent,
+            coalesce(SUM((SELECT
+                    coalesce(dt.BD_CUR_TAXAMT,0)
+                FROM
+                    tb_wt_bill_det dt, tb_tax_mas tm
+                WHERE
+                    tm.tax_id = dt.tax_id
+                        AND b.BM_IDNO = dt.BM_IDNO
+                        AND tm.TAX_DESC = 'Water Tax')),0) Water_Tax,
+            coalesce(SUM((SELECT
+                    coalesce(dt.BD_CUR_TAXAMT,0)
+                FROM
+                    tb_wt_bill_det dt, tb_tax_mas tm
+                WHERE
+                    tm.tax_id = dt.tax_id
+                        AND b.BM_IDNO = dt.BM_IDNO
+                        AND tm.TAX_DESC = 'Sewerage Charge')),0) Sewarage_Charge,
+            coalesce(SUM((SELECT
+                    coalesce(dt.BD_CUR_TAXAMT,0)
+                FROM
+                    tb_wt_bill_det dt, tb_tax_mas tm
+                WHERE
+                    tm.tax_id = dt.tax_id
+                        AND b.BM_IDNO = dt.BM_IDNO
+                        AND tm.TAX_DESC = 'Surcharge')),0) Surcharge,
+            SUM(b.BM_TOTAL_AMOUNT + b.ARREAR_INTEREST) Demand,
+            SUM(b.BILL_CONSUMPTION_BILLED) BILL_CONSUMPTION_BILLED
+    FROM
+        TB_LOCATION_MAS l, tb_wt_bill_mas b, tb_wt_csmr_info cm
+    WHERE
+        cm.CS_ID = b.CS_ID
+            AND cm.LOC_ID = l.LOC_ID
+            AND cm.ISDELETED = 'N'
+            AND b.ISDELETED = 'N'
+            AND b.BM_BILL_TYPE = 10
+            AND (b.BM_BILL_APPROVED = 'Y' OR b.BM_BILL_APPROVED = 'P')
+            AND b.BM_BILLDT BETWEEN ? AND ?
+            and l.loc_id=(case when COALESCE(?,0)=0 then COALESCE(l.loc_id,0) else COALESCE(?,0) end)
+            -- AND (b.bm_bill_stat IS NULL
+            -- OR b.bm_bill_stat = 'DR')
+            -- AND b.bm_bill_dispute <> 'Y'
+    GROUP BY l.LOC_NAME_ENG , b.bm_year , Group_category) z) y
+GROUP BY y.LOC_NAME_ENG , y.curr_fy_id , Group_category
+ORDER BY y.LOC_NAME_ENG;
+
+]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LOC_NAME</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>1000</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LOC_NAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LOC_NAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>1000</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>Group_category</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>400</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>Group_category</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>Group_category</design:label>
+            <design:formattingHints>
+              <design:displaySize>400</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CCN_COUNT</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>42</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CCN_COUNT</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CCN_COUNT</design:label>
+            <design:formattingHints>
+              <design:displaySize>43</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>BILL_COUNT</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>42</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>BILL_COUNT</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>BILL_COUNT</design:label>
+            <design:formattingHints>
+              <design:displaySize>43</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>PREV_WATER_CHARGES</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>59</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>PREV_WATER_CHARGES</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>PREV_WATER_CHARGES</design:label>
+            <design:formattingHints>
+              <design:displaySize>61</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CUR_WATER_CHARGES</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>59</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CUR_WATER_CHARGES</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CUR_WATER_CHARGES</design:label>
+            <design:formattingHints>
+              <design:displaySize>61</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>PREV_SEWARAGE_CHARGES</design:name>
+              <design:position>7</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>59</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>PREV_SEWARAGE_CHARGES</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>PREV_SEWARAGE_CHARGES</design:label>
+            <design:formattingHints>
+              <design:displaySize>61</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CUR_SEWARAGE_CHARGES</design:name>
+              <design:position>8</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>59</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CUR_SEWARAGE_CHARGES</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CUR_SEWARAGE_CHARGES</design:label>
+            <design:formattingHints>
+              <design:displaySize>61</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>PREV_METER_RENT</design:name>
+              <design:position>9</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>59</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>PREV_METER_RENT</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>PREV_METER_RENT</design:label>
+            <design:formattingHints>
+              <design:displaySize>61</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CUR_METER_RENT</design:name>
+              <design:position>10</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>59</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CUR_METER_RENT</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CUR_METER_RENT</design:label>
+            <design:formattingHints>
+              <design:displaySize>61</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>PREV_ADDITIONAL_CHARGES</design:name>
+              <design:position>11</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>59</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>PREV_ADDITIONAL_CHARGES</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>PREV_ADDITIONAL_CHARGES</design:label>
+            <design:formattingHints>
+              <design:displaySize>61</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CUR_ADDITIONAL_CHARGES</design:name>
+              <design:position>12</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>59</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CUR_ADDITIONAL_CHARGES</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CUR_ADDITIONAL_CHARGES</design:label>
+            <design:formattingHints>
+              <design:displaySize>61</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>prev_total</design:name>
+              <design:position>13</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>62</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>prev_total</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>prev_total</design:label>
+            <design:formattingHints>
+              <design:displaySize>64</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>curr_total</design:name>
+              <design:position>14</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>62</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>curr_total</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>curr_total</design:label>
+            <design:formattingHints>
+              <design:displaySize>64</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>PREV_BILLED_CONSUMPTION</design:name>
+              <design:position>15</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>54</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>PREV_BILLED_CONSUMPTION</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>PREV_BILLED_CONSUMPTION</design:label>
+            <design:formattingHints>
+              <design:displaySize>55</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CUR_BILLED_CONSUMPTION</design:name>
+              <design:position>16</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>54</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CUR_BILLED_CONSUMPTION</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CUR_BILLED_CONSUMPTION</design:label>
+            <design:formattingHints>
+              <design:displaySize>55</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>DEMAND</design:name>
+              <design:position>17</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>62</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>DEMAND</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>DEMAND</design:label>
+            <design:formattingHints>
+              <design:displaySize>64</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>BM_BILL_CONSUMPTION</design:name>
+              <design:position>18</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+            <design:precision>54</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>BM_BILL_CONSUMPTION</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>BM_BILL_CONSUMPTION</design:label>
+            <design:formattingHints>
+              <design:displaySize>55</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <cubes>
+        <tabular-cube name="Data Cube2" id="694">
+            <property name="dimensions">
+                <tabular-dimension name="Group2" id="695">
+                    <property name="defaultHierarchy">NewTabularHierarchy2</property>
+                    <property name="hierarchies">
+                        <tabular-hierarchy name="NewTabularHierarchy2" id="696">
+                            <property name="levels">
+                                <tabular-level name="Group_category" id="697">
+                                    <property name="dataType">string</property>
+                                    <property name="columnName">Group_category</property>
+                                </tabular-level>
+                            </property>
+                        </tabular-hierarchy>
+                    </property>
+                </tabular-dimension>
+                <tabular-dimension name="Group3" id="698">
+                    <property name="defaultHierarchy">NewTabularHierarchy3</property>
+                    <property name="hierarchies">
+                        <tabular-hierarchy name="NewTabularHierarchy3" id="699">
+                            <property name="levels">
+                                <tabular-level name="LOC_NAME" id="700">
+                                    <property name="dataType">string</property>
+                                    <property name="columnName">LOC_NAME</property>
+                                </tabular-level>
+                            </property>
+                        </tabular-hierarchy>
+                    </property>
+                </tabular-dimension>
+            </property>
+            <property name="measureGroups">
+                <tabular-measure-group name="Summary Field1" id="703">
+                    <property name="measures">
+                        <tabular-measure name="prev_total1" id="704">
+                            <expression name="measureExpression" type="javascript">dataSetRow["prev_total"]</expression>
+                            <property name="dataType">decimal</property>
+                        </tabular-measure>
+                        <tabular-measure name="curr_total1" id="705">
+                            <expression name="measureExpression" type="javascript">dataSetRow["curr_total"]</expression>
+                            <property name="dataType">decimal</property>
+                        </tabular-measure>
+                        <tabular-measure name="DEMAND1" id="706">
+                            <expression name="measureExpression" type="javascript">dataSetRow["DEMAND"]</expression>
+                            <property name="dataType">decimal</property>
+                        </tabular-measure>
+                    </property>
+                </tabular-measure-group>
+            </property>
+            <property name="dataSet">Data Set2</property>
+        </tabular-cube>
+    </cubes>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">600mm</property>
+            <property name="width">500mm</property>
+            <property name="headerHeight">1in</property>
+            <page-header>
+                <grid id="450">
+                    <property name="height">0.6597222222222222in</property>
+                    <list-property name="boundDataColumns">
+                        <structure>
+                            <property name="name">Column Binding</property>
+                            <expression name="expression" type="javascript">params["empId"].value</expression>
+                            <property name="dataType">string</property>
+                            <property name="allowExport">true</property>
+                        </structure>
+                        <structure>
+                            <property name="name">Column Binding_1</property>
+                            <expression name="expression" type="javascript">"GROUP CATEGORY WISE PAST AND PREVIOUS DEMAND REPORT FROM " +Formatter.format(params["fromDate"].value,"dd-MM-yyyy")+" TO "+Formatter.format(params["toDate"].value,"dd-MM-yyyy")</expression>
+                            <property name="dataType">string</property>
+                            <property name="allowExport">true</property>
+                        </structure>
+                        <structure>
+                            <property name="name">Column Binding_2</property>
+                            <expression name="expression" type="javascript">BirtDateTime.now()</expression>
+                            <property name="dataType">date</property>
+                            <property name="allowExport">true</property>
+                        </structure>
+                    </list-property>
+                    <column id="451">
+                        <property name="width">80%</property>
+                    </column>
+                    <column id="452"/>
+                    <column id="453"/>
+                    <row id="454">
+                        <cell id="455">
+                            <label id="466">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Brihanmumbai Municipal Corporation (BMC)</text-property>
+                            </label>
+                        </cell>
+                        <cell id="456">
+                            <label id="471">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">right</property>
+                                <text-property name="text">Date: </text-property>
+                            </label>
+                        </cell>
+                        <cell id="457">
+                            <data id="513">
+                                <property name="fontWeight">bold</property>
+                                <structure name="dateTimeFormat">
+                                    <property name="category">Custom</property>
+                                    <property name="pattern">dd-MM-yyyy</property>
+                                </structure>
+                                <property name="dataSet">Data Set1</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">now()</property>
+                                        <text-property name="displayName">now()</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["now()"]</expression>
+                                        <property name="dataType">date-time</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">now()</property>
+                            </data>
+                        </cell>
+                    </row>
+                    <row id="458">
+                        <cell id="459">
+                            <label id="467">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Hydraulic Engineer's Department</text-property>
+                            </label>
+                        </cell>
+                        <cell id="460">
+                            <label id="472">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">right</property>
+                                <text-property name="text">Printed By:</text-property>
+                            </label>
+                        </cell>
+                        <cell id="461">
+                            <data id="475">
+                                <property name="fontWeight">bold</property>
+                                <property name="dataSet">Data Set1</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">EMPLOGINNAME</property>
+                                        <text-property name="displayName">EMPLOGINNAME</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["EMPLOGINNAME"]</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                    <structure>
+                                        <property name="name">now()</property>
+                                        <text-property name="displayName">now()</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["now()"]</expression>
+                                        <property name="dataType">date-time</property>
+                                    </structure>
+                                    <structure>
+                                        <property name="name">Column Binding</property>
+                                        <expression name="expression" type="javascript">row["EMPLOGINNAME"]</expression>
+                                        <property name="dataType">string</property>
+                                        <property name="allowExport">true</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">Column Binding</property>
+                            </data>
+                        </cell>
+                    </row>
+                    <row id="462">
+                        <property name="height">0.16666666666666666in</property>
+                        <cell id="463">
+                            <data id="476">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">Column Binding_1</property>
+                            </data>
+                        </cell>
+                        <cell id="464"/>
+                        <cell id="465"/>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <text id="3">
+                    <property name="contentType">html</property>
+                    <text-property name="content"><![CDATA[<value-of>new Date()</value-of>]]></text-property>
+                </text>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <extended-item extensionName="Crosstab" extensionVersion="3.7.0" id="892">
+            <property name="cube">Data Cube2</property>
+            <property name="measures">
+                <extended-item extensionName="MeasureView" id="904">
+                    <property name="measure">prev_total1</property>
+                    <property name="detail">
+                        <extended-item extensionName="AggregationCell" id="905">
+                            <property name="aggregationOnRow">Group3/LOC_NAME</property>
+                            <property name="aggregationOnColumn">Group2/Group_category</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">1px</property>
+                            <property name="borderTopColor">#C0C0C0</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">1px</property>
+                            <property name="borderLeftColor">#C0C0C0</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">1px</property>
+                            <property name="borderBottomColor">#C0C0C0</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">1px</property>
+                            <property name="borderRightColor">#C0C0C0</property>
+                            <property name="content">
+                                <data id="906">
+                                    <property name="textAlign">center</property>
+                                    <list-property name="mapRules">
+                                        <structure>
+                                            <expression name="testExpr" type="javascript">data["prev_total1_Group3/LOC_NAME_Group2/Group_category"]</expression>
+                                            <property name="operator">is-null</property>
+                                            <text-property name="display">0</text-property>
+                                        </structure>
+                                    </list-property>
+                                    <property name="resultSetColumn">prev_total1_Group3/LOC_NAME_Group2/Group_category</property>
+                                </data>
+                            </property>
+                        </extended-item>
+                    </property>
+                    <property name="aggregations">
+                        <extended-item extensionName="AggregationCell" id="937">
+                            <property name="aggregationOnColumn">Group2/Group_category</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">1px</property>
+                            <property name="borderTopColor">#C0C0C0</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">1px</property>
+                            <property name="borderLeftColor">#C0C0C0</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">1px</property>
+                            <property name="borderBottomColor">#C0C0C0</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">1px</property>
+                            <property name="borderRightColor">#C0C0C0</property>
+                            <property name="content">
+                                <data id="938">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <property name="resultSetColumn">prev_total1_Group2/Group_category</property>
+                                </data>
+                            </property>
+                        </extended-item>
+                    </property>
+                    <property name="header">
+                        <extended-item extensionName="CrosstabCell" id="907">
+                            <property name="content">
+                                <label id="908">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <text-property name="text">PREVIOUS</text-property>
+                                </label>
+                            </property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">1px</property>
+                            <property name="borderTopColor">#C0C0C0</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">1px</property>
+                            <property name="borderLeftColor">#C0C0C0</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">1px</property>
+                            <property name="borderBottomColor">#C0C0C0</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">1px</property>
+                            <property name="borderRightColor">#C0C0C0</property>
+                        </extended-item>
+                    </property>
+                </extended-item>
+                <extended-item extensionName="MeasureView" id="909">
+                    <property name="measure">curr_total1</property>
+                    <property name="detail">
+                        <extended-item extensionName="AggregationCell" id="910">
+                            <property name="aggregationOnRow">Group3/LOC_NAME</property>
+                            <property name="aggregationOnColumn">Group2/Group_category</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">1px</property>
+                            <property name="borderTopColor">#C0C0C0</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">1px</property>
+                            <property name="borderLeftColor">#C0C0C0</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">1px</property>
+                            <property name="borderBottomColor">#C0C0C0</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">1px</property>
+                            <property name="borderRightColor">#C0C0C0</property>
+                            <property name="content">
+                                <data id="911">
+                                    <property name="textAlign">center</property>
+                                    <list-property name="mapRules">
+                                        <structure>
+                                            <expression name="testExpr" type="javascript">data["curr_total1_Group3/LOC_NAME_Group2/Group_category"]</expression>
+                                            <property name="operator">is-null</property>
+                                            <text-property name="display">0</text-property>
+                                        </structure>
+                                    </list-property>
+                                    <property name="resultSetColumn">curr_total1_Group3/LOC_NAME_Group2/Group_category</property>
+                                </data>
+                            </property>
+                        </extended-item>
+                    </property>
+                    <property name="aggregations">
+                        <extended-item extensionName="AggregationCell" id="939">
+                            <property name="aggregationOnColumn">Group2/Group_category</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">1px</property>
+                            <property name="borderTopColor">#C0C0C0</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">1px</property>
+                            <property name="borderLeftColor">#C0C0C0</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">1px</property>
+                            <property name="borderBottomColor">#C0C0C0</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">1px</property>
+                            <property name="borderRightColor">#C0C0C0</property>
+                            <property name="content">
+                                <data id="940">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <property name="resultSetColumn">curr_total1_Group2/Group_category</property>
+                                </data>
+                            </property>
+                        </extended-item>
+                    </property>
+                    <property name="header">
+                        <extended-item extensionName="CrosstabCell" id="912">
+                            <property name="content">
+                                <label id="913">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <text-property name="text">CURRENT</text-property>
+                                </label>
+                            </property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">1px</property>
+                            <property name="borderTopColor">#C0C0C0</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">1px</property>
+                            <property name="borderLeftColor">#C0C0C0</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">1px</property>
+                            <property name="borderBottomColor">#C0C0C0</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">1px</property>
+                            <property name="borderRightColor">#C0C0C0</property>
+                        </extended-item>
+                    </property>
+                </extended-item>
+            </property>
+            <property name="rows">
+                <extended-item extensionName="CrosstabView" id="894">
+                    <property name="grandTotal">
+                        <extended-item extensionName="CrosstabCell" id="934">
+                            <property name="content">
+                                <label id="941">
+                                    <property name="fontWeight">bold</property>
+                                    <property name="textAlign">center</property>
+                                    <text-property name="text">Grand Total</text-property>
+                                </label>
+                            </property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">1px</property>
+                            <property name="borderTopColor">#C0C0C0</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">1px</property>
+                            <property name="borderLeftColor">#C0C0C0</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">1px</property>
+                            <property name="borderBottomColor">#C0C0C0</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">1px</property>
+                            <property name="borderRightColor">#C0C0C0</property>
+                        </extended-item>
+                    </property>
+                    <property name="views">
+                        <extended-item extensionName="DimensionView" id="899">
+                            <property name="dimension">Group3</property>
+                            <property name="levels">
+                                <extended-item extensionName="LevelView" name="NewLevel View3" id="900">
+                                    <property name="level">Group3/LOC_NAME</property>
+                                    <property name="member">
+                                        <extended-item extensionName="CrosstabCell" id="901">
+                                            <property name="content">
+                                                <data name="LOC_NAME1" id="903">
+                                                    <property name="textAlign">center</property>
+                                                    <property name="resultSetColumn">LOC_NAME</property>
+                                                </data>
+                                            </property>
+                                            <property name="borderTopStyle">solid</property>
+                                            <property name="borderTopWidth">1px</property>
+                                            <property name="borderTopColor">#C0C0C0</property>
+                                            <property name="borderLeftStyle">solid</property>
+                                            <property name="borderLeftWidth">1px</property>
+                                            <property name="borderLeftColor">#C0C0C0</property>
+                                            <property name="borderBottomStyle">solid</property>
+                                            <property name="borderBottomWidth">1px</property>
+                                            <property name="borderBottomColor">#C0C0C0</property>
+                                            <property name="borderRightStyle">solid</property>
+                                            <property name="borderRightWidth">1px</property>
+                                            <property name="borderRightColor">#C0C0C0</property>
+                                        </extended-item>
+                                    </property>
+                                </extended-item>
+                            </property>
+                        </extended-item>
+                    </property>
+                    <property name="grandTotalLocation">after</property>
+                </extended-item>
+            </property>
+            <property name="columns">
+                <extended-item extensionName="CrosstabView" id="921">
+                    <property name="views">
+                        <extended-item extensionName="DimensionView" id="922">
+                            <property name="dimension">Group2</property>
+                            <property name="levels">
+                                <extended-item extensionName="LevelView" name="NewLevel View2" id="923">
+                                    <property name="level">Group2/Group_category</property>
+                                    <property name="member">
+                                        <extended-item extensionName="CrosstabCell" id="924">
+                                            <property name="content">
+                                                <data name="Group_category1" id="926">
+                                                    <property name="fontWeight">bold</property>
+                                                    <property name="textAlign">center</property>
+                                                    <property name="resultSetColumn">Group_category</property>
+                                                </data>
+                                            </property>
+                                            <property name="borderTopStyle">solid</property>
+                                            <property name="borderTopWidth">1px</property>
+                                            <property name="borderTopColor">#C0C0C0</property>
+                                            <property name="borderLeftStyle">solid</property>
+                                            <property name="borderLeftWidth">1px</property>
+                                            <property name="borderLeftColor">#C0C0C0</property>
+                                            <property name="borderBottomStyle">solid</property>
+                                            <property name="borderBottomWidth">1px</property>
+                                            <property name="borderBottomColor">#C0C0C0</property>
+                                            <property name="borderRightStyle">solid</property>
+                                            <property name="borderRightWidth">1px</property>
+                                            <property name="borderRightColor">#C0C0C0</property>
+                                        </extended-item>
+                                    </property>
+                                </extended-item>
+                            </property>
+                        </extended-item>
+                    </property>
+                    <property name="grandTotalLocation">after</property>
+                </extended-item>
+            </property>
+            <property name="header">
+                <extended-item extensionName="CrosstabCell" id="925">
+                    <property name="borderTopStyle">solid</property>
+                    <property name="borderTopWidth">1px</property>
+                    <property name="borderTopColor">#C0C0C0</property>
+                    <property name="borderLeftStyle">solid</property>
+                    <property name="borderLeftWidth">1px</property>
+                    <property name="borderLeftColor">#C0C0C0</property>
+                    <property name="borderBottomStyle">solid</property>
+                    <property name="borderBottomWidth">1px</property>
+                    <property name="borderBottomColor">#C0C0C0</property>
+                    <property name="borderRightStyle">solid</property>
+                    <property name="borderRightWidth">1px</property>
+                    <property name="borderRightColor">#C0C0C0</property>
+                </extended-item>
+                <extended-item extensionName="CrosstabCell" id="902">
+                    <property name="content">
+                        <label id="920">
+                            <property name="fontWeight">bold</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">WARD</text-property>
+                        </label>
+                    </property>
+                    <property name="borderTopStyle">solid</property>
+                    <property name="borderTopWidth">1px</property>
+                    <property name="borderTopColor">#C0C0C0</property>
+                    <property name="borderLeftStyle">solid</property>
+                    <property name="borderLeftWidth">1px</property>
+                    <property name="borderLeftColor">#C0C0C0</property>
+                    <property name="borderBottomStyle">solid</property>
+                    <property name="borderBottomWidth">1px</property>
+                    <property name="borderBottomColor">#C0C0C0</property>
+                    <property name="borderRightStyle">solid</property>
+                    <property name="borderRightWidth">1px</property>
+                    <property name="borderRightColor">#C0C0C0</property>
+                </extended-item>
+            </property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">LOC_NAME</property>
+                    <expression name="expression">dimension["Group3"]["LOC_NAME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">prev_total1_Group3/LOC_NAME</property>
+                    <text-property name="displayName">DEMAND1</text-property>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>Group3/LOC_NAME</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">measure["DEMAND1"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">curr_total1_Group3/LOC_NAME</property>
+                    <expression name="expression">measure["curr_total1"]</expression>
+                    <property name="dataType">decimal</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>Group3/LOC_NAME</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                </structure>
+                <structure>
+                    <property name="name">DEMAND1_Group3/LOC_NAME</property>
+                    <expression name="expression">measure["DEMAND1"]</expression>
+                    <property name="dataType">decimal</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>Group3/LOC_NAME</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                </structure>
+                <structure>
+                    <property name="name">Group_category</property>
+                    <expression name="expression">dimension["Group2"]["Group_category"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">prev_total1_Group3/LOC_NAME_Group2/Group_category</property>
+                    <expression name="expression">measure["prev_total1"]</expression>
+                    <property name="dataType">decimal</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>Group3/LOC_NAME</value>
+                        <value>Group2/Group_category</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                </structure>
+                <structure>
+                    <property name="name">curr_total1_Group3/LOC_NAME_Group2/Group_category</property>
+                    <expression name="expression">measure["curr_total1"]</expression>
+                    <property name="dataType">decimal</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>Group3/LOC_NAME</value>
+                        <value>Group2/Group_category</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                </structure>
+                <structure>
+                    <property name="name">DEMAND1_Group3/LOC_NAME_Group2/Group_category</property>
+                    <expression name="expression">measure["DEMAND1"]</expression>
+                    <property name="dataType">decimal</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>Group3/LOC_NAME</value>
+                        <value>Group2/Group_category</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                </structure>
+                <structure>
+                    <property name="name">prev_total1</property>
+                    <text-property name="displayName">total demand</text-property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">measure["DEMAND1"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">prev_total1_Group2/Group_category</property>
+                    <expression name="expression">measure["prev_total1"]</expression>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>Group2/Group_category</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">sum</property>
+                </structure>
+                <structure>
+                    <property name="name">curr_total1_Group2/Group_category</property>
+                    <expression name="expression">measure["curr_total1"]</expression>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>Group2/Group_category</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">sum</property>
+                </structure>
+            </list-property>
+        </extended-item>
+    </body>
+</report>

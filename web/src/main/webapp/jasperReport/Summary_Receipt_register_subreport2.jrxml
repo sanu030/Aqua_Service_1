@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Summary_Receipt_register_subreport2_shift1" pageWidth="535" pageHeight="802" columnWidth="535" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="690c0b5b-fbb0-47e4-a7bb-00700dc47845">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="p_date" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_ward" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT count(1)
+  FROM (select distinct am.RD_CHEQUEDDNO inst_number,
+                        am.RD_INS_MICR_CODE micr_code,
+                        am.RD_CHEQUEDDDATE inst_date
+              from tb_receipt_mas ar,
+                   tb_receipt_mode am,
+                   tb_location_mas l
+         where ar.FIELD_ID = $P{p_ward}
+           and coalesce(am.isdeleted,'N')='N'
+           and ar.FIELD_ID = l.loc_id
+           and ar.RM_RCPTID=am.RM_RCPTID
+		   and coalesce(ar.RECEIPT_DEL_FLAG,'N')<>'Y'
+            and CPD_FEEMODE in (3468,3470,3471)
+           and ar.RM_DATE between $P{p_date} and $P{p_date}
+
+        union
+         select distinct am.RD_CHEQUEDDNO inst_number,
+                        am.RD_N1 micr_code,
+                        am.RD_CHEQUEDDDATE inst_date
+              from tb_wt_oldbill_receipt    ar,
+              tb_wt_oldbill_receipt_mode    am,
+               tb_location_mas    l
+         where ar.CREATEDAT  = $P{p_ward}
+           and ar.CREATEDAT = l.loc_id
+           and coalesce(ar.ISDELETED,'N')='N'
+           and ar.RECEIPT_ID=am.RECEIPT_ID
+           and CPD_FEEMODE in (3468,3470,3471)
+           and ar.RECEIPT_DATE between $P{p_date} and $P{p_date}
+
+           ) z
+           where inst_number is not null
+]]>
+	</queryString>
+	<field name="count(1)" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText" positionType="Float" x="9" y="2" width="123" height="17" forecolor="#000000" backcolor="#FFFFFF" uuid="4df0dfac-7afb-4256-a7f2-ff3fe938a9dc"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Verdana" size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Total No of Cheques]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-1" x="192" y="2" width="6" height="17" uuid="01a6297f-f826-449e-b019-289816e24cc6"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField pattern="##0" isBlankWhenNull="false">
+				<reportElement key="textField" x="206" y="2" width="100" height="17" uuid="5cee7428-8dbd-4aae-9853-6aad835b5ea1"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{count(1)}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

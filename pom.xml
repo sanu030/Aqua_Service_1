@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.abm.mainet.aqua</groupId>
+  <artifactId>Parent</artifactId>
+  <version>${aqua.parent.version}</version>
+  <packaging>pom</packaging>
+  
+  <properties>
+	<aqua.parent.version>0.0.1-SNAPSHOT</aqua.parent.version>
+	<java.version>1.8</java.version>
+		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
+  </properties>
+  
+  <name>Parent</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+			<version>3.0.1</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+				<groupId>com.sbi.epay</groupId>
+				<artifactId>aes3</artifactId>
+				<version>6.0</version>
+		</dependency>
+		
+	<!--	<dependency>
+			<groupId>com.abm.mainet.aqua</groupId>
+			<artifactId>jasperCustomFontsExt</artifactId>
+			<version>0.0.1</version>
+		</dependency> -->
+		
+		
+		<dependency>
+			<groupId>net.sourceforge.barbecue</groupId>
+			<artifactId>barbecue</artifactId>
+			<version>1.5-beta1</version>
+		</dependency>
+		<dependency>
+    		<groupId>net.taldius</groupId>
+    		<artifactId>clamav</artifactId>
+    		<version>1.0</version>
+		</dependency>
+		<dependency>
+			<groupId>com.jcraft</groupId>
+			<artifactId>jsch</artifactId>
+			<version>0.1.55</version>
+		</dependency>
+		
+	<!--Dependency Added For PDFBOX Open Source-   -->
+	<dependency>
+    <groupId>org.apache.pdfbox</groupId>
+    <artifactId>pdfbox</artifactId>
+    <version>2.0.1</version>
+	</dependency>
+		
+	</dependencies>
+
+	<modules>
+		<module>web</module>
+		<module>common</module>
+		<module>account</module>
+		<module>water</module>
+		<module>../MainetService/MainetServiceCommon</module>
+		<module>../MainetService/MainetServiceWater</module>
+		<module>../MainetService/MainetServiceAccount</module>
+		<module>../MainetService/MainetServiceMobile</module>
+	</modules>
+
+<build>
+	<pluginManagement>
+		<plugins>
+			<plugin>
+                <groupId>org.wildfly.plugins</groupId>
+                <artifactId>wildfly-maven-plugin</artifactId>
+                <version>1.1.0.Final</version>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+            </plugin>
+		</plugins>
+	</pluginManagement>
+</build>
+</project>
